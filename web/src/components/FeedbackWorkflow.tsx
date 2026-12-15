@@ -22,6 +22,8 @@ interface FeedbackWorkflowProps {
   activeSetbackId: SetbackId;
   activeState: DesignState;
   usePiling: boolean;
+  pinnedRules: StudioPayload['research_atlas']['design_rules'];
+  onUnpinRule: (ruleId: string) => void;
 }
 
 interface PinItem {
@@ -47,6 +49,8 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
   activeSetbackId,
   activeState,
   usePiling,
+  pinnedRules,
+  onUnpinRule,
 }) => {
   const [preferredMorph, setPreferredMorph] = useState<string>(activeMorphId);
   const [hybridFrom, setHybridFrom] = useState<string>('none');
@@ -106,13 +110,18 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
       `- Solar, Wind & AC Science: ${ratings.solar_ventilation}/5`,
       `- Phase 1 Budget Comfort: ${ratings.phase1_budget}/5`,
       ``,
-      `SPECIFIC REFINEMENT INSTRUCTIONS FOR v3.1:`,
+      `PINNED RESEARCH ATLAS RULES TO ENFORCE:`,
+      ...(pinnedRules.length > 0
+        ? pinnedRules.map((r) => `- [${r.id} · ${r.domain}] ${r.rule} (Target: ${r.impact})`)
+        : ['- None specifically pinned (apply standard all-12 Faridpur Atlas baseline)']),
+      ``,
+      `SPECIFIC REFINEMENT INSTRUCTIONS FOR NEXT VERSION:`,
       ...pins.map((p, idx) => `${idx + 1}. [${p.priority}] (${p.zone}): ${p.note}`),
       ``,
-      `Next Action Requested: Update spec/design_spec.json, re-run engine/physics_engine.py, publish v3.1 delta comparison to GitHub Pages.`,
+      `Next Action Requested: Update spec/design_spec.json, re-run engine/physics_engine.py, publish next version delta comparison to GitHub Pages.`,
     ];
     return lines.join('\n');
-  }, [data, preferredMorph, hybridFrom, preferredSetback, usePiling, activeState, ratings, pins]);
+  }, [data, preferredMorph, hybridFrom, preferredSetback, usePiling, activeState, ratings, pins, pinnedRules]);
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(reviewBriefText);
@@ -352,6 +361,27 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
             </div>
 
             <div className="space-y-2 pt-1">
+              {pinnedRules.length > 0 && (
+                <div className="rounded-lg border border-emerald-500/35 bg-emerald-950/15 p-2.5 space-y-1.5">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                    Pinned from Faridpur Research Atlas ({pinnedRules.length})
+                  </div>
+                  {pinnedRules.map((r) => (
+                    <div key={r.id} className="flex items-start justify-between gap-2 text-xs">
+                      <span className="text-slate-200">
+                        <strong className="font-mono text-emerald-300">{r.id}</strong> ({r.domain}): {r.rule}
+                      </span>
+                      <button
+                        onClick={() => onUnpinRule(r.id)}
+                        className="text-slate-400 hover:text-rose-400"
+                        title="Unpin rule"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
               {pins.map((p) => (
                 <div key={p.id} className="flex items-start justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 p-2.5 text-xs">
                   <div>

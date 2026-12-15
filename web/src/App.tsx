@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  BookOpen,
   Box,
   Compass,
   FlaskConical,
@@ -11,6 +12,7 @@ import {
 import studioJson from './data/studio_data.json';
 import {
   MorphologyId,
+  ResearchAtlasData,
   SetbackId,
   StudioPayload,
   StudioTab,
@@ -19,6 +21,7 @@ import { Viewport3D } from './components/Viewport3D';
 import { Plans2D } from './components/Plans2D';
 import { ScienceAudit } from './components/ScienceAudit';
 import { FeedbackWorkflow } from './components/FeedbackWorkflow';
+import { ResearchAtlas } from './components/ResearchAtlas';
 
 const DATA = studioJson as unknown as StudioPayload;
 
@@ -41,8 +44,17 @@ export function App() {
   );
   const [usePiling, setUsePiling] = useState<boolean>(false);
   const [tab, setTab] = useState<StudioTab>(() =>
-    getInitialParam('tab', ['3d', 'plans', 'science', 'review'] as const, '3d')
+    getInitialParam('tab', ['research', '3d', 'plans', 'science', 'review'] as const, '3d')
   );
+  const [pinnedRules, setPinnedRules] = useState<ResearchAtlasData['design_rules']>([]);
+
+  const togglePinRule = (rule: ResearchAtlasData['design_rules'][number]) => {
+    setPinnedRules((prev) =>
+      prev.some((r) => r.id === rule.id)
+        ? prev.filter((r) => r.id !== rule.id)
+        : [...prev, rule]
+    );
+  };
 
   const stateKey = `${morphId}__${setbackId}`;
   const activeState = DATA.states[stateKey];
@@ -148,14 +160,15 @@ export function App() {
               })}
             </div>
 
-            {/* 4 Studio Workspace Tabs */}
+            {/* 5 Studio Workspace Tabs (Dedicated Faridpur Research Atlas Page!) */}
             <nav className="flex flex-wrap gap-1 rounded-xl border border-slate-800 bg-slate-950/80 p-1">
               {(
                 [
+                  ['research', 'Site Research Atlas', BookOpen],
                   ['3d', '3D Model Studio', Box],
                   ['plans', '2D Plans & Parking', LayoutGrid],
                   ['science', 'Science & Math Audit', FlaskConical],
-                  ['review', 'Assess & Refine', MessageSquarePlus],
+                  ['review', pinnedRules.length > 0 ? `Assess & Refine (${pinnedRules.length})` : 'Assess & Refine', MessageSquarePlus],
                 ] as [StudioTab, string, React.FC<{ className?: string }>][]
               ).map(([id, label, Icon]) => (
                 <button
@@ -163,7 +176,11 @@ export function App() {
                   onClick={() => setTab(id)}
                   className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     tab === id
-                      ? 'bg-slate-100 text-slate-950 shadow'
+                      ? id === 'research'
+                        ? 'bg-amber-400 text-slate-950 shadow'
+                        : 'bg-slate-100 text-slate-950 shadow'
+                      : id === 'research'
+                      ? 'text-amber-300 hover:bg-amber-500/15 hover:text-amber-200'
                       : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                   }`}
                 >
@@ -178,6 +195,17 @@ export function App() {
 
       {/* Active Stage Workspace */}
       <main className="mx-auto max-w-[1440px] px-4 py-5">
+        {tab === 'research' && (
+          <ResearchAtlas
+            atlas={DATA.research_atlas}
+            annualPvKwh={activeState.physics.solar.annual_pv_kwh}
+            annualSavingsBdt={activeState.physics.solar.annual_savings_bdt}
+            pinnedRuleIds={pinnedRules.map((r) => r.id)}
+            onPinRule={togglePinRule}
+            onJumpTo3D={() => setTab('3d')}
+          />
+        )}
+
         {tab === '3d' && (
           <Viewport3D
             state={activeState}
@@ -211,6 +239,8 @@ export function App() {
             activeSetbackId={setbackId}
             activeState={activeState}
             usePiling={usePiling}
+            pinnedRules={pinnedRules}
+            onUnpinRule={(id) => setPinnedRules((prev) => prev.filter((r) => r.id !== id))}
           />
         )}
       </main>

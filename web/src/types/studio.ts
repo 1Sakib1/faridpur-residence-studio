@@ -2,7 +2,7 @@ export type MorphologyId = 'fluid_ribbons' | 'cascading_terraces' | 'split_pavil
 export type SetbackId = 'pourashava' | 'bnbc';
 export type SeasonId = 'apr_peak' | 'jun_solstice' | 'sep_monsoon' | 'dec_winter';
 export type FloorSlice = 'all' | 'roof' | 'f2' | 'f1' | 'gf';
-export type StudioTab = '3d' | 'plans' | 'science' | 'review';
+export type StudioTab = 'research' | '3d' | 'plans' | 'science' | 'review';
 
 export interface SunSample {
   hour: number;
@@ -271,6 +271,111 @@ export interface ComparisonRow {
   overall_score: number;
 }
 
+export interface MonthlyBioclimate {
+  month: string;
+  t_high_c: number;
+  t_low_c: number;
+  rh_pct: number;
+  wet_bulb_c: number;
+  dew_point_c: number;
+  heat_index_c: number;
+  rain_mm: number;
+  rainy_days: number;
+  ghi_kwh_m2_day: number;
+  rainwater_harvest_l: number;
+  comfort_mode: string;
+  mode_code: 'passive' | 'fan' | 'ac';
+}
+
+export interface ResearchAtlasData {
+  astronomy: {
+    latitude_deg: number;
+    longitude_deg: number;
+    km_north_of_tropic: number;
+    jun21: { sunrise_az: number; sunset_az: number; noon_alt: number };
+    equinox: { sunrise_az: number; sunset_az: number; noon_alt: number };
+    dec21: { sunrise_az: number; sunset_az: number; noon_alt: number };
+  };
+  monthly_bioclimate: MonthlyBioclimate[];
+  summary_climate: {
+    annual_rain_mm: number;
+    peak_rain_month: string;
+    peak_temp_c: number;
+    extreme_heatwave_c: number;
+    min_temp_c: number;
+    peak_wet_bulb_c: number;
+    peak_dew_point_c: number;
+    peak_heat_index_c: number;
+    passive_months: number;
+    fan_months: number;
+    ac_months: number;
+  };
+  wind_and_storm: {
+    bnbc_basic_wind_kmh: number;
+    bnbc_basic_wind_ms: number;
+    roof_velocity_pressure_kpa: number;
+    canopy_uplift_kpa: number;
+    kalbaishakhi_gust_kmh: number;
+    kalbaishakhi_dir: string;
+    summer_breeze_dir: string;
+    winter_wind_dir: string;
+    squall_rain_angle_deg: number;
+    sustained_rain_angle_deg: number;
+    recommended_min_overhang_ft: number;
+  };
+  geotechnical: {
+    seismic_zone: string;
+    plinth_height_ft: number;
+    ramp_slope: string;
+    corolla_gc_mm: number;
+    crest_sag_mm: number;
+    ramp_clearance_margin_mm: number;
+    strata: { depth_m: string; soil: string; spt_n: string; risk: string; color: string }[];
+  };
+  hydrology: {
+    catchment_m2: number;
+    annual_harvest_l: number;
+    peak_month_harvest_l: number;
+    cistern_size_l: number;
+    monthly_nonpotable_demand_l: number;
+    months_self_sufficient: number;
+    aquifer_guidance: string;
+  };
+  wall_assemblies: {
+    name: string;
+    u_wm2k: number;
+    time_lag_hr: number;
+    decrement: number;
+    peak_inner_c: number;
+    weight_kg_m2: number;
+    verdict: string;
+    status: 'PASS' | 'WARN' | 'FAIL';
+  }[];
+  utility_energy: {
+    utility: string;
+    policy: string;
+    portal: string;
+    pv_kwp: number;
+    battery_kwh: number;
+    ac_strategy: string[];
+  };
+  acoustics_daylight: {
+    lane_peak_dba: number;
+    target_bedroom_dba: number;
+    glazing_stc: number;
+    overcast_monsoon_lux: number;
+    clear_april_lux: number;
+    target_daylight_factor_pct: number;
+  };
+  design_rules: {
+    id: string;
+    domain: string;
+    finding: string;
+    rule: string;
+    impact: string;
+  }[];
+}
+
 export interface StudioPayload {
   meta: {
     project_name: string;
@@ -283,6 +388,7 @@ export interface StudioPayload {
       longitude_deg: number;
       timezone_utc: number;
       seismic_zone: string;
+      basic_wind_kmh?: number;
       soil_class: string;
     };
   };
@@ -309,6 +415,7 @@ export interface StudioPayload {
   setbacks: Record<SetbackId, SetbackMeta>;
   morphologies: MorphologyMeta[];
   sun_paths: Record<SeasonId, SeasonSunPath>;
+  research_atlas: ResearchAtlasData;
   states: Record<string, DesignState>;
   comparison_matrix: ComparisonRow[];
   changelog: { version: string; date: string; gate: string; notes: string[] }[];

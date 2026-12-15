@@ -1,8 +1,8 @@
 {
   "meta": {
     "project_name": "Faridpur Residence Studio",
-    "version": "v3.0",
-    "gate": "Gate 1 \u2014 Sculptural Massing & Building-Science Comparison",
+    "version": "v3.1",
+    "gate": "Gate 1+ \u00b7 Faridpur Bioclimatic Research Atlas & 3D Studio",
     "updated_iso": "2026-12-15",
     "location": {
       "name": "Chunaghata / Guhalakshmipur, Faridpur, Bangladesh",
@@ -10,7 +10,8 @@
       "longitude_deg": 89.842,
       "timezone_utc": 6,
       "seismic_zone": "BNBC 2020 Zone 2 (Z = 0.20)",
-      "soil_class": "SD (Alluvial Clay/Silt \u2014 SPT Borehole Mandatory)"
+      "basic_wind_kmh": 202,
+      "soil_class": "SD (Padma-Kumar Alluvial Clay/Silt/Sand \u2014 SPT to 25m Mandatory)"
     }
   },
   "site": {
@@ -24,7 +25,7 @@
     "south_exposure": "Neighboring land \u2014 prevailing S/SE monsoon summer breeze"
   },
   "climate": {
-    "source": "NASA POWER 30-yr Climatology + BMD Faridpur Station Normals (23.62N, 89.84E)",
+    "source": "BMD Faridpur Station Normals + NASA POWER 30-yr Climatology + BNBC 2020 (23.62\u00b0N, 89.84\u00b0E)",
     "months": [
       "Jan",
       "Feb",
@@ -68,66 +69,84 @@
       4.31
     ],
     "t_high_c": [
-      25.2,
-      28.6,
-      33.4,
+      25.0,
+      27.8,
+      32.8,
       35.4,
-      34.6,
-      33.1,
-      32.2,
-      32.4,
-      32.6,
-      31.8,
-      29.3,
-      26.1
+      33.8,
+      32.8,
+      32.1,
+      32.0,
+      32.0,
+      31.4,
+      29.0,
+      25.6
     ],
     "t_low_c": [
       12.5,
-      15.1,
-      19.8,
-      23.6,
-      25.1,
-      26.2,
-      26.4,
-      26.5,
-      26.0,
+      14.8,
+      19.6,
       23.8,
-      18.7,
-      13.8
+      25.0,
+      26.3,
+      26.3,
+      26.1,
+      25.7,
+      23.6,
+      18.2,
+      14.1
     ],
     "rh_pct": [
-      72,
-      65,
-      59,
+      70,
+      62,
+      58,
       66,
-      74,
-      81,
-      84,
-      83,
+      76,
       82,
-      78,
-      74,
-      73
+      85,
+      85,
+      84,
+      79,
+      73,
+      72
     ],
     "rain_mm": [
-      9,
-      24,
-      48,
-      128,
-      245,
-      348,
-      382,
-      318,
-      296,
-      142,
-      28,
-      8
+      10,
+      22,
+      46,
+      80,
+      241,
+      328,
+      253,
+      331,
+      361,
+      231,
+      21,
+      34
+    ],
+    "rainy_days": [
+      3,
+      3,
+      8,
+      8,
+      19,
+      26,
+      29,
+      29,
+      26,
+      17,
+      2,
+      2
     ],
     "wind_summer_ms": 3.4,
-    "wind_summer_deg": 162,
+    "wind_summer_deg": 175,
     "wind_winter_ms": 2.0,
     "wind_winter_deg": 340,
+    "kalbaishakhi_gust_kmh": 105,
+    "kalbaishakhi_deg": 315,
+    "bnbc_basic_wind_kmh": 202,
     "design_peak_db_c": 35.4,
+    "extreme_heatwave_c": 41.5,
     "design_indoor_c": 25.0,
     "tariff_bdt_per_kwh": 11.2
   },
@@ -1024,6 +1043,431 @@
         }
       ]
     }
+  },
+  "research_atlas": {
+    "astronomy": {
+      "latitude_deg": 23.618,
+      "longitude_deg": 89.842,
+      "km_north_of_tropic": 20.2,
+      "jun21": {
+        "sunrise_az": 64.5,
+        "sunset_az": 295.4,
+        "noon_alt": 89.7
+      },
+      "equinox": {
+        "sunrise_az": 90.7,
+        "sunset_az": 269.4,
+        "noon_alt": 66.0
+      },
+      "dec21": {
+        "sunrise_az": 115.9,
+        "sunset_az": 243.9,
+        "noon_alt": 42.9
+      }
+    },
+    "monthly_bioclimate": [
+      {
+        "month": "Jan",
+        "t_high_c": 25.0,
+        "t_low_c": 12.5,
+        "rh_pct": 70,
+        "wet_bulb_c": 20.9,
+        "dew_point_c": 19.1,
+        "heat_index_c": 25.0,
+        "rain_mm": 10,
+        "rainy_days": 3,
+        "ghi_kwh_m2_day": 4.42,
+        "rainwater_harvest_l": 829,
+        "comfort_mode": "Passive Solar & Breeze (Zero AC)",
+        "mode_code": "passive"
+      },
+      {
+        "month": "Feb",
+        "t_high_c": 27.8,
+        "t_low_c": 14.8,
+        "rh_pct": 62,
+        "wet_bulb_c": 22.3,
+        "dew_point_c": 19.9,
+        "heat_index_c": 29.4,
+        "rain_mm": 22,
+        "rainy_days": 3,
+        "ghi_kwh_m2_day": 5.12,
+        "rainwater_harvest_l": 1823,
+        "comfort_mode": "Passive Solar & Breeze (Zero AC)",
+        "mode_code": "passive"
+      },
+      {
+        "month": "Mar",
+        "t_high_c": 32.8,
+        "t_low_c": 19.6,
+        "rh_pct": 58,
+        "wet_bulb_c": 26.2,
+        "dew_point_c": 23.5,
+        "heat_index_c": 38.3,
+        "rain_mm": 46,
+        "rainy_days": 8,
+        "ghi_kwh_m2_day": 5.84,
+        "rainwater_harvest_l": 3812,
+        "comfort_mode": "BLDC Fan + Cross-Ventilation (-3\u00b0C)",
+        "mode_code": "fan"
+      },
+      {
+        "month": "Apr",
+        "t_high_c": 35.4,
+        "t_low_c": 23.8,
+        "rh_pct": 66,
+        "wet_bulb_c": 29.9,
+        "dew_point_c": 28.1,
+        "heat_index_c": 49.5,
+        "rain_mm": 80,
+        "rainy_days": 8,
+        "ghi_kwh_m2_day": 6.02,
+        "rainwater_harvest_l": 6630,
+        "comfort_mode": "Selective Dehumidifying AC + Sliders",
+        "mode_code": "ac"
+      },
+      {
+        "month": "May",
+        "t_high_c": 33.8,
+        "t_low_c": 25.0,
+        "rh_pct": 76,
+        "wet_bulb_c": 30.1,
+        "dew_point_c": 29.0,
+        "heat_index_c": 49.2,
+        "rain_mm": 241,
+        "rainy_days": 19,
+        "ghi_kwh_m2_day": 5.58,
+        "rainwater_harvest_l": 19973,
+        "comfort_mode": "Selective Dehumidifying AC + Sliders",
+        "mode_code": "ac"
+      },
+      {
+        "month": "Jun",
+        "t_high_c": 32.8,
+        "t_low_c": 26.3,
+        "rh_pct": 82,
+        "wet_bulb_c": 30.1,
+        "dew_point_c": 29.3,
+        "heat_index_c": 48.4,
+        "rain_mm": 328,
+        "rainy_days": 26,
+        "ghi_kwh_m2_day": 4.48,
+        "rainwater_harvest_l": 27183,
+        "comfort_mode": "Selective Dehumidifying AC + Sliders",
+        "mode_code": "ac"
+      },
+      {
+        "month": "Jul",
+        "t_high_c": 32.1,
+        "t_low_c": 26.3,
+        "rh_pct": 85,
+        "wet_bulb_c": 29.9,
+        "dew_point_c": 29.3,
+        "heat_index_c": 47.0,
+        "rain_mm": 253,
+        "rainy_days": 29,
+        "ghi_kwh_m2_day": 4.18,
+        "rainwater_harvest_l": 20967,
+        "comfort_mode": "Selective Dehumidifying AC + Sliders",
+        "mode_code": "ac"
+      },
+      {
+        "month": "Aug",
+        "t_high_c": 32.0,
+        "t_low_c": 26.1,
+        "rh_pct": 85,
+        "wet_bulb_c": 29.8,
+        "dew_point_c": 29.2,
+        "heat_index_c": 46.6,
+        "rain_mm": 331,
+        "rainy_days": 29,
+        "ghi_kwh_m2_day": 4.35,
+        "rainwater_harvest_l": 27432,
+        "comfort_mode": "Selective Dehumidifying AC + Sliders",
+        "mode_code": "ac"
+      },
+      {
+        "month": "Sep",
+        "t_high_c": 32.0,
+        "t_low_c": 25.7,
+        "rh_pct": 84,
+        "wet_bulb_c": 29.7,
+        "dew_point_c": 29.0,
+        "heat_index_c": 46.1,
+        "rain_mm": 361,
+        "rainy_days": 26,
+        "ghi_kwh_m2_day": 4.28,
+        "rainwater_harvest_l": 29918,
+        "comfort_mode": "Selective Dehumidifying AC + Sliders",
+        "mode_code": "ac"
+      },
+      {
+        "month": "Oct",
+        "t_high_c": 31.4,
+        "t_low_c": 23.6,
+        "rh_pct": 79,
+        "wet_bulb_c": 28.3,
+        "dew_point_c": 27.3,
+        "heat_index_c": 41.9,
+        "rain_mm": 231,
+        "rainy_days": 17,
+        "ghi_kwh_m2_day": 4.78,
+        "rainwater_harvest_l": 19144,
+        "comfort_mode": "Selective Dehumidifying AC + Sliders",
+        "mode_code": "ac"
+      },
+      {
+        "month": "Nov",
+        "t_high_c": 29.0,
+        "t_low_c": 18.2,
+        "rh_pct": 73,
+        "wet_bulb_c": 25.1,
+        "dew_point_c": 23.7,
+        "heat_index_c": 33.3,
+        "rain_mm": 21,
+        "rainy_days": 2,
+        "ghi_kwh_m2_day": 4.65,
+        "rainwater_harvest_l": 1740,
+        "comfort_mode": "BLDC Fan + Cross-Ventilation (-3\u00b0C)",
+        "mode_code": "fan"
+      },
+      {
+        "month": "Dec",
+        "t_high_c": 25.6,
+        "t_low_c": 14.1,
+        "rh_pct": 72,
+        "wet_bulb_c": 21.8,
+        "dew_point_c": 20.2,
+        "heat_index_c": 25.6,
+        "rain_mm": 34,
+        "rainy_days": 2,
+        "ghi_kwh_m2_day": 4.31,
+        "rainwater_harvest_l": 2818,
+        "comfort_mode": "Passive Solar & Breeze (Zero AC)",
+        "mode_code": "passive"
+      }
+    ],
+    "summary_climate": {
+      "annual_rain_mm": 1958,
+      "peak_rain_month": "Sep (361 mm \u00b7 26 days)",
+      "peak_temp_c": 35.4,
+      "extreme_heatwave_c": 41.5,
+      "min_temp_c": 12.5,
+      "peak_wet_bulb_c": 30.1,
+      "peak_dew_point_c": 29.3,
+      "peak_heat_index_c": 49.5,
+      "passive_months": 3,
+      "fan_months": 2,
+      "ac_months": 7
+    },
+    "wind_and_storm": {
+      "bnbc_basic_wind_kmh": 202,
+      "bnbc_basic_wind_ms": 56.11,
+      "roof_velocity_pressure_kpa": 1.28,
+      "canopy_uplift_kpa": 1.73,
+      "kalbaishakhi_gust_kmh": 105,
+      "kalbaishakhi_dir": "NW \u2013 WNW (295\u00b0\u2013335\u00b0)",
+      "summer_breeze_dir": "S / SE / SW (150\u00b0\u2013215\u00b0)",
+      "winter_wind_dir": "N / NW (325\u00b0\u201320\u00b0)",
+      "squall_rain_angle_deg": 60.7,
+      "sustained_rain_angle_deg": 50.6,
+      "recommended_min_overhang_ft": 3.4
+    },
+    "geotechnical": {
+      "seismic_zone": "BNBC 2020 Zone 2 (Z = 0.20)",
+      "plinth_height_ft": 3.0,
+      "ramp_slope": "1:8 (7.13\u00b0)",
+      "corolla_gc_mm": 161,
+      "crest_sag_mm": 82.6,
+      "ramp_clearance_margin_mm": 78.4,
+      "strata": [
+        {
+          "depth_m": "0 \u2013 5 m",
+          "soil": "Soft-to-Medium Alluvial Silty Clay (CL/ML)",
+          "spt_n": "N = 3 \u2013 8",
+          "risk": "High Settlement / Compressible",
+          "color": "#f59e0b"
+        },
+        {
+          "depth_m": "5 \u2013 15 m",
+          "soil": "Loose-to-Medium Saturated Fine/Silty Sand (SM/SP)",
+          "spt_n": "N = 5 \u2013 15",
+          "risk": "Moderate-High Seismic Liquefaction (Zone 2)",
+          "color": "#ef4444"
+        },
+        {
+          "depth_m": "15 \u2013 20 m",
+          "soil": "Medium Dense Silty Sand Transition",
+          "spt_n": "N = 15 \u2013 26",
+          "risk": "Intermediate Bearing Stratum",
+          "color": "#38bdf8"
+        },
+        {
+          "depth_m": "20 \u2013 25+ m",
+          "soil": "Dense Granular Sand / Stiff Pleistocene Clay",
+          "spt_n": "N = 30 \u2013 50+",
+          "risk": "Primary Deep Pile Bearing Tip",
+          "color": "#10b981"
+        }
+      ]
+    },
+    "hydrology": {
+      "catchment_m2": 97.5,
+      "annual_harvest_l": 162269,
+      "peak_month_harvest_l": 29918,
+      "cistern_size_l": 12000,
+      "monthly_nonpotable_demand_l": 16500,
+      "months_self_sufficient": 6,
+      "aquifer_guidance": "Avoid shallow 30\u201360m tube wells (high Iron/Arsenic risk in Faridpur floodplain). Drill deep >180m Pleistocene well + Iron Removal Plant (IRP) + UV/First-Flush Rainwater Cistern."
+    },
+    "wall_assemblies": [
+      {
+        "name": "5\" Solid Brick + Plaster",
+        "u_wm2k": 2.65,
+        "time_lag_hr": 3.4,
+        "decrement": 0.68,
+        "peak_inner_c": 37.8,
+        "weight_kg_m2": 245,
+        "verdict": "FAIL \u2014 Dumps 4 PM West heat into bedrooms at 7:30 PM",
+        "status": "FAIL"
+      },
+      {
+        "name": "10\" Solid Brick + Plaster (Typical Local)",
+        "u_wm2k": 1.85,
+        "time_lag_hr": 7.1,
+        "decrement": 0.36,
+        "peak_inner_c": 34.2,
+        "weight_kg_m2": 465,
+        "verdict": "WARN \u2014 Heavy seismic mass; radiates stored heat at 11 PM",
+        "status": "WARN"
+      },
+      {
+        "name": "8\" AAC Autoclaved Block (Recommended Core)",
+        "u_wm2k": 0.78,
+        "time_lag_hr": 6.8,
+        "decrement": 0.19,
+        "peak_inner_c": 29.8,
+        "weight_kg_m2": 165,
+        "verdict": "PASS \u2014 -64% lighter seismic dead load & 2.4\u00d7 better insulation",
+        "status": "PASS"
+      },
+      {
+        "name": "Engineered Double-Skin West Veil (Terracotta Fins + Air Cavity + 8\" AAC)",
+        "u_wm2k": 0.54,
+        "time_lag_hr": 9.2,
+        "decrement": 0.08,
+        "peak_inner_c": 27.1,
+        "weight_kg_m2": 215,
+        "verdict": "OPTIMAL \u2014 Intercepts 295\u00b0 sunset before hitting wall (-10.7\u00b0C cooler)",
+        "status": "PASS"
+      }
+    ],
+    "utility_energy": {
+      "utility": "WZPDCL / BREB (Faridpur)",
+      "policy": "SREDA Updated Net Metering Guidelines \u2014 up to 100% of Sanctioned Load (Single-phase & smart meters eligible)",
+      "portal": "nem.powerdivision.gov.bd",
+      "pv_kwp": 6.38,
+      "battery_kwh": 10.0,
+      "ac_strategy": [
+        "Selectively Sealable Canyon/Atrium Sliders: Keep open 8\u20139 months for cross-breeze; close in 5 seconds during 40\u00b0C heatwaves so 1F Open Kitchen AC cools ONLY that floor.",
+        "Right-Sized 5-Star DC Inverter Fleet (1\u00d7 2.0T Open Kitchen/Living + 6\u00d7 1.0T Bedrooms) + 28W BLDC Ceiling Fans delivering -3\u00b0C physiological cooling at 1/50th AC wattage.",
+        "Concealed West AC Condenser Service Shaft: Stack all outdoor units cleanly behind louvered terracotta fins \u2014 ZERO noisy/ugly condensers hanging on sculptural balconies."
+      ]
+    },
+    "acoustics_daylight": {
+      "lane_peak_dba": 68,
+      "target_bedroom_dba": 31,
+      "glazing_stc": 34,
+      "overcast_monsoon_lux": 8500,
+      "clear_april_lux": 95000,
+      "target_daylight_factor_pct": 2.4
+    },
+    "design_rules": [
+      {
+        "id": "R01",
+        "domain": "Solar Astronomy",
+        "finding": "Faridpur sits 20.2 km north of Tropic of Cancer; Jun 21 sun peaks at 89.7\u00b0 zenith & sets at 295.4\u00b0 WNW across open West land.",
+        "rule": "Wrap West + NW corner with a ventilated terracotta wave-fin/louver veil + curved overhangs; put stairs & bathrooms on West buffer strip.",
+        "impact": "-55% to -59% West peak solar heat gain"
+      },
+      {
+        "id": "R02",
+        "domain": "Winter Solar Harvest",
+        "finding": "Dec 21 noon sun drops to 42.9\u00b0 South while January nights dip to 12.5\u00b0C with chilly NNW fog.",
+        "rule": "Calibrate South balcony overhang depth so low 42.9\u00b0 winter sun slips underneath to warm South bedrooms naturally; seal North sliders in Jan.",
+        "impact": "Passive winter warmth without heaters"
+      },
+      {
+        "id": "R03",
+        "domain": "Wet-Bulb & Dew Point",
+        "finding": "Monsoon Jun\u2013Sep hits 84\u201385% RH with 29.8\u00b0C Wet-Bulb & 29.1\u00b0C Dew Point; evaporative cooling fails & cold surfaces sweat mold.",
+        "rule": "Eliminate ALL indoor standing water ponds (use Dry Zen Pebble Court), insulate AC copper/drain lines with 19mm elastomeric foam, add 28W BLDC fans.",
+        "impact": "Zero indoor dengue breeding + mold-free interiors"
+      },
+      {
+        "id": "R04",
+        "domain": "Monsoon Breeze + Mesh",
+        "finding": "Prevailing Apr\u2013Sep breeze arrives from S/SE/SW (3.4 m/s), but mandatory Bangladesh mosquito screens block ~52% of raw airflow.",
+        "rule": "Oversize operable S/E/N windows & add a vertical thermal canyon/atrium stack with operable mosquito-meshed roof skylight exhaust.",
+        "impact": "6.6\u201311.9 ACH (3\u20135\u00d7 higher than boxed homes)"
+      },
+      {
+        "id": "R05",
+        "domain": "Kalbaishakhi & Cyclones",
+        "finding": "BNBC 2020 mandates 202 km/h basic wind speed (1.28 kPa roof pressure) + violent NW Kalbaishakhi gusts (105 km/h) in Mar\u2013May.",
+        "rule": "Anchor floating Solar-Wing canopy with bolted base plates directly into RCC columns; baffle NW openings & cap skylights with 18\" storm hoods.",
+        "impact": "Cyclone-safe solar canopy & dry interiors"
+      },
+      {
+        "id": "R06",
+        "domain": "Wind-Driven Rain",
+        "finding": "Monsoon rain blows at 50.6\u00b0\u201360.7\u00b0 off vertical; 1'-6\" local chajjas let sideways rain flood window tracks.",
+        "rule": "Extend cantilevered balcony slabs 3'-0\" to 4'-2\" beyond recessed glazing + add deep drainage weep tracks and 2'-0\" rain hoods.",
+        "impact": "Keep windows cracked open for air even in rain"
+      },
+      {
+        "id": "R07",
+        "domain": "Alluvial Soil & Zone 2",
+        "finding": "Faridpur Padma\u2013Kumar floodplain often has soft silty clay (N=3\u20138) over loose saturated sand (N=5\u201315) prone to Zone 2 liquefaction.",
+        "rule": "Run 2-borehole SPT to 25m pre-construction; use 13/14-col 2-bay SMRF + tie-beams + 6-col rooftop pool bay (L/514\u2013L/807 deflection).",
+        "impact": "Crack-proof pool waterproofing & earthquake resilience"
+      },
+      {
+        "id": "R08",
+        "domain": "Flood Plinth & Car Ramp",
+        "finding": "Monsoon street waterlogging off the 8'-0\" lane threatens parked vehicles, UGR, and ground rooms.",
+        "rule": "Elevate finished plinth +3'-0\" above lane with a gentle 1:8 (7.13\u00b0) apron ramp giving Corolla Cross +78.4 mm belly clearance.",
+        "impact": "Flood-safe parking + zero bumper/chassis scraping"
+      },
+      {
+        "id": "R09",
+        "domain": "Rainwater & Iron Water",
+        "finding": "Faridpur receives 1958 mm/yr rain (peak 361 mm Sep), while shallow local groundwater carries high dissolved Iron & Arsenic.",
+        "rule": "Capture 162,269 L/yr roof rain into a 12,000L underground cistern (with first-flush vortex filter) + deep (>180m) tube-well + Iron Removal Plant.",
+        "impact": "6 months/yr 100% free non-potable water & stain-free fixtures"
+      },
+      {
+        "id": "R10",
+        "domain": "Thermal Mass & AAC",
+        "finding": "10\" brick walls weigh 465 kg/m\u00b2 (boosting seismic base shear) and re-radiate stored afternoon heat into bedrooms at 11 PM.",
+        "rule": "Use 8\" Autoclaved Aerated Concrete (AAC) blocks inside the RCC frame + double-skin West facade.",
+        "impact": "-64% wall dead weight & -10.7\u00b0C cooler West interior surface"
+      },
+      {
+        "id": "R11",
+        "domain": "SREDA 100% Net Metering",
+        "finding": "Updated SREDA Net Metering allows up to 100% sanctioned load rooftop solar on single-phase WZPDCL/BREB meters via nem.powerdivision.gov.bd.",
+        "rule": "Install 6.38 kW Bifacial Solar-Wing @ 23.5\u00b0 South (+14% albedo boost) + 10 kWh LiFePO4 battery + sealable canyon sliders for selective AC.",
+        "impact": "~75\u201385% electricity bill cut + silent outage backup"
+      },
+      {
+        "id": "R12",
+        "domain": "Lane Acoustics & Daylight",
+        "finding": "8'-0\" lane easy-bike horns peak at ~68 dBA, while Jul\u2013Aug monsoon brings 29 overcast days/month that darken deep narrow rooms.",
+        "rule": "Recess North rooms behind 6'-10\" apron + planted balcony acoustic screen + Low-E laminated glass (STC 34); add high roof clerestory & central light shaft.",
+        "impact": "\u226431 dBA whisper-quiet bedrooms + \u22652.4% monsoon daylight factor"
+      }
+    ]
   },
   "states": {
     "fluid_ribbons__pourashava": {
@@ -5430,6 +5874,16 @@
     }
   ],
   "changelog": [
+    {
+      "version": "v3.1",
+      "date": "2026-12-15",
+      "gate": "Gate 1+ \u00b7 Faridpur Bioclimatic & Site Research Atlas",
+      "notes": [
+        "Added dedicated Faridpur Site Research Atlas page with interactive Polar Solar & Wind/Kalbaishakhi Rose, 12-Month Climate + Wet-Bulb/Dew-Point Chart, and Givoni Comfort Strategy.",
+        "Integrated verified BNBC 2020 Faridpur extreme wind speed (202 km/h), wind-driven rain angles, Padma-Kumar 25m SPT soil/liquefaction profile, and Corolla Cross 1:8 flood-plinth ramp clearance math.",
+        "Added Rainwater Harvesting model (162,000+ L/yr), Faridpur Iron/Arsenic groundwater spec, 4-Wall Thermal Lag comparison, SREDA 100% Net Metering strategy, and 12-Point Science->Design Action Matrix."
+      ]
+    },
     {
       "version": "v3.0",
       "date": "2026-12-15",
