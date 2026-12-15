@@ -1,4 +1,4 @@
-export type MorphologyId = 'terracotta_villa';
+export type MorphologyId = 'monolith_arch';
 export type SetbackId = 'pourashava' | 'bnbc';
 export type SeasonId = 'apr_peak' | 'jun_solstice' | 'sep_monsoon' | 'dec_winter';
 export type FloorSlice = 'all' | 'roof' | 'f2' | 'f1' | 'gf';

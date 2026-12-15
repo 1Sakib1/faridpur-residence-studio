@@ -1,38 +1,38 @@
 {
   "comparison_matrix": [
     {
-      "key": "terracotta_villa__pourashava",
-      "code": "V5",
-      "name": "Terracotta Courtyard Villa (v5.0)",
+      "key": "monolith_arch__pourashava",
+      "code": "V6",
+      "name": "The Monolith Arch House (v6.0)",
       "setback": "Pourashava",
-      "enclosed_sqft": 2381,
-      "balcony_sqft": 485,
+      "enclosed_sqft": 2483,
+      "balcony_sqft": 465,
       "west_heat_red_pct": 57.6,
-      "ac_tonnage_tr": 4.68,
-      "ach": 7.2,
-      "pool_deflection": "L/807",
+      "ac_tonnage_tr": 5.17,
+      "ach": 6.8,
+      "pool_deflection": "L/713",
       "parking_gap_in": 40.3,
       "parking_status": "PASS",
-      "phase1_shallow_lakh": 51.7,
-      "total_shallow_lakh": 106.3,
-      "overall_score": 89.7
+      "phase1_shallow_lakh": 53.5,
+      "total_shallow_lakh": 108.9,
+      "overall_score": 88.3
     },
     {
-      "key": "terracotta_villa__bnbc",
-      "code": "V5",
-      "name": "Terracotta Courtyard Villa (v5.0)",
+      "key": "monolith_arch__bnbc",
+      "code": "V6",
+      "name": "The Monolith Arch House (v6.0)",
       "setback": "Strict BNBC",
-      "enclosed_sqft": 2084,
-      "balcony_sqft": 407,
+      "enclosed_sqft": 2180,
+      "balcony_sqft": 391,
       "west_heat_red_pct": 57.6,
-      "ac_tonnage_tr": 4.34,
-      "ach": 10.3,
-      "pool_deflection": "L/799",
+      "ac_tonnage_tr": 4.81,
+      "ach": 9.8,
+      "pool_deflection": "L/739",
       "parking_gap_in": 25.9,
       "parking_status": "WARN",
-      "phase1_shallow_lakh": 47.4,
-      "total_shallow_lakh": 97.9,
-      "overall_score": 89.9
+      "phase1_shallow_lakh": 49.0,
+      "total_shallow_lakh": 100.3,
+      "overall_score": 89.2
     }
   ]
 }

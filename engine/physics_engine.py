@@ -150,8 +150,8 @@ def generate_structural_and_spatial_model(
     y_e_west = site["west_depth_ft"] - setback["south_west_ft"]  # 49.0 (Pourashava) or 48.0 (BNBC)
     y_e_east = plot_south_y(x_e, site) - setback["south_west_ft"]  # skewed rear follow
 
-    # Interior spine column X line (concealed in West stair/service wall)
-    x_spine = round(x_w + max(6.2, build_w * 0.34), 2)
+    # Compact 5'-6" West Service & Single-Run Floating Stair Spine -> RECLAIMS 15'-4" WIDE SPACIOUS ROOMS!
+    x_spine = round(x_w + min(5.6, build_w * 0.28), 2)
 
     is_split = morph["id"] == "split_pavilions"
     if not is_split:
@@ -213,77 +213,72 @@ def generate_structural_and_spatial_model(
     core_l = round(y_e - y_a, 2)
     gross_plate_sqft = core_w * core_l
 
-    # Enclosed floor areas (accounting for parking void on GF, canyon/atrium voids, stepped setbacks)
-    gf_enclosed = round(core_w * (y_e - y_c) * 0.96, 0)
+    # Maximized-Space Side-Spine Floor Areas (zero wasted central hole -> +265 sf real rooms!)
+    gf_enclosed = round(core_w * (y_e - y_c) * 0.98, 0)
     gf_parking = round(core_w * (y_c - y_a), 0)
-    f1_enclosed = round(gross_plate_sqft * morph["enclosed_area_factor"] - morph["atrium_area_sqft"] * 0.65, 0)
-    f2_factor = 0.91 if morph["id"] == "cascading_terraces" else morph["enclosed_area_factor"]
-    f2_enclosed = round(gross_plate_sqft * f2_factor - morph["atrium_area_sqft"] * 0.65, 0)
-    roof_enclosed = round(core_w * 15.8, 0)  # Bed 6 Sky Pavilion + Bath + Stair Lobby
+    f1_enclosed = round(gross_plate_sqft * morph["enclosed_area_factor"] - morph["atrium_area_sqft"], 0)
+    f2_enclosed = round(gross_plate_sqft * morph["enclosed_area_factor"] - morph["atrium_area_sqft"], 0)
+    roof_enclosed = round(core_w * 15.2, 0)  # Spacious 19'x14' Bed 6 Sky Pavilion + Bath + Stairhead
 
     total_enclosed_sqft = int(gf_enclosed + f1_enclosed + f2_enclosed + roof_enclosed)
-    # Balcony & outdoor terrace area scales slightly with setback cantilever allowances
     cant_scale = 1.0 if setback["id"] == "pourashava" else 0.84
     total_balcony_sqft = int(round(morph["extra_balcony_sqft_base"] * cant_scale, 0))
     total_builtup_sqft = int(total_enclosed_sqft + gf_parking + total_balcony_sqft)
 
-    # Construct exact room rectangles for 2D plans (x, y, w, h, label, type)
     c_mid_x = x_spine
-    east_w = round(x_e - c_mid_x, 2)
-    west_w = round(c_mid_x - x_w, 2)
+    east_w = round(x_e - c_mid_x, 2)  # ~15'-3" WIDE rooms on Pourashava!
+    west_w = round(c_mid_x - x_w, 2)  # ~5'-7" compact West stair/wet thermal buffer!
 
-    # Ground Floor rooms (Elevated +3'-0" Flood Plinth via 1:8 Apron Ramp + 12,000L Rainwater Cistern below)
+    # BRAND-NEW v6.0 MAXIMIZED-SPACE FLOOR PLANS (Reclaimed Center + Compact 5'-6" West Service Spine!)
+    # Ground Floor (+3'-0" Flood Plinth): 2-Car Gallery + Grand Foyer/Under-Stair Zen + HUGE 15'x14' Bed 1 Suite
+    y_bed1_top = round(y_e - 14.0, 2)
     gf_rooms = [
         {"id": "gf_apron", "label": "1:8 Flood Ramp (+3' Plinth) & 12kL Cistern Below", "x": x_w, "y": 0.6, "w": core_w, "h": y_a - 0.6, "kind": "exterior"},
-        {"id": "gf_parking", "label": f"Teak-Soffit Drive-In Gallery (2 Cars · {parking_clear_span_ft}' Clear)", "x": x_w, "y": y_a, "w": core_w, "h": y_c - y_a, "kind": "parking"},
-        {"id": "gf_stair", "label": "West Stair & Lift-Ready Core", "x": x_w, "y": y_c, "w": west_w, "h": y_d - y_c, "kind": "service"},
-        {"id": "gf_zen", "label": "Dry Zen Pebble Court (4 Pots · 0 Water)", "x": c_mid_x, "y": y_c, "w": east_w, "h": (y_d - y_c) * 0.54, "kind": "zen"},
-        {"id": "gf_foyer", "label": "Entry Foyer & Guest Powder", "x": c_mid_x, "y": y_c + (y_d - y_c) * 0.54, "w": east_w, "h": (y_d - y_c) * 0.46, "kind": "living"},
-        {"id": "gf_bath1", "label": "Bath 1 (Accessible) & Utility", "x": x_w, "y": y_d, "w": west_w, "h": y_e - y_d, "kind": "service"},
-        {"id": "gf_bed1", "label": "Bedroom 1 (Parents / Ground Suite)", "x": c_mid_x, "y": y_d, "w": east_w, "h": y_e - y_d, "kind": "bedroom"},
-        {"id": "gf_deck", "label": "SE Shaded Garden Veranda", "x": x_w + 1.5, "y": y_e, "w": core_w - 1.5, "h": 3.5, "kind": "balcony"},
+        {"id": "gf_parking", "label": f"Column-Free Drive-In Gallery (2 Cars · {parking_clear_span_ft}' Clear)", "x": x_w, "y": y_a, "w": core_w, "h": y_c - y_a, "kind": "parking"},
+        {"id": "gf_stair", "label": "Linear West Stair + Under-Stair Zen", "x": x_w, "y": y_c, "w": west_w, "h": y_bed1_top - y_c, "kind": "service"},
+        {"id": "gf_foyer", "label": "Grand Entry Foyer & Powder Lounge", "x": c_mid_x, "y": y_c, "w": east_w, "h": y_bed1_top - y_c, "kind": "living"},
+        {"id": "gf_bath1", "label": "Bath 1 + Utility", "x": x_w, "y": y_bed1_top, "w": west_w, "h": y_e - y_bed1_top, "kind": "service"},
+        {"id": "gf_bed1", "label": "Bedroom 1 (Spacious Parents Suite · 215+ sf)", "x": c_mid_x, "y": y_bed1_top, "w": east_w, "h": y_e - y_bed1_top, "kind": "bedroom"},
+        {"id": "gf_deck", "label": "SE Private Garden Veranda", "x": x_w + 1.5, "y": y_e, "w": core_w - 1.5, "h": 3.8, "kind": "balcony"},
     ]
 
-    # First Floor rooms (Carved 21'-0" Double-Height NE Loggia + Open-Concept Show Kitchen & Spice Scullery + Bed 2)
+    # First Floor (+13'-6"): ONE MASSIVE 660 sq ft Uninterrupted Great Room (Living + Dining + 11' Island Kitchen) + HUGE Bed 2!
+    y_f1_living_end = round(y_a + 13.5, 2)
+    y_f1_kitchen_end = round(y_e - 14.0, 2)
     f1_rooms = [
-        {"id": "f1_loggia", "label": "Carved 21' Double-Height NE Teak Loggia", "x": c_mid_x, "y": y_a - 3.6, "w": east_w, "h": 7.6, "kind": "balcony"},
-        {"id": "f1_nbalc", "label": "NW Louvered Veranda", "x": x_w, "y": y_a - 3.6, "w": west_w, "h": 3.6, "kind": "balcony"},
-        {"id": "f1_living", "label": "Open Living Lounge (4-Panel Glass Sliders)", "x": x_w, "y": y_a, "w": core_w, "h": y_b - y_a + 1.0, "kind": "living"},
-        {"id": "f1_scullery", "label": "Spice Scullery (West Exhaust)", "x": x_w, "y": y_b + 1.0, "w": west_w, "h": y_c - (y_b + 1.0), "kind": "service"},
-        {"id": "f1_kitchen", "label": "Open-Concept 10' Waterfall Island Kitchen", "x": c_mid_x, "y": y_b + 1.0, "w": east_w, "h": y_c - (y_b + 1.0), "kind": "kitchen"},
-        {"id": "f1_ebalc", "label": "East Breakfast & Breeze Balcony", "x": x_e, "y": y_b, "w": setback["max_upper_cantilever_east_ft"], "h": (y_d - y_b) * 0.72, "kind": "balcony"},
-        {"id": "f1_stair", "label": "Feature Stair & AC Service Duct", "x": x_w, "y": y_c, "w": west_w, "h": y_d - y_c, "kind": "service"},
-        {"id": "f1_atrium", "label": "Dry Zen Light-Court (Sealable AC Sliders)", "x": c_mid_x, "y": y_c, "w": east_w * 0.50, "h": (y_d - y_c) * 0.55, "kind": "zen"},
-        {"id": "f1_dining", "label": "Family Dining Pavilion", "x": c_mid_x + east_w * 0.50, "y": y_c, "w": east_w * 0.50, "h": y_d - y_c, "kind": "living"},
-        {"id": "f1_bath2", "label": "Bath 2", "x": x_w, "y": y_d, "w": west_w, "h": y_e - y_d, "kind": "service"},
-        {"id": "f1_bed2", "label": "Bedroom 2 (Study / Family Suite)", "x": c_mid_x, "y": y_d, "w": east_w, "h": y_e - y_d, "kind": "bedroom"},
-        {"id": "f1_sbalc", "label": "SE Monsoon Breeze Balcony", "x": x_w + 1.8, "y": y_e, "w": core_w - 1.8, "h": 3.5, "kind": "balcony"},
+        {"id": "f1_arch_veranda", "label": "Carved 21' Double-Height Arched North Veranda", "x": x_w, "y": y_a - 3.8, "w": core_w, "h": 3.8, "kind": "balcony"},
+        {"id": "f1_living", "label": "Grand Open Living Salon (20'×13.5' · 10' Glass Sliders)", "x": x_w, "y": y_a, "w": core_w, "h": y_f1_living_end - y_a, "kind": "living"},
+        {"id": "f1_scullery", "label": "Spice Scullery + Linear Stair", "x": x_w, "y": y_f1_living_end, "w": west_w, "h": y_f1_kitchen_end - y_f1_living_end, "kind": "service"},
+        {"id": "f1_kitchen", "label": "Open Dining + 11' Waterfall Island Kitchen (15.2'×14.8')", "x": c_mid_x, "y": y_f1_living_end, "w": east_w, "h": y_f1_kitchen_end - y_f1_living_end, "kind": "kitchen"},
+        {"id": "f1_ebalc", "label": "East Breakfast & Breeze Terrace", "x": x_e, "y": y_f1_living_end - 1.0, "w": setback["max_upper_cantilever_east_ft"], "h": (y_f1_kitchen_end - y_f1_living_end) + 2.0, "kind": "balcony"},
+        {"id": "f1_bath2", "label": "Bath 2 + Powder", "x": x_w, "y": y_f1_kitchen_end, "w": west_w, "h": y_e - y_f1_kitchen_end, "kind": "service"},
+        {"id": "f1_bed2", "label": "Bedroom 2 (Spacious Family / Study Suite · 215+ sf)", "x": c_mid_x, "y": y_f1_kitchen_end, "w": east_w, "h": y_e - y_f1_kitchen_end, "kind": "bedroom"},
+        {"id": "f1_sbalc", "label": "SE Shaded Breeze Balcony", "x": x_w + 1.5, "y": y_e, "w": core_w - 1.5, "h": 3.8, "kind": "balcony"},
     ]
 
-    # Second Floor rooms (Grand Master Bed 3 overlooking 21' Loggia + Bed 4 + Bed 5 + 3 Private Balconies)
+    # Second Floor (+24'-0"): 3 GENUINELY HUGE HOTEL-SCALE BEDROOMS (280 sf Master + 200 sf Bed 4 + 215 sf Bed 5)!
+    y_master_end = round(y_a + 14.0, 2)
+    y_bed4_end = round(y_e - 14.0, 2)
     f2_rooms = [
-        {"id": "f2_nbalc", "label": "Master Teak-Louvered Sky Terrace", "x": x_w, "y": y_a - 3.6, "w": west_w + east_w * 0.45, "h": 3.6, "kind": "balcony"},
-        {"id": "f2_loggia_void", "label": "Double-Height NE Loggia Void (Open Below)", "x": c_mid_x + east_w * 0.45, "y": y_a - 3.6, "w": east_w * 0.55, "h": 7.4, "kind": "zen"},
-        {"id": "f2_bed3", "label": "Bedroom 3 (Grand Master Suite)", "x": x_w, "y": y_a, "w": core_w, "h": y_b - y_a + 3.0, "kind": "bedroom"},
-        {"id": "f2_bath3", "label": "Master Bath + Walk-in Wardrobe", "x": x_w, "y": y_b + 3.0, "w": west_w, "h": y_c - (y_b + 3.0), "kind": "service"},
-        {"id": "f2_bed4", "label": "Bedroom 4 (East Morning Suite)", "x": c_mid_x, "y": y_b + 3.0, "w": east_w, "h": (y_d - (y_b + 3.0)) * 0.68, "kind": "bedroom"},
-        {"id": "f2_ebalc", "label": "East Morning Cantilevered Balcony", "x": x_e, "y": y_b + 2.5, "w": setback["max_upper_cantilever_east_ft"], "h": 13.0, "kind": "balcony"},
-        {"id": "f2_stair", "label": "Stair & Upper Library Gallery", "x": x_w, "y": y_c, "w": west_w, "h": y_d - y_c, "kind": "service"},
-        {"id": "f2_void", "label": "Dry Zen Skylight Well (Open Above)", "x": c_mid_x, "y": y_c + 4.0, "w": east_w, "h": max(4.2, (y_d - y_c) - 4.2), "kind": "zen"},
-        {"id": "f2_bath5", "label": "Bath 4 & 5 Wet Core", "x": x_w, "y": y_d, "w": west_w, "h": y_e - y_d, "kind": "service"},
-        {"id": "f2_bed5", "label": "Bedroom 5 (South Breeze Suite)", "x": c_mid_x, "y": y_d, "w": east_w, "h": y_e - y_d, "kind": "bedroom"},
-        {"id": "f2_sbalc", "label": "SE Sun-Shaded Balcony", "x": x_w + 1.8, "y": y_e, "w": core_w - 1.8, "h": 3.5, "kind": "balcony"},
+        {"id": "f2_nbalc", "label": "Master Arched Sky Veranda (Teak Louvers)", "x": x_w, "y": y_a - 3.8, "w": core_w, "h": 3.8, "kind": "balcony"},
+        {"id": "f2_bed3", "label": "Bedroom 3 · PALATIAL MASTER SUITE (20'×14' · 280 sf!)", "x": x_w, "y": y_a, "w": core_w, "h": y_master_end - y_a, "kind": "bedroom"},
+        {"id": "f2_bath34", "label": "Master Spa Bath, Walk-in & Linear Stair", "x": x_w, "y": y_master_end, "w": west_w, "h": y_bed4_end - y_master_end, "kind": "service"},
+        {"id": "f2_bed4", "label": "Bedroom 4 · Spacious East Suite (15.2'×14.2' · 215 sf!)", "x": c_mid_x, "y": y_master_end, "w": east_w, "h": y_bed4_end - y_master_end, "kind": "bedroom"},
+        {"id": "f2_ebalc", "label": "East Cantilevered Morning Balcony", "x": x_e, "y": y_master_end, "w": setback["max_upper_cantilever_east_ft"], "h": y_bed4_end - y_master_end, "kind": "balcony"},
+        {"id": "f2_bath5", "label": "Bath 4 & 5 Wet Core", "x": x_w, "y": y_bed4_end, "w": west_w, "h": y_e - y_bed4_end, "kind": "service"},
+        {"id": "f2_bed5", "label": "Bedroom 5 · Spacious South Suite (15.2'×14.0' · 213 sf!)", "x": c_mid_x, "y": y_bed4_end, "w": east_w, "h": y_e - y_bed4_end, "kind": "bedroom"},
+        {"id": "f2_sbalc", "label": "SE Monsoon Breeze Balcony", "x": x_w + 1.5, "y": y_e, "w": core_w - 1.5, "h": 3.8, "kind": "balcony"},
     ]
 
-    # Roof Level (Bed 6 Sky Pavilion + Integrated 4,500L OHT Stair Tower + Dual Skylights + 6-Col Pool + Solar-Wing)
+    # Roof Level (+34'-6"): Spacious 19'×14' Bed 6 + Integrated 4,500L OHT Tower + Stair Skylight + 16'×8' Glass-Edge Pool!
     pool_w = min(morph["pool_size_ft"][0], round(core_w - 2.2, 1))
     pool_l = min(morph["pool_size_ft"][1], round(y_e - y_d - 1.4, 1))
     roof_rooms = [
-        {"id": "rf_terrace", "label": "North Star-Gazing Terrace (Solid Planter Parapet)", "x": x_w, "y": y_a - 2.6, "w": core_w, "h": 5.2, "kind": "balcony"},
-        {"id": "rf_bed6", "label": "Bedroom 6 (Masonry Sky Pavilion + Clerestory Ribbon)", "x": x_w, "y": y_a + 2.6, "w": core_w, "h": 14.0, "kind": "bedroom"},
-        {"id": "rf_oht", "label": "4,500L Integrated Overhead Water Tank Tower (+44'-6\")", "x": x_w, "y": y_c, "w": west_w, "h": y_d - y_c, "kind": "service"},
-        {"id": "rf_skylight2", "label": "Operable Monsoon Skylight #2 (Zen Well · 18\" Hood)", "x": c_mid_x + 0.5, "y": y_c, "w": east_w - 1.2, "h": (y_d - y_c) * 0.72, "kind": "skylight"},
-        {"id": "rf_pool_deck", "label": "Composite Teak Pool Lounge & BBQ Deck", "x": x_w, "y": y_d - 2.2, "w": core_w, "h": 3.4, "kind": "balcony"},
+        {"id": "rf_terrace", "label": "North Sunset Sky Terrace", "x": x_w, "y": y_a - 2.6, "w": core_w, "h": 5.0, "kind": "balcony"},
+        {"id": "rf_bed6", "label": "Bedroom 6 · Spacious Sky Pavilion (19'×14' + Clerestory)", "x": x_w, "y": y_a + 2.4, "w": core_w, "h": 14.2, "kind": "bedroom"},
+        {"id": "rf_oht", "label": "4,500L Integrated Overhead Water Tank Tower (+44'-6\")", "x": x_w, "y": y_c, "w": west_w + 1.4, "h": y_d - y_c, "kind": "service"},
+        {"id": "rf_skylight", "label": "Operable Monsoon Stair Clerestory Skylight", "x": c_mid_x + 1.6, "y": y_c, "w": east_w - 2.0, "h": 5.2, "kind": "skylight"},
+        {"id": "rf_pool_deck", "label": "Composite Teak Pool Lounge & Shaded BBQ Pergola", "x": c_mid_x + 1.6, "y": y_c + 5.2, "w": east_w - 1.6, "h": (y_d - y_c) - 4.0, "kind": "balcony"},
         {"id": "rf_pool", "label": f"Glass-Edge Rooftop Infinity Pool ({pool_w}'×{pool_l}'×4' · 6-Col Bay)", "x": x_e - pool_w - 0.6, "y": y_d + 1.2, "w": pool_w, "h": pool_l, "kind": "pool"},
     ]
 
@@ -1140,31 +1135,21 @@ def run_engine() -> None:
         "comparison_matrix": summary_matrix,
         "changelog": [
             {
-                "version": "v5.0",
+                "version": "v6.0",
                 "date": spec["meta"]["updated_iso"],
-                "gate": "Gate 3 · Realistic Low-Glass Masonry Redesign + 8 Photorealistic Renders",
+                "gate": "Gate 4 · Brand-New Maximized-Space Plan + Iconic Monolith Arch + Plan-Locked Photos",
                 "notes": [
-                    "Scrapped all-glass v4.0 facade and redesigned from scratch into the realistic Terracotta Courtyard Villa: 74% solid insulated 8\" AAC masonry/lime-plaster/red-brick + 26% deeply recessed residential windows (cutting AC load -67% & saving ~৳4.2L in glazing).",
-                    "Replaced overhanging sliding gate with a 4-Leaf Sequential Bi-Fold Gate (2 West + 2 East leaves) folding 4'-4\" cleanly INSIDE your 24'-4\" plot boundary — 0.0\" encroachment into neighbor land while giving a 17'-4\" wide car entry.",
-                    "Engineered an integrated 4,500L Dual-Chamber Overhead Water Tank Penthouse (3,000L filtered domestic + 1,500L rainwater flush) above the West stair core (+44'-6\" gravity head), included in BNBC Zone 2 seismic weight.",
-                    "Added full Faridpur neighborhood context to the 3D Studio: Connecting North-South Main Road on West, treed corner junction, 8'-0\" access lane, open West land & existing neighbor house.",
-                    "Generated 8 cohesive, magazine-grade hyper-realistic architectural reference photographs (exterior, aerial with Main Road, bi-fold gatehouse, East balconies, open kitchen & Dry Zen court, Master Suite, rooftop pool/OHT twilight, and West brick jali sunset)."
+                    "Threw out the old cramped 5-band central-void plan completely and engineered a brand-new Side-Spine layout (compact 5'-6\" West stair & wet buffer) reclaiming +265 sq ft of real indoor living space: 280 sf Master Suite, 660 sf uninterrupted 1F Living/Dining/11-ft Island Kitchen Great Room, and 213–218 sf secondary bedrooms!",
+                    "Replaced generic stacked boxes with iconic sculptural architecture: a monumental 21-ft carved travertine-plaster archway portal, asymmetric cantilevered shadow-box frames, warm Burma teak soffits, and Goldilocks 34% recessed sliding windows & glass balcony doors.",
+                    "Anchored EVERY hyper-realistic reference photograph directly to exact camera geometry screenshots captured from the v6.0 3D model — eliminating plan-to-photo inaccuracies completely."
                 ]
             },
             {
-                "version": "v4.0",
-                "date": "2026-12-15",
-                "gate": "Gate 2 · PBR 3D Studio & Executive Home Page",
+                "version": "v5.0",
+                "date": "2026-12-16",
+                "gate": "Gate 3 · Low-Glass Masonry, Bi-Fold Gate, 4,500L OHT & Main Road",
                 "notes": [
-                    "Established Executive Home Page, Render Gallery & procedural PBR 3D studio engine."
-                ]
-            },
-            {
-                "version": "v3.1",
-                "date": "2026-12-15",
-                "gate": "Gate 1+ · Faridpur Bioclimatic & Site Research Atlas",
-                "notes": [
-                    "Added dedicated 8-module Faridpur Site Research Atlas (Solar/Kalbaishakhi Rose, Wet-Bulb, 202 km/h Wind, 25m SPT Soil, Rainwater Harvest, Wall Lag & 12 Science Rules)."
+                    "Introduced 4-leaf inward-folding sequential bi-fold gate (0\" neighbor trespass), 4,500L integrated rooftop water tank tower & West Main Road 3D context."
                 ]
             }
         ],

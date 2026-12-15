@@ -22,7 +22,7 @@ import {
   SeasonId,
   SeasonSunPath,
 } from '../types/studio';
-import { buildTerracottaVilla, BuiltVillaHandles, PLINTH_Y } from '../three/buildTerracottaVilla';
+import { buildArchVilla, BuiltVillaHandles, PLINTH_Y } from '../three/buildArchVilla';
 import { createTropicalEnvMap } from '../three/textures';
 
 interface Viewport3DProps {
@@ -31,18 +31,20 @@ interface Viewport3DProps {
   sunPaths: Record<SeasonId, SeasonSunPath>;
   usePiling: boolean;
   initialCam?: CameraPreset;
+  cleanCaptureMode?: boolean;
+  initialHour?: number;
 }
 
 export const CAMERA_PRESETS: Record<
   CameraPreset,
   { label: string; pos: [number, number, number]; target: [number, number, number] }
 > = {
-  hero: { label: '3/4 Hero Street', pos: [52, 32, -82], target: [0, 21, 0] },
-  mainroad: { label: 'Main Road → 8\' Lane', pos: [-96, 48, -86], target: [-18, 12, 6] },
-  street: { label: "Bi-Fold Gate Eye-Level", pos: [14, 10, -58], target: [0, 14, -4] },
-  east: { label: 'East Balconies', pos: [74, 30, 10], target: [0, 21, 2] },
-  west: { label: 'West Brick Jali', pos: [-74, 28, -12], target: [0, 21, 2] },
-  roof: { label: 'Roof Pool, OHT & Solar', pos: [44, 64, 52], target: [0, 36, 6] },
+  hero: { label: '3/4 Hero Street', pos: [54, 28, -94], target: [0, 22, 0] },
+  mainroad: { label: 'Main Road → 8\' Lane', pos: [-98, 48, -90], target: [-16, 14, 6] },
+  street: { label: "Bi-Fold Gate Eye-Level", pos: [14, 11, -72], target: [0, 17, -2] },
+  east: { label: 'East Balconies', pos: [78, 28, 6], target: [0, 22, 2] },
+  west: { label: 'West Brick Jali', pos: [-82, 30, -8], target: [0, 22, 2] },
+  roof: { label: 'Roof Pool, OHT & Solar', pos: [46, 66, 54], target: [0, 36, 6] },
   top: { label: 'Site + Main Road Plan', pos: [-22, 145, 0.1], target: [-22, 0, 2] },
 };
 
@@ -80,6 +82,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   sunPaths,
   usePiling,
   initialCam = 'hero',
+  cleanCaptureMode = false,
+  initialHour = 15.25,
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const handlesRef = useRef<BuiltVillaHandles | null>(null);
@@ -91,7 +95,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   const sceneRef = useRef<THREE.Scene | null>(null);
 
   const [seasonId, setSeasonId] = useState<SeasonId>('apr_peak');
-  const [hour, setHour] = useState<number>(15.25);
+  const [hour, setHour] = useState<number>(initialHour);
   const [isPlayingSun, setIsPlayingSun] = useState<boolean>(false);
   const [floorSlice, setFloorSlice] = useState<FloorSlice>('all');
   const [xray, setXray] = useState<boolean>(false);
@@ -253,7 +257,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     const scene = sceneRef.current;
     if (!scene) return;
     if (handlesRef.current) scene.remove(handlesRef.current.root);
-    const built = buildTerracottaVilla(state);
+    const built = buildArchVilla(state, cleanCaptureMode);
     // Initialize bi-fold gate immediately to its open/closed folded pose (100% inside plot!)
     const initOpen = gateOpenRef.current ? 1.0 : 0.0;
     for (const bg of built.biFoldGates) {
@@ -263,7 +267,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     }
     scene.add(built.root);
     handlesRef.current = built;
-  }, [state]);
+  }, [state, cleanCaptureMode]);
 
   useEffect(() => {
     const h = handlesRef.current;
@@ -327,6 +331,14 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   const p1Cost = usePiling ? state.physics.boq.phase1_piled_lakh : state.physics.boq.phase1_shallow_lakh;
   const parkStatus = state.physics.vehicles.status;
 
+  if (cleanCaptureMode) {
+    return (
+      <div className="h-screen w-screen overflow-hidden bg-[#0d131d]">
+        <div ref={mountRef} className="h-full w-full" />
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-3">
       <div className="relative h-[600px] lg:h-[670px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#0d131d] shadow-2xl">
@@ -336,12 +348,12 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         <div className="pointer-events-none absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/80 bg-slate-950/85 px-4 py-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-amber-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
-              v5.0 REALISTIC MASONRY
+              v6.0 MONOLITH ARCH
             </span>
             <h2 className="text-sm font-bold text-white">{morphology.name}</h2>
           </div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-            74% solid insulated plaster &amp; red brick · 26% recessed windows · 4-leaf sequential bi-fold gate (0&quot; neighbor trespass) · integrated 4,500L roof water tank · Connecting West Main Road modeled.
+            21&apos; carved travertine arch portal · 66% sculpted masonry / 34% wide sliding glass doors &amp; windows · 5&apos;-6&quot; West stair spine unlocking 292 sf Master &amp; 660 sf 1F Great Room · 4-leaf bi-fold gate · 4,500L OHT tower.
           </p>
         </div>
 
@@ -481,8 +493,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         {/* Bottom Telemetry Bar */}
         <div className="absolute inset-x-0 bottom-0 grid grid-cols-3 sm:grid-cols-6 divide-x divide-slate-800 border-t border-slate-800 bg-slate-950/90 backdrop-blur-md">
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase text-slate-400">Masonry / Glass</div>
-            <div className="font-mono text-xs font-bold text-emerald-400">74% Solid / 26% Glass</div>
+            <div className="text-[10px] uppercase text-slate-400">Masonry / Sliding Glass</div>
+            <div className="font-mono text-xs font-bold text-emerald-400">66% Solid / 34% Sliders</div>
           </div>
           <div className="px-3 py-2">
             <div className="text-[10px] uppercase text-slate-400">Peak AC / Airflow</div>

@@ -74,7 +74,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-white">
-              Setback Baseline Comparison · Terracotta Courtyard Villa (v5.0: Pourashava vs. Strict BNBC 2020)
+              Setback Baseline Comparison · The Monolith Arch House (v6.0: Pourashava vs. Strict BNBC 2020)
             </h2>
             <p className="text-xs text-slate-400">
               Click any row to load that exact calculated model into the 3D &amp; 2D Studio. All values computed live by{' '}
@@ -424,7 +424,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
           Bangladesh Humidity (76–84% Monsoon RH) &amp; Indoor Botanical Science
         </div>
         <p className="mt-2 text-xs leading-relaxed text-slate-300">
-          High humidity in Faridpur does not kill tropical plants — <strong className="text-white">low indoor floor-level sunlight, fungal root rot in permanent soil pits, and Aedes (Dengue) mosquitoes in standing indoor water</strong> are the real engineering failures. Every v3.0 morphology eliminates indoor water ponds and soil pits completely, substituting a <strong className="text-emerald-300">100% bone-dry river-pebble Zen court + 4 movable ceramic pots</strong> (low-light champions: <em>ZZ Plant, Snake Plant / Sansevieria, Rhapis Lady Palm, Golden Pothos, Peace Lily</em>) while moving flowering trees and palms (<em>Bougainvillea, Kathgolap, Areca Palm, Kamini</em>) outdoors onto the {morphology.balcony_count} sunlit balconies.
+          High humidity in Faridpur does not kill tropical plants — <strong className="text-white">low indoor floor-level sunlight, fungal root rot in permanent soil pits, and Aedes (Dengue) mosquitoes in standing indoor water</strong> are the real engineering failures. Our v6.0 Side-Spine design eliminates dead indoor water ponds and soil pits completely, tucking a compact <strong className="text-emerald-300">100% bone-dry under-stair river-pebble Zen court + ceramic pots</strong> (low-light champions: <em>ZZ Plant, Snake Plant / Sansevieria, Rhapis Lady Palm, Golden Pothos, Peace Lily</em>) while moving flowering bougainvillea and palms outdoors onto the {morphology.balcony_count} sunlit balconies — reclaiming +265 sq ft of spacious living area!
         </p>
       </div>
     </div>

@@ -48,10 +48,10 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                ['gf', 'Ground · Parking & Gates'],
-                ['f1', '1F · Open Kitchen & Living'],
-                ['f2', '2F · 3 Private Suites'],
-                ['roof', 'Roof · Pool, Bed 6 & Solar'],
+                ['gf', 'Ground · 2-Car & Bed 1 (213 sf)'],
+                ['f1', '1F · 660 sf Great Room & Bed 2'],
+                ['f2', '2F · 292 sf Master & 2 Suites'],
+                ['roof', 'Roof · Pool, 4,500L OHT & Bed 6'],
                 ['section', 'Longitudinal Section'],
               ] as [PlanView, string][]
             ).map(([k, lbl]) => (
@@ -102,8 +102,8 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
               <text x={px(12.16)} y={py(-4.4)} textAnchor="middle" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="JetBrains Mono">
                 8&apos;-0&quot; NORTH ACCESS LANE (ENTRY FROM WEST MAIN ROAD)
               </text>
-              <text x={px(12.16)} y={py(-2.1)} textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono">
-                Frontage: 24&apos;-4&quot; · 4-Leaf Sequential Bi-Fold Gate (17&apos;-4&quot;, 0&quot; Trespass) + 3&apos;-6&quot; Wicket
+              <text x={px(12.16)} y={py(-2.1)} textAnchor="middle" fill="#94a3b8" fontSize="8.3" fontFamily="JetBrains Mono">
+                24&apos;-4&quot; Frontage · 4-Leaf Bi-Fold Gate (17&apos;-4&quot;, 0&quot; Trespass) + 3&apos;-6&quot; Wicket
               </text>
 
               {/* Exact Trapezoidal Property Line (24'-4" N x 52'-0" W / 55'-8" E) */}
@@ -145,10 +145,13 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
               {activeRooms.map((r) => {
                 const st = ROOM_STYLE[r.kind];
                 const isParking = r.kind === 'parking';
-                const labelY = isParking ? py(r.y + 0.85) : py(r.y + r.h / 2) - 2;
-                const dimY = isParking ? py(r.y + 1.55) : py(r.y + r.h / 2) + 10;
-                const maxChars = r.w < 8 ? 16 : 30;
+                const isNarrowEast = r.w <= 3.0;
+                const isSpineBox = r.w > 3.0 && r.w < 7.0;
+                const labelY = isParking ? py(r.y + 1.0) : py(r.y + r.h / 2) - 4;
+                const dimY = isParking ? py(r.y + 1.9) : py(r.y + r.h / 2) + 8;
+                const maxChars = isSpineBox ? 11 : 30;
                 const shortLabel = r.label.length > maxChars ? r.label.slice(0, maxChars - 1) + '…' : r.label;
+                const areaSqft = Math.round(r.w * r.h);
                 return (
                   <g key={r.id}>
                     <rect
@@ -161,26 +164,44 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                       stroke={st.stroke}
                       strokeWidth="1.5"
                     />
-                    <text
-                      x={px(r.x + r.w / 2)}
-                      y={labelY}
-                      textAnchor="middle"
-                      fill={st.text}
-                      fontSize={r.w < 8 ? 7.4 : 9.0}
-                      fontWeight="700"
-                    >
-                      {shortLabel}
-                    </text>
-                    <text
-                      x={px(r.x + r.w / 2)}
-                      y={dimY}
-                      textAnchor="middle"
-                      fill="#94a3b8"
-                      fontSize="7.8"
-                      fontFamily="JetBrains Mono"
-                    >
-                      {r.w.toFixed(1)}&apos; × {r.h.toFixed(1)}&apos;
-                    </text>
+                    {isNarrowEast ? (
+                      <text
+                        x={px(r.x + r.w / 2)}
+                        y={py(r.y + r.h / 2)}
+                        textAnchor="middle"
+                        fill={st.text}
+                        fontSize="7.2"
+                        fontWeight="700"
+                        transform={`rotate(90 ${px(r.x + r.w / 2)} ${py(r.y + r.h / 2)})`}
+                      >
+                        {r.label.slice(0, 20)} ({r.w.toFixed(1)}&apos;)
+                      </text>
+                    ) : (
+                      <>
+                        <text
+                          x={px(r.x + r.w / 2)}
+                          y={labelY}
+                          textAnchor="middle"
+                          fill={st.text}
+                          fontSize={isSpineBox ? 6.6 : 8.6}
+                          fontWeight="700"
+                        >
+                          {shortLabel}
+                        </text>
+                        <text
+                          x={px(r.x + r.w / 2)}
+                          y={dimY}
+                          textAnchor="middle"
+                          fill="#94a3b8"
+                          fontSize={isSpineBox ? 6.4 : 7.5}
+                          fontFamily="JetBrains Mono"
+                        >
+                          {isSpineBox
+                            ? `${r.w.toFixed(1)}'×${r.h.toFixed(1)}'`
+                            : `${r.w.toFixed(1)}' × ${r.h.toFixed(1)}' (${areaSqft} sf)`}
+                        </text>
+                      </>
+                    )}
                   </g>
                 );
               })}
@@ -386,10 +407,10 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
 
               {/* 4 Floor Slabs (GF, 1F, 2F, Roof) */}
               {[
-                { y: 360, lbl: "GF (+0'-0\") · Drive-In Gallery + Dry Zen + Bed 1" },
-                { y: 282, lbl: "1F (+10'-6\") · Open Kitchen + Living + Bed 2 + Balconies" },
-                { y: 204, lbl: "2F (+21'-0\") · Master Bed 3 + Bed 4 + Bed 5 + Sky-Garden" },
-                { y: 126, lbl: "ROOF (+31'-6\") · 6-Col Pool Bay + Bed 6 + Roof Skylights" },
+                { y: 360, lbl: "GF (+3'-0\" Flood Plinth) · 2-Car Gallery + 152 sf Foyer + 213 sf Bed 1" },
+                { y: 282, lbl: "1F (+13'-6\") · 660 sf Open Great Room (Living + 11' Island) + 213 sf Bed 2" },
+                { y: 204, lbl: "2F (+24'-0\") · 292 sf Palatial Master + 210 sf Bed 4 + 213 sf Bed 5" },
+                { y: 126, lbl: "ROOF (+34'-6\") · 6-Col Pool Bay + 4,500L OHT (+44'-6\") + 296 sf Bed 6" },
               ].map((sl, idx) => (
                 <g key={idx}>
                   <rect x="108" y={sl.y} width="528" height="8" rx="3" fill="#e2e8f0" />
@@ -397,7 +418,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                 </g>
               ))}
 
-              {/* Central Dry Zen Stack-Effect Shaft / Thermal Canyon */}
+              {/* Compact 5'-6" West Linear Staircase + Clerestory Thermal Stack */}
               <rect
                 x="355"
                 y="134"
@@ -408,8 +429,8 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                 stroke="#34d399"
                 strokeDasharray="5 3"
               />
-              <text x="394" y="255" textAnchor="middle" fill="#6ee7b7" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono">
-                DRY ZEN LIGHT-WELL
+              <text x="394" y="255" textAnchor="middle" fill="#6ee7b7" fontSize="9.2" fontWeight="700" fontFamily="JetBrains Mono">
+                5&apos;-6&quot; WEST STAIR STACK
               </text>
 
               {/* Integrated 4,500L Overhead Water Tank Penthouse Tower above West Stair Core */}

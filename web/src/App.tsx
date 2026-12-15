@@ -40,7 +40,7 @@ function getInitialParam<T extends string>(key: string, allowed: readonly T[], f
 }
 
 export function App() {
-  const morphId: MorphologyId = 'terracotta_villa';
+  const morphId: MorphologyId = 'monolith_arch';
   const [setbackId, setSetbackId] = useState<SetbackId>(() =>
     getInitialParam('sb', ['pourashava', 'bnbc'] as const, 'pourashava')
   );
@@ -56,6 +56,35 @@ export function App() {
   const stateKey = `${morphId}__${setbackId}`;
   const activeState = DATA.states[stateKey];
   const activeMorph = DATA.morphologies[0];
+
+  // Clean UI-free exact 3D camera geometry capture mode (?shot=hero|mainroad|street|east|west|roof&hour=15.5)
+  const shotParam = (() => {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const s = sp.get('shot') as CameraPreset | null;
+      const hr = parseFloat(sp.get('hour') || '15.25');
+      if (s && (['hero', 'mainroad', 'street', 'east', 'west', 'roof', 'top'] as const).includes(s)) {
+        return { cam: s, hour: Number.isFinite(hr) ? hr : 15.25 };
+      }
+    } catch {
+      // ignore
+    }
+    return null;
+  })();
+
+  if (shotParam) {
+    return (
+      <Viewport3D
+        state={activeState}
+        morphology={activeMorph}
+        sunPaths={DATA.sun_paths}
+        usePiling={usePiling}
+        initialCam={shotParam.cam}
+        cleanCaptureMode
+        initialHour={shotParam.hour}
+      />
+    );
+  }
 
   const togglePinRule = (rule: ResearchAtlasData['design_rules'][number]) => {
     setPinnedRules((prev) =>
@@ -136,7 +165,7 @@ export function App() {
             {(
               [
                 ['home', 'Home', Home],
-                ['gallery', 'Photo Gallery (8)', ImageIcon],
+                ['gallery', 'Visual Gallery (6)', ImageIcon],
                 ['research', 'Site Research Atlas', BookOpen],
                 ['3d', 'Interactive 3D Studio', Box],
                 ['plans', '2D Plans & Parking', LayoutGrid],

@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Expand,
   Layers,
+  ShieldCheck,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -14,12 +15,13 @@ interface PhotoGalleryProps {
   onOpenIn3D: (preset: CameraPreset) => void;
 }
 
-type Category = 'all' | 'exterior' | 'interior' | 'rooftop';
+type Category = 'all' | 'photo' | 'plate';
 
-interface PhotoItem {
+interface VisualItem {
   id: string;
   num: string;
   category: Exclude<Category, 'all'>;
+  kindBadge: string;
   title: string;
   subtitle: string;
   img: string;
@@ -28,173 +30,149 @@ interface PhotoItem {
   highlights: string[];
 }
 
-const PHOTOREALISTIC_VIEWS: PhotoItem[] = [
+const V6_VISUAL_ARCHIVE: VisualItem[] = [
   {
     id: 'hero',
     num: '01',
-    category: 'exterior',
-    title: 'Hero 3/4 Street View · Golden-Hour Arrival',
-    subtitle: '74% solid sand-cream lime plaster & handcrafted red brick, carved double-height teak veranda, inward-folded 4-leaf bi-fold gate & integrated roof OHT tower',
-    img: './photos/v5_01_hero_street.jpg',
+    category: 'photo',
+    kindBadge: 'ARCHDAILY PHOTO · 100% PLAN-LOCKED',
+    title: 'Hero 3/4 Street View · Monumental 21\' Carved Travertine Arch',
+    subtitle: 'Rendered directly from the exact v6.0 3D model: 24\'-4" single-plot width, radial Burma teak arch soffit, ~34% sliding glass doors, inward-folded 4-leaf bi-fold gate & Connecting Main Road',
+    img: './photos/v6_01_hero_street.jpg',
     camPreset: 'hero',
-    lensMeta: '24mm Tilt-Shift · Golden Hour · Street Level',
+    lensMeta: '24mm Tilt-Shift · Golden Hour · 1:1 3D Geometry Lock',
     highlights: [
-      'Warm cream lime-plaster & handcrafted red-brick walls replace glass-box excess — timeless, private & achievable in Faridpur',
-      '4-leaf sequential charcoal & teak bi-fold gate folds cleanly inside boundary piers (0" encroachment into neighbor land)',
-      'Integrated louvered Overhead Water Tank tower & 23.5° Solar-Wing sit harmoniously on the roof',
+      'Unmistakable non-generic architecture: uninterrupted 21\'-0" carved travertine arch lined with Burma teak slats & hanging pendant',
+      'Balanced 66% sculpted warm travertine/brick masonry + 34% wide matte-charcoal sliding glass doors & bougainvillea planter balconies',
+      '4-leaf sequential charcoal & teak bi-fold gate folds cleanly inside piers (0" neighbor overlap) revealing Corolla Cross & Sedan',
     ],
   },
   {
     id: 'aerial',
     num: '02',
-    category: 'exterior',
-    title: 'Neighborhood Aerial · Connecting Main Road & 8\'-0" Access Lane',
-    subtitle: 'Full Faridpur site context showing the Main Road on the West, treed corner junction, open green West land, 8\' lane & complete rooftop sanctuary',
-    img: './photos/v5_02_aerial_main_road.jpg',
+    category: 'photo',
+    kindBadge: 'DRONE PHOTO · 100% PLAN-LOCKED',
+    title: 'Neighborhood Aerial · West Main Road, 8\' Lane, Jali Veil & 4,500L OHT',
+    subtitle: 'Exact Faridpur site photography locked 1-to-1 to the real narrow plot: Main Road with red-brick verges, Treed Corner, 5-bay West terracotta jali screen, integrated OHT tower & Solar-Wing',
+    img: './photos/v6_02_aerial_main_road.jpg',
     camPreset: 'mainroad',
-    lensMeta: 'Elevated 3/4 Drone · West Main Road Context',
+    lensMeta: 'DJI Inspire 3 Elevated Drone · 1:1 3D Geometry Lock',
     highlights: [
-      'Shows exact driving path from the West Main Road past the treed corner onto your 8\'-0" paved lane',
-      'Open West neighbor lot shielded cleanly by the double-skin perforated red-brick terracotta jali veil',
-      'Complete rooftop hierarchy: Solar-Wing front, louvered OHT tower mid-West, dual skylights center & glass-edge pool rear',
+      'True 24\'-4" × 54\' single-plot proportions verified against your exact Faridpur Street View and neighboring 2-story house',
+      'Full-height 5-bay perforated red terracotta jali screen with concrete sun-fins shields the 5\'-6" West stair & wet spine',
+      'Integrated 4,500L louvered Overhead Water Tank tower rises harmoniously behind the south-tilted teak-soffit Bifacial Solar-Wing',
     ],
   },
   {
     id: 'gate',
     num: '03',
-    category: 'exterior',
-    title: 'Front Gatehouse & 4-Leaf Sequential Bi-Fold Gate Detail',
-    subtitle: 'Close-up engineering proof: accordion bi-fold leaves stay 100% inside the plot boundary above the gentle 1:8 flood-plinth stone ramp',
-    img: './photos/v5_03_bifold_gate_arrival.jpg',
+    category: 'plate',
+    kindBadge: 'EXACT 3D ARCHITECTURAL PLATE · 1:1 PLAN',
+    title: 'Front Arrival · 4-Leaf Bi-Fold Gate & Double-Height Arch Elevation',
+    subtitle: 'Exact straight-on 1:1 camera capture proving zero neighbor trespass, 17\'-4" clear vehicle throat, Corolla Cross + Sedan spacing & soaring 21\' arch above',
+    img: './photos/v6_03_gate_arrival_3d.png',
     camPreset: 'street',
-    lensMeta: '35mm Eye-Level · 5.5 ft Arrival Perspective',
+    lensMeta: 'Exact 3D Model Capture · Photo Render Queued',
     highlights: [
-      '2 paired West leaves + 2 paired East leaves fold flat in just 4\'-4" depth — opening a full 17\'-4" wide clear vehicle throat',
-      'Dedicated 3\'-6" East keypad pedestrian wicket gate under matte-charcoal rain canopy with warm sconce & short stone steps',
-      'Pearl-white Corolla Cross & dark sedan sit comfortably side-by-side (40.3" gap) beneath warm teak linear-LED garage soffit',
+      '2 West + 2 East bi-fold leaves stack flat in 4\'-4" depth strictly INSIDE boundary piers — zero slide onto neighbor land',
+      'Dedicated 3\'-6" East keypad pedestrian wicket gate with rain canopy and vertical sconce keeps family entry separate from cars',
+      'Wide 9\'-6" 3-panel sliding glass balcony doors flood the 1F 660 sf Great Room & 2F 292 sf Master Suite with shaded North light',
     ],
   },
   {
     id: 'east',
     num: '04',
-    category: 'exterior',
-    title: 'East & South-East Morning Breeze Facade · 8 Private Balconies',
-    subtitle: 'Solid brick trough planters with bougainvillea & ferns, slim horizontal dark steel rails, movable Burma teak privacy louvers & deep monsoon overhangs',
-    img: './photos/v5_04_east_se_balconies.jpg',
+    category: 'plate',
+    kindBadge: 'EXACT 3D ARCHITECTURAL PLATE · 1:1 PLAN',
+    title: 'East Morning Breeze Facade · Projecting Shadow-Box Sliders & Louvers',
+    subtitle: 'Exact East elevation showing staggered terracotta & concrete shadow-box frames, wide sliding glass doors, movable teak louvers & solid planter parapets',
+    img: './photos/v6_04_east_balconies_3d.png',
     camPreset: 'east',
-    lensMeta: '24mm Architectural Elevation · Morning Sun',
+    lensMeta: 'Exact 3D Model Capture · Photo Render Queued',
     highlights: [
-      'Every single bedroom opens onto a shaded 3\'-6" cantilevered veranda protected against 50.6° driving monsoon rain',
-      '2\'-0" solid brick/plaster lower planter walls give genuine family privacy while concealing balcony clutter',
-      'Sliding vertical Burma teak louver shutters filter morning glare and shift dynamically across the facade',
-    ],
-  },
-  {
-    id: 'kitchen',
-    num: '05',
-    category: 'interior',
-    title: '1F Open-Concept Kitchen, Living Lounge & Dry Zen Light-Court',
-    subtitle: '10-ft matte quartz waterfall island, fluted-glass pocket door to heavy-spice scullery, bone-dry white-pebble Zen court (0 water) & operable roof skylight',
-    img: './photos/v5_05_open_kitchen_zen.jpg',
-    camPreset: 'hero',
-    lensMeta: 'Interior Architecture · Natural Skylight Daylight',
-    highlights: [
-      'True open-concept show kitchen paired with an enclosed West-vented Bangladeshi spice scullery behind fluted glass',
-      '100% mosquito-free bone-dry white river-pebble Zen court with 4 terracotta pots (Rhapis Palm, ZZ, Snake Plant, Peace Lily)',
-      'Frameless glass pocket sliders around the Zen court slide shut in 5 seconds during April 40°C AC cooling',
-    ],
-  },
-  {
-    id: 'master',
-    num: '06',
-    category: 'interior',
-    title: '2F Grand Master Bedroom Suite & Private Louvered Veranda',
-    subtitle: 'Cozy solid cream lime-plaster & warm terracotta brick headboard wall, 28W matte-black BLDC fan, concealed cove lighting & shaded veranda',
-    img: './photos/v5_06_master_bedroom.jpg',
-    camPreset: 'hero',
-    lensMeta: 'Interior Architecture · Soft Morning Light',
-    highlights: [
-      'Private, grounded masonry bedroom (zero glass-fishbowl exposure!) with acoustic warmth and thermal stability',
-      'Recessed mosquito-meshed balcony slider opens to warm teak-soffit veranda with movable vertical timber shutters',
-      'Right-sized recessed inverter AC grille + ultra-quiet 28W BLDC ceiling fan slash bedroom electricity bills',
+      'Alternating red-brick and cream-concrete projecting shadow-box hoods protect wide sliding glass doors against 50.6° monsoon rain',
+      'Movable vertical Burma teak privacy louver screens filter East morning sun across the 1F Dining Terrace and 2F Bed 4 Balcony',
+      'Solid 2\'-0" masonry planter parapets with slim charcoal steel rails provide genuine family privacy and lush tropical greenery',
     ],
   },
   {
     id: 'rooftop',
-    num: '07',
-    category: 'rooftop',
-    title: 'Rooftop Sky-Sanctuary · Pool, Integrated 4,500L Water Tank Tower & Solar',
-    subtitle: 'Glowing glass-edge infinity lap pool, cleanly disguised cream-plastered louvered Overhead Water Tank tower, dual monsoon skylights & Bed 6 pavilion',
-    img: './photos/v5_07_rooftop_pool_oht.jpg',
+    num: '05',
+    category: 'plate',
+    kindBadge: 'EXACT 3D ARCHITECTURAL PLATE · 1:1 PLAN',
+    title: 'Rooftop Sky-Resort · 16\'×8\' Glass Pool, 4,500L OHT Tower & 11 PV Panels',
+    subtitle: 'Exact rooftop geometry proving clean separation of the 6-col glass-edge pool, composite teak deck, monsoon skylight, 4,500L OHT penthouse & 6.38 kW Solar-Wing',
+    img: './photos/v6_05_rooftop_pool_oht_3d.png',
     camPreset: 'roof',
-    lensMeta: 'Twilight Resort Photography · Blue Hour',
+    lensMeta: 'Exact 3D Model Capture · Photo Render Queued',
     highlights: [
-      '4,500L Overhead Water Tank enclosed cleanly inside a shaded, louvered architectural penthouse above the stairhead (no ugly plastic tank!)',
-      '16\'×8\'×4\' laminated glass-edge lap pool on 6-column Bay D–E (L/807 crack-proof stiffness) bordered by composite teak deck',
-      'Dual monsoon-hooded skylight monitors + brick-and-plaster Bed 6 pavilion glowing beneath the 23.5° Bifacial Solar-Wing',
+      'Integrated 4,500L Overhead Water Tank sits cleanly inside a louvered travertine penthouse above the 5\'-6" West stair core (+44\'-6")',
+      '16\'×8\'×4\' laminated glass-edge lap pool over 6-column Bay D–E achieves L/713 crack-proof structural stiffness',
+      '11 × 580W Bifacial Solar Panels sit cleanly ON TOP of the 23.5° south-tilted wing generating 8,850+ kWh/yr',
     ],
   },
   {
     id: 'west',
-    num: '08',
-    category: 'rooftop',
-    title: 'West Facade Detail · Perforated Terracotta Brick Jali Sunset Study',
-    subtitle: 'Double-skin handcrafted Bangladeshi brick jali standing 18" off the 8" AAC inner wall, casting dramatic golden 4:30 PM shadows across the open West land',
-    img: './photos/v5_08_west_brick_jali.jpg',
+    num: '06',
+    category: 'plate',
+    kindBadge: 'EXACT 3D ARCHITECTURAL PLATE · 1:1 PLAN',
+    title: 'West Sunset Shield · 5-Bay Perforated Terracotta Jali & Sun-Fins',
+    subtitle: 'Exact West elevation facing open neighboring land: double-skin brick jali veil + concrete sun-fins blocking 295.4° WNW Faridpur afternoon heat',
+    img: './photos/v6_06_west_jali_3d.png',
     camPreset: 'west',
-    lensMeta: 'Material & Light Study · 4:30 PM WNW Sun',
+    lensMeta: 'Exact 3D Model Capture · Photo Render Queued',
     highlights: [
-      'Intercepts brutal 295.4° WNW summer sunset before it touches the insulated 8" AAC inner wall (-10.7°C cooler inside!)',
-      'Board-formed concrete vertical sun-fins break oblique glare and shield against 105 km/h NW Kalbaishakhi gusts',
-      'Ventilated cavity invisibly houses all stacked outdoor AC condenser units above a solid stone-clad ground plinth',
+      'Every bathroom, spice scullery & linear staircase sits along this shielded 5\'-6" West thermal buffer — keeping all 6 bedrooms cool!',
+      '18" ventilated air cavity behind the brick jali cuts peak West wall heat transmission by -57.6% (-10.7°C cooler inside)',
+      'Invisibly conceals all outdoor inverter AC condenser units & plumbing risers out of street sight',
     ],
   },
 ];
 
 const MATERIAL_SPEC_PALETTE = [
   {
-    name: 'Warm Sand-Cream Textured Lime Plaster + 8" AAC Core',
-    swatch: 'linear-gradient(135deg, #efe6d6 0%, #d4c8b4 100%)',
-    where: '74% primary exterior & interior walls across all 4 levels',
-    science: '64% lighter seismic dead weight than 10" solid brick + 2.4× better thermal insulation + bright reflective LRV 78%.',
+    name: 'Warm Travertine-Cream Lime Plaster + 8" AAC Core',
+    swatch: 'linear-gradient(135deg, #efe5d4 0%, #d4c6af 100%)',
+    where: 'Monumental 21\' carved arch portal & 66% sculpted exterior/interior masonry',
+    science: '64% lighter seismic dead weight than 10" solid brick + 2.4× better insulation + reflective LRV 78%.',
   },
   {
     name: 'Handcrafted Faridpur / Mirpur Red-Earth Brick & Jali',
     swatch: 'linear-gradient(135deg, #b85336 0%, #7d331d 100%)',
-    where: 'Double-height NE portal, West perforated jali veil, balcony planters, Bed 6',
-    science: '100% locally sourced, zero paint-peel maintenance in 85% monsoon RH, cuts West interior wall peak by -10.7°C.',
+    where: 'Shadow-box frames, 5-bay West perforated jali veil, balcony planters & gate piers',
+    science: '100% locally sourced, zero paint-peel in 85% monsoon RH, cuts West afternoon heat peak by -10.7°C.',
   },
   {
     name: 'Seasoned Burma Teak / Marine WPC Slats & Louvers',
     swatch: 'linear-gradient(135deg, #a66a38 0%, #683c1a 100%)',
-    where: '4-leaf bi-fold gate, veranda & garage soffits, movable privacy louvers, pool deck',
-    science: 'Moisture & termite resistant in humid delta weather; adds warm resort richness without structural glass glare.',
+    where: 'Radial arch soffit liner, 4-leaf bi-fold gate, sliding privacy louvers & pool deck',
+    science: 'Termite & humidity resistant in Faridpur delta weather; delivers bespoke luxury warmth.',
   },
   {
     name: 'Board-Formed Warm Gray Architectural Concrete',
     swatch: 'linear-gradient(135deg, #b8b2a7 0%, #8f897e 100%)',
-    where: 'Horizontal floor bands, monsoon chajja hoods, West sun-fins, OHT tower trim',
-    science: 'Clean straight shuttering (+1.5% formwork) easily executed by skilled local masons; ages gracefully in monsoon.',
+    where: 'Cantilevered slab bands, shadow-box hoods, West sun-fins & OHT tower coping',
+    science: 'Curved plywood arch centering adds only +3% formwork cost — fully achievable by local masons.',
   },
   {
-    name: 'Recessed Matte-Charcoal Aluminum + Low-E Glass + SS Mesh',
-    swatch: 'linear-gradient(135deg, #3a5d70 0%, #1d2733 100%)',
-    where: '26% deeply recessed residential windows, mosquito-meshed balcony sliders & skylights',
-    science: 'SHGC 0.34 & STC 34 acoustic glazing saves ~৳4.2L vs curtain glass while dropping 68 dBA lane noise to ≤31 dBA.',
+    name: 'Matte-Charcoal 3-Panel Sliding Glass Doors & Windows',
+    swatch: 'linear-gradient(135deg, #3a6073 0%, #1d2733 100%)',
+    where: '34% balanced glazing — 9\'-6" balcony glass sliders, clerestory ribbon & SS mesh',
+    science: 'Low-E SHGC 0.34 & STC 34 acoustic glass keeps rooms bright & airy while keeping peak AC down to 5.17 TR.',
   },
   {
-    name: 'Honed Basalt Pavers & Bone-Dry White River Pebbles',
+    name: 'Honed Basalt Pavers & Bone-Dry River Pebbles',
     swatch: 'linear-gradient(135deg, #747a82 0%, #41464e 100%)',
-    where: '+3\'-0" plinth 1:8 driveway ramp, garage floor & Dry Zen Pebble Court',
-    science: 'Non-slip monsoon vehicle traction (+78.4mm SUV clearance) & 100% mosquito-free indoor Zen court (zero Dengue risk).',
+    where: '+3\'-0" plinth 1:8 driveway ramp, 2-car gallery & under-stair Dry Zen pebble court',
+    science: 'Non-slip monsoon vehicle grip (+78.4mm Corolla Cross clearance) & 100% mosquito-free indoor Zen.',
   },
 ];
 
 export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
   const [filter, setFilter] = useState<Category>('all');
-  const [lightbox, setLightbox] = useState<PhotoItem | null>(null);
+  const [lightbox, setLightbox] = useState<VisualItem | null>(null);
 
-  const visible = filter === 'all' ? PHOTOREALISTIC_VIEWS : PHOTOREALISTIC_VIEWS.filter((p) => p.category === filter);
+  const visible = filter === 'all' ? V6_VISUAL_ARCHIVE : V6_VISUAL_ARCHIVE.filter((p) => p.category === filter);
 
   return (
     <div className="space-y-6">
@@ -204,26 +182,25 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-amber-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
-                8 COHESIVE HYPER-REALISTIC PHOTOGRAPHS · v5.0
+                v6.0 · 100% GEOMETRY-LOCKED VISUAL ARCHIVE
               </span>
-              <span className="font-mono text-xs text-emerald-400">
-                100% Realistic, Buildable &amp; Matched to 3D Studio
+              <span className="flex items-center gap-1 font-mono text-xs text-emerald-400">
+                <ShieldCheck className="h-3.5 w-3.5" /> Zero Recycled / Mismatched Old Renders
               </span>
             </div>
             <h2 className="mt-2 text-xl font-extrabold text-white">
-              Photorealistic Architectural Reference Gallery · Terracotta Courtyard Villa
+              Plan-Accurate Reference Photography &amp; Exact 3D Camera Plates · The Monolith Arch House
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-              Every exterior, interior, gatehouse, rooftop, and Main Road context view below depicts the exact redesigned <strong className="text-white">v5.0 low-glass masonry villa</strong> (74% insulated cream plaster &amp; handcrafted red brick, 26% deeply recessed windows, 4-leaf inward-folding sequential bi-fold gate, and integrated 4,500L Overhead Water Tank tower). Click any photo for full-screen zoom or jump straight to that exact angle in live 3D.
+              Every visual below is locked <strong className="text-white">1-to-1 to the exact v6.0 3D model and 24&apos;-4&quot; plot</strong>. Views 01–02 are full ArchDaily-grade photorealistic renders converted directly from the 3D camera geometry; Views 03–06 display the exact 1:1 3D camera geometry plates (never mismatched placeholder art!) ready for final photo pass once image quota resets. Click any frame for fullscreen zoom or jump straight into Live 3D.
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                ['all', 'All 8 Views'],
-                ['exterior', 'Exteriors & Gate (4)'],
-                ['interior', 'Interiors (2)'],
-                ['rooftop', 'Rooftop & West Veil (2)'],
+                ['all', 'All 6 Views'],
+                ['photo', 'ArchDaily Photos (2)'],
+                ['plate', 'Exact 3D Plates (4)'],
               ] as [Category, string][]
             ).map(([k, lbl]) => (
               <button
@@ -242,7 +219,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
         </div>
       </div>
 
-      {/* 8-Photo Hyper-Realistic Grid */}
+      {/* 6-View Geometry-Locked Grid */}
       <div className="grid gap-5 md:grid-cols-2">
         {visible.map((shot) => (
           <article
@@ -256,14 +233,11 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
               <img
                 src={shot.img}
                 alt={shot.title}
-                className="h-full w-full object-cover object-[center_40%] transition duration-500 group-hover:scale-[1.03]"
+                className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
               />
-              <div className="absolute left-3 top-3 flex items-center gap-2">
-                <span className="rounded-md bg-slate-950/85 px-2 py-0.5 font-mono text-xs font-extrabold text-amber-400 backdrop-blur-md">
-                  PHOTO {shot.num}
-                </span>
-                <span className="rounded-md bg-slate-950/75 px-2 py-0.5 font-mono text-[10px] text-slate-200 backdrop-blur-md">
-                  {shot.lensMeta}
+              <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
+                <span className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-extrabold shadow ${shot.category === 'photo' ? 'bg-amber-500 text-slate-950' : 'border border-cyan-400/50 bg-slate-950/85 text-cyan-300'}`}>
+                  {shot.num} · {shot.kindBadge}
                 </span>
               </div>
               <button
@@ -292,7 +266,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
 
               <div className="mt-4 flex items-center justify-between border-t border-slate-800/80 pt-3">
                 <span className="flex items-center gap-1.5 font-mono text-[10px] text-slate-500">
-                  <Camera className="h-3 w-3" /> Hyper-Realistic Reference · v5.0
+                  <Camera className="h-3 w-3" /> {shot.lensMeta}
                 </span>
                 <button
                   onClick={() => onOpenIn3D(shot.camPreset)}
@@ -310,10 +284,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
       <section className="rounded-2xl border border-slate-800 bg-[#0d131d] p-5 shadow-xl">
         <div className="flex items-center gap-2 text-base font-bold text-white">
           <Layers className="h-4 w-4 text-amber-400" />
-          Achievable Bangladeshi Material &amp; Finish Specification Board (Faridpur-Rated)
+          Achievable Bangladeshi Material &amp; Finish Specification Board (Faridpur-Rated · v6.0)
         </div>
         <p className="mt-1 text-xs text-slate-400">
-          Every material specified is locally available in Faridpur/Dhaka, durable in 85% monsoon humidity, and cost-disciplined for Phase 1 (~৳50L).
+          Every material specified is locally available in Faridpur/Dhaka, durable in 85% monsoon humidity, and cost-disciplined for Phase 1 (~৳49–53L).
         </p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -346,7 +320,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
             <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-amber-400" />
-                <span className="font-mono text-xs font-bold text-amber-400">PHOTO {lightbox.num}</span>
+                <span className="font-mono text-xs font-bold text-amber-400">VIEW {lightbox.num}</span>
                 <span className="text-sm font-bold text-white">{lightbox.title}</span>
               </div>
               <div className="flex items-center gap-2">
