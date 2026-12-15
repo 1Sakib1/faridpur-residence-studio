@@ -3,42 +3,49 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
   Camera,
+  CheckCircle2,
+  AlertTriangle,
   DoorOpen,
   Layers,
+  Pause,
+  Play,
   ShieldCheck,
+  SlidersHorizontal,
   Sun,
   Wind,
-  AlertTriangle,
-  CheckCircle2,
-  Play,
-  Pause,
 } from 'lucide-react';
 import {
+  CameraPreset,
   DesignState,
   FloorSlice,
-  MorphologyId,
   MorphologyMeta,
   SeasonId,
   SeasonSunPath,
 } from '../types/studio';
-import { buildArchitectureModel, BuiltModelHandles } from '../three/buildMorphology';
+import { buildPavilionHouse, BuiltPavilionHandles, PLINTH_Y } from '../three/buildPavilionHouse';
+import { createTropicalEnvMap } from '../three/textures';
 
 interface Viewport3DProps {
   state: DesignState;
   morphology: MorphologyMeta;
   sunPaths: Record<SeasonId, SeasonSunPath>;
   usePiling: boolean;
+  initialCam?: CameraPreset;
+  cleanShotMode?: boolean;
+  initialHour?: number;
 }
 
-type CameraPreset = 'hero' | 'street' | 'east' | 'west' | 'roof' | 'top';
-
-const CAMERA_PRESETS: Record<CameraPreset, { label: string; pos: [number, number, number]; target: [number, number, number] }> = {
-  hero: { label: '3/4 Hero Street', pos: [48, 34, -78], target: [0, 18, 2] },
-  street: { label: "8' Lane Eye-Level", pos: [16, 7.5, -56], target: [-1, 17, 0] },
-  east: { label: 'East Breeze Side', pos: [68, 28, 12], target: [0, 18, 2] },
-  west: { label: 'West Sunset Veil', pos: [-66, 26, -14], target: [0, 18, 2] },
-  roof: { label: 'Rooftop Pool & Solar', pos: [38, 60, 48], target: [0, 34, 8] },
-  top: { label: 'Aerial Top Plan', pos: [0.1, 102, 0.1], target: [0, 0, 0] },
+export const CAMERA_PRESETS: Record<
+  CameraPreset,
+  { label: string; pos: [number, number, number]; target: [number, number, number] }
+> = {
+  hero: { label: '3/4 Hero Street', pos: [52, 32, -84], target: [0, 21, 0] },
+  street: { label: "8' Lane Eye-Level", pos: [18, 10.5, -66], target: [0, 17, 0] },
+  loggia: { label: "21' Teak Loggia", pos: [28, 22, -40], target: [3, 21, -14] },
+  east: { label: 'East Balconies', pos: [76, 30, 8], target: [0, 21, 2] },
+  west: { label: 'West Terracotta Veil', pos: [-74, 28, -14], target: [0, 21, 2] },
+  roof: { label: 'Rooftop Pool & Solar', pos: [42, 62, 52], target: [0, 36, 6] },
+  top: { label: 'Aerial Top Plan', pos: [0.1, 108, 0.1], target: [0, 0, 0] },
 };
 
 function interpolateSun(season: SeasonSunPath, hour: number) {
@@ -74,9 +81,12 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   morphology,
   sunPaths,
   usePiling,
+  initialCam = 'hero',
+  cleanShotMode = false,
+  initialHour,
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const handlesRef = useRef<BuiltModelHandles | null>(null);
+  const handlesRef = useRef<BuiltPavilionHandles | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
   const sunLightRef = useRef<THREE.DirectionalLight | null>(null);
@@ -85,48 +95,58 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   const sceneRef = useRef<THREE.Scene | null>(null);
 
   const [seasonId, setSeasonId] = useState<SeasonId>('apr_peak');
-  const [hour, setHour] = useState<number>(10.0); // 10:00 AM crisp sunlit East/North hero architectural light!
+  const [hour, setHour] = useState<number>(initialHour ?? 9.5);
   const [isPlayingSun, setIsPlayingSun] = useState<boolean>(false);
   const [floorSlice, setFloorSlice] = useState<FloorSlice>('all');
   const [xray, setXray] = useState<boolean>(false);
   const [showWind, setShowWind] = useState<boolean>(false);
   const [gateOpen, setGateOpen] = useState<boolean>(true);
-  const [activeCam, setActiveCam] = useState<CameraPreset>('hero');
+  const [louversOpen, setLouversOpen] = useState<boolean>(false);
+  const [activeCam, setActiveCam] = useState<CameraPreset>(initialCam);
 
   const gateOpenRef = useRef<boolean>(gateOpen);
   gateOpenRef.current = gateOpen;
+  const louversOpenRef = useRef<boolean>(louversOpen);
+  louversOpenRef.current = louversOpen;
 
-  const currentSun = useMemo(
-    () => interpolateSun(sunPaths[seasonId], hour),
-    [sunPaths, seasonId, hour]
-  );
+  const currentSun = useMemo(() => interpolateSun(sunPaths[seasonId], hour), [sunPaths, seasonId, hour]);
 
-  // Auto-animate sun path when Play is pressed
+  useEffect(() => {
+    setActiveCam(initialCam);
+    const cam = cameraRef.current;
+    const ctrl = controlsRef.current;
+    if (cam && ctrl) {
+      cam.position.set(...CAMERA_PRESETS[initialCam].pos);
+      ctrl.target.set(...CAMERA_PRESETS[initialCam].target);
+      ctrl.update();
+    }
+  }, [initialCam]);
+
   useEffect(() => {
     if (!isPlayingSun) return;
     const id = window.setInterval(() => {
-      setHour((prev) => (prev >= 17.8 ? 6.5 : +(prev + 0.12).toFixed(2)));
+      setHour((prev) => (prev >= 17.75 ? 6.5 : +(prev + 0.12).toFixed(2)));
     }, 80);
     return () => window.clearInterval(id);
   }, [isPlayingSun]);
 
-  // Initialize Three.js WebGL Scene ONCE
+  // Initialize Three.js WebGL Scene ONCE with Procedural Tropical HDRI Reflections
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x111824);
-    scene.fog = new THREE.Fog(0x111824, 115, 240);
+    scene.background = new THREE.Color(0x88b4d8);
+    scene.fog = new THREE.Fog(0x9bc0de, 130, 290);
     sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(
-      40,
+      38,
       container.clientWidth / Math.max(1, container.clientHeight),
       0.5,
-      420
+      460
     );
-    camera.position.set(...CAMERA_PRESETS.hero.pos);
+    camera.position.set(...CAMERA_PRESETS[initialCam].pos);
     cameraRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -135,54 +155,57 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
+
+    // Real procedural sky environment map for realistic glass & metal specular sheen!
+    const envTex = createTropicalEnvMap(renderer);
+    scene.environment = envTex;
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
-    controls.maxPolarAngle = Math.PI / 2 - 0.03;
-    controls.minDistance = 16;
-    controls.maxDistance = 155;
-    controls.target.set(...CAMERA_PRESETS.hero.target);
+    controls.maxPolarAngle = Math.PI / 2 - 0.025;
+    controls.minDistance = 15;
+    controls.maxDistance = 165;
+    controls.target.set(...CAMERA_PRESETS[initialCam].target);
     controlsRef.current = controls;
 
-    // Hemisphere + Crisp Architectural Fill + Real Faridpur Sun Directional Light
-    const hemi = new THREE.HemisphereLight(0xf0f7ff, 0x7c7061, 1.15);
+    // Warm Tropical ArchViz Lighting Rig
+    const hemi = new THREE.HemisphereLight(0xeef6ff, 0x7c7161, 1.05);
     scene.add(hemi);
 
-    const fill = new THREE.DirectionalLight(0xcce4ff, 0.75);
-    fill.position.set(45, 42, -55);
+    const fill = new THREE.DirectionalLight(0xdbeafe, 0.55);
+    fill.position.set(45, 36, -55);
     scene.add(fill);
 
-    const sunLight = new THREE.DirectionalLight(0xfff5df, 2.55);
+    const sunLight = new THREE.DirectionalLight(0xfff1d2, 2.65);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 2048;
     sunLight.shadow.mapSize.height = 2048;
     sunLight.shadow.camera.near = 5;
-    sunLight.shadow.camera.far = 210;
-    const d = 58;
+    sunLight.shadow.camera.far = 230;
+    const d = 62;
     sunLight.shadow.camera.left = -d;
     sunLight.shadow.camera.right = d;
     sunLight.shadow.camera.top = d;
     sunLight.shadow.camera.bottom = -d;
-    sunLight.shadow.bias = -0.0005;
+    sunLight.shadow.bias = -0.00045;
     scene.add(sunLight);
     sunLightRef.current = sunLight;
 
-    // Glowing 3D Sun Sphere indicating exact Faridpur sun bearing/altitude
     const sunSphere = new THREE.Mesh(
-      new THREE.SphereGeometry(2.6, 20, 20),
-      new THREE.MeshBasicMaterial({ color: 0xfde047 })
+      new THREE.SphereGeometry(2.4, 20, 20),
+      new THREE.MeshBasicMaterial({ color: 0xfff0a6 })
     );
     scene.add(sunSphere);
     sunSphereRef.current = sunSphere;
 
-    // Subtle Solar Arc Path Line
     const arcLine = new THREE.Line(
       new THREE.BufferGeometry(),
-      new THREE.LineDashedMaterial({ color: 0xf59e0b, dashSize: 2.2, gapSize: 1.4, opacity: 0.75, transparent: true })
+      new THREE.LineDashedMaterial({ color: 0xf59e0b, dashSize: 2.2, gapSize: 1.4, opacity: 0.65, transparent: true })
     );
+    arcLine.visible = !cleanShotMode;
     scene.add(arcLine);
     sunArcRef.current = arcLine;
 
@@ -195,12 +218,14 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
 
       const h = handlesRef.current;
       if (h) {
-        // Smooth sliding gate animation
         const targetX = gateOpenRef.current ? h.gateOpenX : h.gateClosedX;
         h.slidingGateMesh.position.x += (targetX - h.slidingGateMesh.position.x) * Math.min(1, dt * 6.5);
-        // Subtle water shimmer
+        for (const lp of h.louverPanels) {
+          const targetRot = louversOpenRef.current ? lp.openRot : lp.closedRot;
+          lp.group.rotation.y += (targetRot - lp.group.rotation.y) * Math.min(1, dt * 6.0);
+        }
         if (h.poolWaterMesh) {
-          h.poolWaterMesh.position.y = 32.6 + 3.75 + Math.sin(clock.elapsedTime * 2.2) * 0.04;
+          h.poolWaterMesh.position.y = PLINTH_Y + 31.5 + 1.1 + 3.75 + Math.sin(clock.elapsedTime * 2.2) * 0.035;
         }
       }
       renderer.render(scene, camera);
@@ -209,11 +234,9 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
 
     const ro = new ResizeObserver(() => {
       if (!container) return;
-      const w = container.clientWidth;
-      const h = Math.max(1, container.clientHeight);
-      camera.aspect = w / h;
+      camera.aspect = container.clientWidth / Math.max(1, container.clientHeight);
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(container.clientWidth, Math.max(1, container.clientHeight));
     });
     ro.observe(container);
 
@@ -221,32 +244,30 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       cancelAnimationFrame(animId);
       ro.disconnect();
       controls.dispose();
+      envTex.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [cleanShotMode]);
 
-  // Rebuild 3D Geometry cleanly whenever Morphology or Setback State changes
+  // Rebuild The Pavilion House whenever Setback changes
   useEffect(() => {
     const scene = sceneRef.current;
     if (!scene) return;
-    if (handlesRef.current) {
-      scene.remove(handlesRef.current.root);
-    }
-    const built = buildArchitectureModel(state, morphology.id as MorphologyId);
+    if (handlesRef.current) scene.remove(handlesRef.current.root);
+    const built = buildPavilionHouse(state);
     scene.add(built.root);
     handlesRef.current = built;
-  }, [state, morphology.id]);
+  }, [state]);
 
-  // Apply Floor Slicer, Structural X-Ray, and Wind Streamlines toggles cleanly
+  // Floor Slicer, X-Ray & Wind overlays
   useEffect(() => {
     const h = handlesRef.current;
     if (!h) return;
-
     h.floorGroups.gf.visible = true;
-    h.floorGroups.f1.visible = floorSlice === 'all' || floorSlice === 'roof' || floorSlice === 'f2' || floorSlice === 'f1';
+    h.floorGroups.f1.visible = floorSlice !== 'gf';
     h.floorGroups.f2.visible = floorSlice === 'all' || floorSlice === 'roof' || floorSlice === 'f2';
     h.floorGroups.roof.visible = floorSlice === 'all' || floorSlice === 'roof';
 
@@ -257,11 +278,10 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       mat.depthWrite = !xray;
       mat.needsUpdate = true;
     }
-
     h.windGroup.visible = showWind;
   }, [floorSlice, xray, showWind, state]);
 
-  // Update Real-Time Faridpur Sun Position, Arc & Sky Ambience
+  // Update Real-Time Faridpur Sun Position & Atmospheric Sky
   useEffect(() => {
     const sunLight = sunLightRef.current;
     const sunSphere = sunSphereRef.current;
@@ -269,25 +289,24 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     const scene = sceneRef.current;
     if (!sunLight || !sunSphere || !arcLine || !scene) return;
 
-    const R = 76;
+    const R = 82;
     const [vx, vy, vz] = currentSun.vec_xyz;
-    const safeY = Math.max(0.06, vy);
-    sunLight.position.set(vx * R, safeY * R, vz * R);
-    sunSphere.position.set(vx * R, safeY * R, vz * R);
+    sunLight.position.set(vx * R, Math.max(0.08, vy) * R, vz * R);
+    sunSphere.position.set(vx * R, Math.max(0.08, vy) * R, vz * R);
 
-    // Realistic bright architectural daylight sky shifting warmly toward dusk
-    const altNorm = Math.max(0, Math.min(1, currentSun.altitude_deg / 70));
-    sunLight.intensity = currentSun.altitude_deg > 1 ? 1.25 + altNorm * 1.55 : 0.25;
-    const warmColor = new THREE.Color().setHSL(0.09 + altNorm * 0.03, 0.65 - altNorm * 0.42, 0.74 + altNorm * 0.22);
-    sunLight.color.copy(warmColor);
+    const altNorm = Math.max(0, Math.min(1, currentSun.altitude_deg / 68));
+    sunLight.intensity = currentSun.altitude_deg > 1 ? 1.55 + altNorm * 1.4 : 0.25;
+    const sunColor = new THREE.Color().setHSL(0.09 + altNorm * 0.03, 0.72 - altNorm * 0.45, 0.78 + altNorm * 0.18);
+    sunLight.color.copy(sunColor);
 
-    const skyCol = new THREE.Color().setHSL(0.57, 0.36, 0.18 + altNorm * 0.28);
+    // Rich tropical golden-hour / bright daytime sky gradient tint
+    const isGolden = currentSun.altitude_deg < 28;
+    const skyCol = isGolden
+      ? new THREE.Color().setHSL(0.08, 0.42, 0.36 + altNorm * 0.28)
+      : new THREE.Color().setHSL(0.57, 0.44, 0.42 + altNorm * 0.26);
     scene.background = skyCol;
-    if (scene.fog instanceof THREE.Fog) {
-      scene.fog.color.copy(skyCol);
-    }
+    if (scene.fog instanceof THREE.Fog) scene.fog.color.copy(skyCol);
 
-    // Update solar arc curve for selected season
     const pts = sunPaths[seasonId].hours
       .filter((pt) => pt.altitude_deg > 0)
       .map((pt) => new THREE.Vector3(pt.vec_xyz[0] * R, pt.vec_xyz[1] * R, pt.vec_xyz[2] * R));
@@ -306,43 +325,47 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     ctrl.update();
   };
 
+  if (cleanShotMode) {
+    return (
+      <div className="fixed inset-0 z-50 bg-[#0d131d]">
+        <div ref={mountRef} className="h-full w-full" />
+      </div>
+    );
+  }
+
   const p1Cost = usePiling ? state.physics.boq.phase1_piled_lakh : state.physics.boq.phase1_shallow_lakh;
   const parkStatus = state.physics.vehicles.status;
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Main 3D Canvas + Floating Controls */}
-      <div className="relative h-[580px] lg:h-[640px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#0d131d] shadow-2xl">
+      <div className="relative h-[590px] lg:h-[660px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#0d131d] shadow-2xl">
         <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
 
-        {/* Top-Left: Active Morphology Badge + Non-Boxy Principle */}
-        <div className="pointer-events-none absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/70 bg-slate-950/80 px-4 py-3 backdrop-blur-md">
+        {/* Top-Left Title Badge */}
+        <div className="pointer-events-none absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/75 bg-slate-950/82 px-4 py-3 backdrop-blur-md">
           <div className="flex items-center gap-2">
-            <span
-              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-extrabold text-slate-950"
-              style={{ backgroundColor: morphology.color_accent }}
-            >
-              {morphology.code}
+            <span className="rounded-md bg-amber-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
+              v4.0 REDESIGN
             </span>
-            <h2 className="text-sm font-bold tracking-tight text-white">{morphology.name}</h2>
-            <span className="ml-auto rounded-full bg-amber-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
-              Score {state.score.overall}/100
+            <h2 className="text-sm font-bold text-white">{morphology.name}</h2>
+            <span className="ml-auto rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-300">
+              {state.score.overall}/100
             </span>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-            {morphology.anti_box_principle}
+          <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+            Practical buildable orthogonal rooms inside · 21&apos; carved NE double-height Burma teak loggia, knife-edge overhangs, bi-fold timber louvers &amp; terracotta West jali outside.
           </p>
         </div>
 
-        {/* Top-Right: Camera Presets */}
-        <div className="absolute right-4 top-4 flex flex-wrap justify-end gap-1.5 max-w-xs sm:max-w-md">
+        {/* Top-Right Camera Presets */}
+        <div className="absolute right-4 top-4 flex flex-wrap justify-end gap-1.5 max-w-xs sm:max-w-lg">
           {(Object.keys(CAMERA_PRESETS) as CameraPreset[]).map((key) => (
             <button
               key={key}
               onClick={() => jumpCamera(key)}
               className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur-md transition ${
                 activeCam === key
-                  ? 'border-amber-400/70 bg-amber-500/20 text-amber-200'
+                  ? 'border-amber-400 bg-amber-500/25 text-amber-100'
                   : 'border-slate-700/80 bg-slate-950/75 text-slate-300 hover:border-slate-500 hover:text-white'
               }`}
             >
@@ -352,91 +375,77 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           ))}
         </div>
 
-        {/* Mid-Left: Engineering Overlay Toggles (Floor Slicer, Structural X-Ray, Wind, Sliding Gate) */}
-        <div className="absolute left-4 bottom-24 flex flex-col gap-2 rounded-xl border border-slate-700/75 bg-slate-950/85 p-3 backdrop-blur-md">
-          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            <Layers className="h-3.5 w-3.5 text-amber-400" />
-            Floor Slicer
-          </div>
-          <div className="flex gap-1">
-            {(
-              [
-                ['all', 'All'],
-                ['roof', 'Roof'],
-                ['f2', '2F'],
-                ['f1', '1F'],
-                ['gf', 'GF'],
-              ] as [FloorSlice, string][]
-            ).map(([val, lbl]) => (
-              <button
-                key={val}
-                onClick={() => setFloorSlice(val)}
-                className={`rounded-md px-2 py-1 text-[11px] font-semibold transition ${
-                  floorSlice === val
-                    ? 'bg-amber-500 text-slate-950'
-                    : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700'
-                }`}
-              >
-                {lbl}
-              </button>
-            ))}
+        {/* Bottom-Left Controls: Floor Slicer, X-Ray, Wind, Sliding Gate & Teak Louvers */}
+        <div className="absolute left-4 bottom-20 flex flex-col gap-2 rounded-xl border border-slate-700/75 bg-slate-950/85 p-3 backdrop-blur-md">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <Layers className="h-3.5 w-3.5 text-amber-400" />
+              Floor Slicer
+            </span>
+            <div className="flex gap-1">
+              {([['all', 'All'], ['roof', 'Roof'], ['f2', '2F'], ['f1', '1F'], ['gf', 'GF']] as [FloorSlice, string][]).map(([val, lbl]) => (
+                <button
+                  key={val}
+                  onClick={() => setFloorSlice(val)}
+                  className={`rounded-md px-2 py-0.5 text-[11px] font-semibold transition ${
+                    floorSlice === val ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-1 flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             <button
               onClick={() => setXray((v) => !v)}
-              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
-                xray
-                  ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
-                  : 'border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white'
+              className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                xray ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
               }`}
             >
               <ShieldCheck className="h-3.5 w-3.5" />
-              Structural X-Ray ({state.physics.structural.column_count} Cols)
+              X-Ray (13 Cols)
             </button>
 
             <button
               onClick={() => setShowWind((v) => !v)}
-              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
-                showWind
-                  ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
-                  : 'border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white'
+              className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                showWind ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
               }`}
             >
               <Wind className="h-3.5 w-3.5" />
-              S/SE Wind ({state.physics.ventilation.ach_total} ACH)
+              Wind ({state.physics.ventilation.ach_total} ACH)
             </button>
 
             <button
               onClick={() => setGateOpen((v) => !v)}
-              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
-                gateOpen
-                  ? 'border-amber-400/60 bg-amber-500/15 text-amber-200'
-                  : 'border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white'
+              className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                gateOpen ? 'border-amber-400/70 bg-amber-500/15 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
               }`}
             >
               <DoorOpen className="h-3.5 w-3.5" />
               Gate: {gateOpen ? 'Open' : 'Closed'}
             </button>
-          </div>
 
-          {xray && (
-            <div className="mt-1 flex flex-wrap items-center gap-3 border-t border-slate-800 pt-2 text-[10px] text-slate-300">
-              <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-orange-500" /> Perimeter</span>
-              <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-emerald-500" /> Hidden Spine</span>
-              <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-amber-500" /> 6-Col Pool Bay</span>
-              <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-red-500" /> {state.physics.structural.pool_beam_size_in} Pool Girders</span>
-            </div>
-          )}
+            <button
+              onClick={() => setLouversOpen((v) => !v)}
+              className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                louversOpen ? 'border-amber-400/70 bg-amber-500/15 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              Teak Louvers: {louversOpen ? 'Open' : 'Shaded'}
+            </button>
+          </div>
         </div>
 
-        {/* Bottom-Right: Real-Time Faridpur Solar & Shadow Scrubber */}
-        <div className="absolute right-4 bottom-24 w-72 sm:w-80 rounded-xl border border-slate-700/75 bg-slate-950/88 p-3 backdrop-blur-md">
+        {/* Bottom-Right Faridpur Sun & Shadow Scrubber */}
+        <div className="absolute right-4 bottom-20 w-72 sm:w-80 rounded-xl border border-slate-700/75 bg-slate-950/88 p-3 backdrop-blur-md">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-              <Sun className="h-3.5 w-3.5" />
-              Faridpur Sun · 23.62°N
-            </div>
+            <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              <Sun className="h-3.5 w-3.5" /> Faridpur Sun · 23.62°N
+            </span>
             <button
               onClick={() => setIsPlayingSun((p) => !p)}
               className="flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-200 hover:border-amber-400"
@@ -449,7 +458,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           <select
             value={seasonId}
             onChange={(e) => setSeasonId(e.target.value as SeasonId)}
-            className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-100 focus:border-amber-400 focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-100"
           >
             {(Object.keys(sunPaths) as SeasonId[]).map((sid) => (
               <option key={sid} value={sid}>
@@ -458,7 +467,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
             ))}
           </select>
 
-          <div className="mt-2.5 flex items-center gap-2.5">
+          <div className="mt-2 flex items-center gap-2.5">
             <input
               type="range"
               min={6.25}
@@ -468,96 +477,51 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               onChange={(e) => setHour(parseFloat(e.target.value))}
               className="h-1.5 w-full cursor-pointer"
             />
-            <span className="w-16 text-right font-mono text-xs font-semibold text-amber-300">
-              {formatHour(hour)}
-            </span>
+            <span className="w-16 text-right font-mono text-xs font-semibold text-amber-300">{formatHour(hour)}</span>
           </div>
 
-          <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-400">
+          <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
             <span>Alt: <strong className="text-slate-200">{currentSun.altitude_deg.toFixed(1)}°</strong></span>
             <span>Az: <strong className="text-slate-200">{currentSun.azimuth_deg.toFixed(1)}°</strong></span>
             <span>DNI: <strong className="text-amber-300">{Math.round(currentSun.dni_w_m2)} W/m²</strong></span>
           </div>
         </div>
 
-        {/* Bottom Full-Width Live Engineering Telemetry Strip */}
+        {/* Bottom Telemetry Bar */}
         <div className="absolute inset-x-0 bottom-0 grid grid-cols-3 sm:grid-cols-6 divide-x divide-slate-800 border-t border-slate-800 bg-slate-950/92 backdrop-blur-md">
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase tracking-wider text-slate-400">Enclosed / Balconies</div>
+            <div className="text-[10px] uppercase text-slate-400">Enclosed / Balconies</div>
             <div className="font-mono text-xs font-bold text-white">
               {state.geometry.areas.total_enclosed_sqft} / <span className="text-emerald-400">+{state.geometry.areas.total_balcony_sqft} sf</span>
             </div>
           </div>
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase tracking-wider text-slate-400">West Solar Cut</div>
-            <div className="font-mono text-xs font-bold text-amber-300">
-              -{state.physics.solar.west_heat_reduction_pct}% <span className="text-slate-400 font-normal">({state.physics.solar.annual_pv_kwh} kWh)</span>
-            </div>
+            <div className="text-[10px] uppercase text-slate-400">West Solar Cut</div>
+            <div className="font-mono text-xs font-bold text-amber-300">-{state.physics.solar.west_heat_reduction_pct}%</div>
           </div>
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase tracking-wider text-slate-400">Peak AC / Airflow</div>
+            <div className="text-[10px] uppercase text-slate-400">Peak AC / Airflow</div>
             <div className="font-mono text-xs font-bold text-cyan-300">
               {state.physics.thermal.ac_tonnage_tr} TR · {state.physics.ventilation.ach_total} ACH
             </div>
           </div>
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase tracking-wider text-slate-400">Pool Deflection</div>
+            <div className="text-[10px] uppercase text-slate-400">Pool Deflection</div>
             <div className="flex items-center gap-1 font-mono text-xs font-bold text-emerald-400">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              {state.physics.structural.pool_deflection_ratio} <span className="text-slate-400 font-normal">(≤L/480)</span>
+              <CheckCircle2 className="h-3.5 w-3.5" /> {state.physics.structural.pool_deflection_ratio}
             </div>
           </div>
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase tracking-wider text-slate-400">2-Car Door Gap</div>
+            <div className="text-[10px] uppercase text-slate-400">2-Car Door Gap</div>
             <div className={`flex items-center gap-1 font-mono text-xs font-bold ${parkStatus === 'PASS' ? 'text-emerald-400' : 'text-amber-300'}`}>
               {parkStatus === 'PASS' ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
-              {state.physics.vehicles.center_door_gap_in}&quot; <span className="text-[10px] font-normal">({parkStatus})</span>
+              {state.physics.vehicles.center_door_gap_in}&quot; ({parkStatus})
             </div>
           </div>
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase tracking-wider text-slate-400">Phase 1 Est.</div>
-            <div className="font-mono text-xs font-bold text-white">
-              ৳{p1Cost.toFixed(1)}L <span className="text-slate-400 font-normal">/ Total ৳{(usePiling ? state.physics.boq.total_piled_lakh : state.physics.boq.total_shallow_lakh).toFixed(0)}L</span>
-            </div>
+            <div className="text-[10px] uppercase text-slate-400">Phase 1 Est.</div>
+            <div className="font-mono text-xs font-bold text-white">৳{p1Cost.toFixed(1)}L</div>
           </div>
-        </div>
-      </div>
-
-      {/* Quick Strengths & Tradeoffs Cards directly below 3D Canvas */}
-      <div className="grid gap-3 md:grid-cols-2">
-        <div className="rounded-xl border border-emerald-500/25 bg-emerald-950/15 p-4">
-          <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-            Why Option {morphology.code} Works Scientifically
-          </div>
-          <ul className="mt-2 space-y-1.5 text-xs text-slate-200">
-            {morphology.strengths.map((s, idx) => (
-              <li key={idx} className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                <span>{s}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="rounded-xl border border-amber-500/25 bg-amber-950/15 p-4">
-          <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
-            Honest Engineering Trade-offs to Weigh
-          </div>
-          <ul className="mt-2 space-y-1.5 text-xs text-slate-200">
-            {morphology.tradeoffs.map((t, idx) => (
-              <li key={idx} className="flex items-start gap-2">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-                <span>{t}</span>
-              </li>
-            ))}
-            <li className="flex items-start gap-2">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400" />
-              <span>
-                <strong>Current Parking Verdict ({state.setback_id === 'pourashava' ? 'Pourashava' : 'Strict BNBC'}):</strong>{' '}
-                {state.physics.vehicles.verdict}
-              </span>
-            </li>
-          </ul>
         </div>
       </div>
     </div>

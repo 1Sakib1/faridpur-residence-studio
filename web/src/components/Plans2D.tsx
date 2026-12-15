@@ -156,7 +156,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                       y={py(r.y)}
                       width={Math.max(4, r.w * S)}
                       height={Math.max(4, r.h * S)}
-                      rx={morphology.id === 'fluid_ribbons' && r.kind === 'balcony' ? 14 : 3}
+                      rx={r.kind === 'balcony' ? 5 : 3}
                       fill={st.fill}
                       stroke={st.stroke}
                       strokeWidth="1.5"
@@ -398,15 +398,15 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
               <rect
                 x="355"
                 y="134"
-                width={morphology.id === 'split_pavilions' ? 115 : 75}
+                width={78}
                 height="226"
                 fill="#064e3b"
                 fillOpacity="0.28"
                 stroke="#34d399"
                 strokeDasharray="5 3"
               />
-              <text x="392" y="255" textAnchor="middle" fill="#6ee7b7" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono">
-                {morphology.id === 'split_pavilions' ? '9\'-6" OPEN CANYON' : 'DRY ZEN STACK'}
+              <text x="394" y="255" textAnchor="middle" fill="#6ee7b7" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono">
+                DRY ZEN LIGHT-WELL
               </text>
 
               {/* Operable Roof Skylight Monitor */}

@@ -1,8 +1,9 @@
 {
   "meta": {
-    "project_name": "Faridpur Residence Studio",
-    "version": "v3.1",
-    "gate": "Gate 1+ \u00b7 Faridpur Bioclimatic Research Atlas & 3D Studio",
+    "project_name": "The Pavilion House \u00b7 Faridpur",
+    "studio_name": "Faridpur Residence Studio",
+    "version": "v4.0",
+    "gate": "Gate 2 \u00b7 Complete Practical Luxury Redesign (From Scratch)",
     "updated_iso": "2026-12-15",
     "location": {
       "name": "Chunaghata / Guhalakshmipur, Faridpur, Bangladesh",
@@ -20,9 +21,9 @@
     "east_depth_ft": 55.667,
     "road_width_ft": 8.0,
     "north_is_top": true,
-    "west_exposure": "Open neighboring land \u2014 direct unshaded afternoon W/WNW sun",
-    "east_exposure": "Neighboring open/low-rise land \u2014 morning sun & oblique SE breeze",
-    "south_exposure": "Neighboring land \u2014 prevailing S/SE monsoon summer breeze"
+    "west_exposure": "Open neighboring land \u2014 direct unshaded afternoon 295\u00b0 WNW sun & 105 km/h NW Kalbaishakhi squalls",
+    "east_exposure": "Neighboring low-rise land \u2014 gentle morning sun & oblique SE breeze",
+    "south_exposure": "Neighboring land \u2014 prevailing S/SE/SW monsoon summer breeze (3.4 m/s)"
   },
   "climate": {
     "source": "BMD Faridpur Station Normals + NASA POWER 30-yr Climatology + BNBC 2020 (23.62\u00b0N, 89.84\u00b0E)",
@@ -157,7 +158,7 @@
       "width_ft": 5.99,
       "wheelbase_ft": 8.66,
       "outer_turn_radius_ft": 18.3,
-      "color": "#d8dde6"
+      "color": "#e2e8f0"
     },
     "family_sedan": {
       "label": "Family Sedan (Planned)",
@@ -165,7 +166,7 @@
       "width_ft": 5.84,
       "wheelbase_ft": 8.86,
       "outer_turn_radius_ft": 18.8,
-      "color": "#3d5a73"
+      "color": "#334e68"
     }
   },
   "setbacks": {
@@ -173,13 +174,13 @@
       "id": "pourashava",
       "label": "Faridpur Pourashava Baseline",
       "short_label": "Pourashava",
-      "description": "Local Faridpur municipal residential practice: maximizes interior room & two-car parking width while maintaining perimeter airflow corridors.",
+      "description": "Local Faridpur municipal residential practice: generous 40.3\" two-car door clearance and full 6-bedroom comfort while keeping deep perimeter breeze corridors.",
       "north_ft": 3.5,
       "west_ft": 1.5,
       "east_ft": 2.0,
       "south_west_ft": 3.0,
-      "max_upper_cantilever_east_ft": 2.0,
-      "max_upper_cantilever_north_ft": 3.0,
+      "max_upper_cantilever_east_ft": 2.2,
+      "max_upper_cantilever_north_ft": 3.5,
       "max_upper_cantilever_west_ft": 1.2,
       "wind_corridor_factor": 1.0
     },
@@ -187,142 +188,59 @@
       "id": "bnbc",
       "label": "Strict BNBC 2020 National Code",
       "short_label": "Strict BNBC",
-      "description": "Strict national residential setbacks (1.5m front, 0.9m sides, 1.25m rear): narrower floor plate, but stronger side-corridor cross-ventilation & full perimeter garden.",
+      "description": "Strict national setbacks (5' front, 3' sides, 4' rear): tighter car door gap (requires staggered nose-in offset), but +40% stronger cross-ventilation & lower Phase 1 cost.",
       "north_ft": 5.0,
       "west_ft": 3.0,
       "east_ft": 3.0,
       "south_west_ft": 4.0,
-      "max_upper_cantilever_east_ft": 1.5,
-      "max_upper_cantilever_north_ft": 2.5,
+      "max_upper_cantilever_east_ft": 1.8,
+      "max_upper_cantilever_north_ft": 3.0,
       "max_upper_cantilever_west_ft": 1.0,
       "wind_corridor_factor": 1.22
     }
   },
   "morphologies": [
     {
-      "id": "fluid_ribbons",
-      "code": "A",
-      "name": "Fluid Solar Terraces",
-      "tagline": "Sweeping curved cantilevered floor ribbons shaped by Faridpur sunset angles & S/SE monsoon breeze",
-      "anti_box_principle": "Replaces 90-degree extruded walls with continuous sinusoidal curved RCC slab edges that sweep outward into crescent East/North sky-verandas and deepen into sculpted aerodynamic visors on the scorching West face.",
-      "formwork_premium_pct": 0.085,
-      "west_overhang_ft": 3.4,
-      "east_overhang_ft": 3.6,
-      "north_overhang_ft": 3.8,
-      "west_wall_u": 0.9,
-      "glazing_shgc": 0.35,
-      "wwr_west": 0.1,
-      "wwr_east": 0.38,
-      "wwr_north": 0.42,
-      "wwr_south": 0.34,
-      "atrium_type": "Central Elliptical Dry Zen Shaft + Operable Louvered Roof Skylight",
-      "atrium_area_sqft": 74,
-      "stack_height_ft": 33.5,
-      "cross_vent_cp_delta": 0.62,
-      "column_count": 13,
-      "pool_bay_columns": 6,
-      "max_cantilever_ft": 4.0,
-      "pool_size_ft": [
-        15.5,
-        8.2
-      ],
-      "balcony_count": 9,
-      "extra_balcony_sqft_base": 445,
-      "enclosed_area_factor": 0.96,
-      "roof_canopy_type": "Sweeping Curved Bifacial Solar Wing",
-      "color_accent": "#e07a5f",
-      "strengths": [
-        "Lowest West-wall peak solar heat gain via continuous curved shading brows",
-        "Zero sharp boxy corners \u2014 iconic flowing luxury silhouette from the 8-ft lane",
-        "9 generous crescent sky-balconies wrapping every bedroom & living zone"
-      ],
-      "tradeoffs": [
-        "+8.5% curved slab edge shuttering & rebar complexity (needs experienced Faridpur/Dhaka contractor)",
-        "Slightly higher Phase 1 structural cost than straight stepped formwork"
-      ]
-    },
-    {
-      "id": "cascading_terraces",
-      "code": "B",
-      "name": "Cascading Wind-Scoop",
-      "tagline": "Asymmetrically shifted & chamfered floating floors stepping away from West heat into hanging SE sky-gardens",
-      "anti_box_principle": "Shatters the vertical tower by stepping each floor diagonally back on the West/North-West while cantilevering chamfered triangular breeze-terraces toward the cool East & South-East, crowned by an upward-tilted aerodynamic wind-scoop roof.",
-      "formwork_premium_pct": 0.035,
-      "west_overhang_ft": 2.9,
+      "id": "pavilion_house",
+      "code": "P",
+      "name": "The Pavilion House (v4.0)",
+      "tagline": "Practical Singapore/SAOTA-grade tropical luxury villa \u2014 clean buildable rooms inside, carved double-height teak loggia, knife-edge overhangs & sliding timber louvers outside",
+      "anti_box_principle": "Replaces both flat Bangladeshi boxes AND impractical gimmicky curves with authentic tropical luxury architecture: a soaring 21-ft carved double-height North-East corner living loggia, razor-slim 3'-6\" to 4'-0\" cantilevered timber-soffit terraces, bi-folding Burma teak privacy louvers, double-skin ventilated terracotta West sun-shield, and a floating glass-edge rooftop pool under a 23.5\u00b0 Bifacial Solar-Wing parasol.",
+      "formwork_premium_pct": 0.025,
+      "west_overhang_ft": 3.5,
       "east_overhang_ft": 3.8,
-      "north_overhang_ft": 3.5,
-      "west_wall_u": 0.94,
-      "glazing_shgc": 0.36,
-      "wwr_west": 0.12,
-      "wwr_east": 0.4,
-      "wwr_north": 0.4,
-      "wwr_south": 0.36,
-      "atrium_type": "Stepped Dry Zen Pebble Court + Angled Monsoon Clerestory Monitor",
-      "atrium_area_sqft": 68,
-      "stack_height_ft": 34.0,
-      "cross_vent_cp_delta": 0.68,
+      "north_overhang_ft": 4.0,
+      "west_wall_u": 0.54,
+      "glazing_shgc": 0.34,
+      "wwr_west": 0.08,
+      "wwr_east": 0.42,
+      "wwr_north": 0.44,
+      "wwr_south": 0.38,
+      "atrium_type": "Dry Zen Pebble Light-Court + Selectively Sealable Sliders + Dual Operable Monsoon Roof Skylights",
+      "atrium_area_sqft": 78,
+      "stack_height_ft": 34.5,
+      "cross_vent_cp_delta": 0.76,
       "column_count": 13,
       "pool_bay_columns": 6,
       "max_cantilever_ft": 3.8,
       "pool_size_ft": [
-        16.5,
+        16.0,
         8.0
       ],
       "balcony_count": 8,
-      "extra_balcony_sqft_base": 520,
-      "enclosed_area_factor": 0.94,
-      "roof_canopy_type": "Angled Aerodynamic Butterfly Wind-Scoop Solar Roof",
-      "color_accent": "#2a9d8f",
+      "extra_balcony_sqft_base": 510,
+      "enclosed_area_factor": 0.96,
+      "roof_canopy_type": "Knife-Edge Floating 23.5\u00b0 Bifacial Solar-Wing Parasol (Cyclone-Anchored to RCC)",
+      "color_accent": "#f59e0b",
       "strengths": [
-        "Largest planted outdoor terrace & hanging sky-garden area across all 4 levels",
-        "Lowest construction risk & best Phase 1 (~\u09f350L) budget discipline (straight angled formwork)",
-        "Dramatic stepped skyline that catches S/SE summer breeze like a multi-story sail"
+        "100% practical orthogonal interior rooms \u2014 real beds, 10-ft open kitchen island + spice scullery, wardrobes & 2 cars fit cleanly with zero awkward curved corners",
+        "Zero boxy feel: 21-ft carved NE double-height teak loggia, deep knife-edge overhangs, bi-folding timber louvers & perforated terracotta West solar veil",
+        "Lowest construction risk (+2.5% straight formwork) with 8\" AAC blocks cutting seismic dead weight -64% and West interior wall temp -10.7\u00b0C",
+        "All 12 Faridpur Research Atlas rules engineered in: +3'-0\" flood plinth (1:8 SUV ramp), 12,000L rainwater cistern, Dry Zen mosquito-free court & L/807 6-column pool bay"
       ],
       "tradeoffs": [
-        "Slightly reduced 2F enclosed floor footprint due to the double-height East sky-garden setback",
-        "Angular silhouette is bolder/modernist rather than softly curved"
-      ]
-    },
-    {
-      "id": "split_pavilions",
-      "code": "C",
-      "name": "Split Canyon Pavilions",
-      "tagline": "Twin sculpted blocks separated by a full-height ventilated central sky-canyon & floating glazed bridges",
-      "anti_box_principle": "Physically slices the 54-ft deep house into a Front Street Pavilion and Rear Garden Pavilion linked by floating sky-bridges over a 9'-6\" open Dry Zen Thermal Canyon \u2014 turning every single bedroom into a 2-to-3-sided corner breeze suite.",
-      "formwork_premium_pct": 0.055,
-      "west_overhang_ft": 3.1,
-      "east_overhang_ft": 3.2,
-      "north_overhang_ft": 3.4,
-      "west_wall_u": 0.92,
-      "glazing_shgc": 0.36,
-      "wwr_west": 0.11,
-      "wwr_east": 0.44,
-      "wwr_north": 0.42,
-      "wwr_south": 0.42,
-      "atrium_type": "Full-Width 9'-6\" Open Thermal Canyon + Glazed Sky-Bridges + Operable Rain-Wing Roof",
-      "atrium_area_sqft": 124,
-      "stack_height_ft": 36.0,
-      "cross_vent_cp_delta": 0.84,
-      "column_count": 14,
-      "pool_bay_columns": 6,
-      "max_cantilever_ft": 3.4,
-      "pool_size_ft": [
-        15.5,
-        8.0
-      ],
-      "balcony_count": 10,
-      "extra_balcony_sqft_base": 470,
-      "enclosed_area_factor": 0.93,
-      "roof_canopy_type": "Elevated Twin-Wing Monsoon Skylight & Solar Sail",
-      "color_accent": "#3b82f6",
-      "strengths": [
-        "#1 Highest natural ventilation (ACH) & daylight \u2014 every single room gets direct 2-sided cross-breeze",
-        "#1 Lowest peak AC cooling tonnage & monthly BDT electricity demand",
-        "Unforgettable architectural drama walking across floating bridges over a sunlit dry Zen canyon"
-      ],
-      "tradeoffs": [
-        "~6% smaller enclosed indoor carpet area due to the generous 9'-6\" mid-plot canyon void",
-        "Requires 14 columns + seismic collector girders linking the two pavilions"
+        "Phase 1 Pourashava (~\u09f352.8L shallow mat) sits slightly above \u09f350L target due to pool-ready 13-col foundation + +3'-0\" plinth + gates; Strict BNBC pulls Phase 1 right to ~\u09f348.2L",
+        "Mandatory 2-borehole SPT to 25m on Faridpur alluvial soil determines whether +\u09f311.5L bored piling is required before excavation"
       ]
     }
   ],
@@ -1470,9 +1388,9 @@
     ]
   },
   "states": {
-    "fluid_ribbons__pourashava": {
-      "key": "fluid_ribbons__pourashava",
-      "morphology_id": "fluid_ribbons",
+    "pavilion_house__pourashava": {
+      "key": "pavilion_house__pourashava",
+      "morphology_id": "pavilion_house",
       "setback_id": "pourashava",
       "geometry": {
         "envelope": {
@@ -1503,9 +1421,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 294.0,
-            "pu_tons": 30.0,
-            "util_ratio": 0.12,
+            "pu_kn": 279.0,
+            "pu_tons": 28.4,
+            "util_ratio": 0.11,
             "status": "PASS"
           },
           {
@@ -1519,9 +1437,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 294.0,
-            "pu_tons": 30.0,
-            "util_ratio": 0.12,
+            "pu_kn": 279.0,
+            "pu_tons": 28.4,
+            "util_ratio": 0.11,
             "status": "PASS"
           },
           {
@@ -1535,9 +1453,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 294.0,
-            "pu_tons": 30.0,
-            "util_ratio": 0.12,
+            "pu_kn": 279.0,
+            "pu_tons": 28.4,
+            "util_ratio": 0.11,
             "status": "PASS"
           },
           {
@@ -1551,9 +1469,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 294.0,
-            "pu_tons": 30.0,
-            "util_ratio": 0.12,
+            "pu_kn": 279.0,
+            "pu_tons": 28.4,
+            "util_ratio": 0.11,
             "status": "PASS"
           },
           {
@@ -1567,9 +1485,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 294.0,
-            "pu_tons": 30.0,
-            "util_ratio": 0.12,
+            "pu_kn": 279.0,
+            "pu_tons": 28.4,
+            "util_ratio": 0.11,
             "status": "PASS"
           },
           {
@@ -1583,9 +1501,9 @@
               15
             ],
             "role": "Concealed Spine",
-            "pu_kn": 378.0,
-            "pu_tons": 38.5,
-            "util_ratio": 0.15,
+            "pu_kn": 359.0,
+            "pu_tons": 36.6,
+            "util_ratio": 0.14,
             "status": "PASS"
           },
           {
@@ -1599,9 +1517,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 294.0,
-            "pu_tons": 30.0,
-            "util_ratio": 0.12,
+            "pu_kn": 279.0,
+            "pu_tons": 28.4,
+            "util_ratio": 0.11,
             "status": "PASS"
           },
           {
@@ -1615,8 +1533,8 @@
               18
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 410.0,
-            "pu_tons": 41.8,
+            "pu_kn": 389.0,
+            "pu_tons": 39.6,
             "util_ratio": 0.16,
             "status": "PASS"
           },
@@ -1631,9 +1549,9 @@
               18
             ],
             "role": "Pool Interior Support",
-            "pu_kn": 525.0,
-            "pu_tons": 53.5,
-            "util_ratio": 0.21,
+            "pu_kn": 498.0,
+            "pu_tons": 50.8,
+            "util_ratio": 0.2,
             "status": "PASS"
           },
           {
@@ -1647,8 +1565,8 @@
               18
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 410.0,
-            "pu_tons": 41.8,
+            "pu_kn": 389.0,
+            "pu_tons": 39.6,
             "util_ratio": 0.16,
             "status": "PASS"
           },
@@ -1663,8 +1581,8 @@
               18
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 410.0,
-            "pu_tons": 41.8,
+            "pu_kn": 389.0,
+            "pu_tons": 39.6,
             "util_ratio": 0.16,
             "status": "PASS"
           },
@@ -1679,9 +1597,9 @@
               18
             ],
             "role": "Pool Interior Support",
-            "pu_kn": 525.0,
-            "pu_tons": 53.5,
-            "util_ratio": 0.21,
+            "pu_kn": 498.0,
+            "pu_tons": 50.8,
+            "util_ratio": 0.2,
             "status": "PASS"
           },
           {
@@ -1695,8 +1613,8 @@
               18
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 410.0,
-            "pu_tons": 41.8,
+            "pu_kn": 389.0,
+            "pu_tons": 39.6,
             "util_ratio": 0.16,
             "status": "PASS"
           }
@@ -1705,12 +1623,12 @@
           "plot_sqft": 1309.9,
           "gf_parking_sqft": 371,
           "gf_enclosed_sqft": 480,
-          "f1_enclosed_sqft": 788,
-          "f2_enclosed_sqft": 788,
+          "f1_enclosed_sqft": 785,
+          "f2_enclosed_sqft": 785,
           "roof_enclosed_sqft": 329,
-          "total_enclosed_sqft": 2385,
-          "total_balcony_sqft": 445,
-          "total_builtup_sqft": 3201,
+          "total_enclosed_sqft": 2379,
+          "total_balcony_sqft": 510,
+          "total_builtup_sqft": 3260,
           "ground_coverage_pct": 65.0,
           "far_ratio": 1.82
         },
@@ -1718,7 +1636,7 @@
           "gf": [
             {
               "id": "gf_apron",
-              "label": "Entry Apron & Sliding Gate",
+              "label": "1:8 Flood Ramp (+3' Plinth) & 12kL Cistern Below",
               "x": 1.5,
               "y": 0.6,
               "w": 20.83,
@@ -1727,7 +1645,7 @@
             },
             {
               "id": "gf_parking",
-              "label": "Drive-In Gallery (2 Cars \u00b7 18.83' Clear)",
+              "label": "Teak-Soffit Drive-In Gallery (2 Cars \u00b7 18.83' Clear)",
               "x": 1.5,
               "y": 6.8,
               "w": 20.83,
@@ -1736,7 +1654,7 @@
             },
             {
               "id": "gf_stair",
-              "label": "Linear Stair & Lift-Ready Core",
+              "label": "West Stair & Lift-Ready Core",
               "x": 1.5,
               "y": 24.6,
               "w": 7.08,
@@ -1745,25 +1663,25 @@
             },
             {
               "id": "gf_zen",
-              "label": "Dry Zen Pebble Court (No Water)",
+              "label": "Dry Zen Pebble Court (4 Pots \u00b7 0 Water)",
               "x": 8.58,
               "y": 24.6,
               "w": 13.75,
-              "h": 7.056000000000002,
+              "h": 6.804000000000001,
               "kind": "zen"
             },
             {
               "id": "gf_foyer",
-              "label": "Garden Lobby & Powder",
+              "label": "Entry Foyer & Guest Powder",
               "x": 8.58,
-              "y": 31.656000000000002,
+              "y": 31.404000000000003,
               "w": 13.75,
-              "h": 5.5440000000000005,
+              "h": 5.796000000000001,
               "kind": "living"
             },
             {
               "id": "gf_bath1",
-              "label": "Bath 1 & Utility",
+              "label": "Bath 1 (Accessible) & Utility",
               "x": 1.5,
               "y": 37.2,
               "w": 7.08,
@@ -1772,7 +1690,7 @@
             },
             {
               "id": "gf_bed1",
-              "label": "Bedroom 1 (Parents / Guest Suite)",
+              "label": "Bedroom 1 (Parents / Ground Suite)",
               "x": 8.58,
               "y": 37.2,
               "w": 13.75,
@@ -1785,50 +1703,68 @@
               "x": 3.0,
               "y": 48.6,
               "w": 19.33,
-              "h": 3.0,
+              "h": 3.5,
               "kind": "balcony"
             }
           ],
           "f1": [
             {
+              "id": "f1_loggia",
+              "label": "Carved 21' Double-Height NE Teak Loggia",
+              "x": 8.58,
+              "y": 3.1999999999999997,
+              "w": 13.75,
+              "h": 7.6,
+              "kind": "balcony"
+            },
+            {
               "id": "f1_nbalc",
-              "label": "Curved/Stepped North Balcony",
+              "label": "NW Louvered Veranda",
               "x": 1.5,
-              "y": 3.8,
-              "w": 20.83,
-              "h": 3.0,
+              "y": 3.1999999999999997,
+              "w": 7.08,
+              "h": 3.6,
               "kind": "balcony"
             },
             {
               "id": "f1_living",
-              "label": "Double-Aspect Living Lounge",
+              "label": "Open Living Lounge (4-Panel Glass Sliders)",
               "x": 1.5,
               "y": 6.8,
               "w": 20.83,
-              "h": 9.399999999999999,
+              "h": 10.399999999999999,
               "kind": "living"
             },
             {
-              "id": "f1_kitchen",
-              "label": "Open-Concept Waterfall Island Kitchen",
+              "id": "f1_scullery",
+              "label": "Spice Scullery (West Exhaust)",
               "x": 1.5,
-              "y": 16.2,
-              "w": 20.83,
-              "h": 8.400000000000002,
+              "y": 17.2,
+              "w": 7.08,
+              "h": 7.400000000000002,
+              "kind": "service"
+            },
+            {
+              "id": "f1_kitchen",
+              "label": "Open-Concept 10' Waterfall Island Kitchen",
+              "x": 8.58,
+              "y": 17.2,
+              "w": 13.75,
+              "h": 7.400000000000002,
               "kind": "kitchen"
             },
             {
               "id": "f1_ebalc",
-              "label": "East Morning Dining Balcony",
+              "label": "East Breakfast & Breeze Balcony",
               "x": 22.333,
               "y": 16.2,
-              "w": 2.0,
-              "h": 12.900000000000002,
+              "w": 2.2,
+              "h": 15.120000000000003,
               "kind": "balcony"
             },
             {
               "id": "f1_stair",
-              "label": "Stair & Powder Core",
+              "label": "Feature Stair & AC Service Duct",
               "x": 1.5,
               "y": 24.6,
               "w": 7.08,
@@ -1837,19 +1773,19 @@
             },
             {
               "id": "f1_atrium",
-              "label": "Dry Zen Atrium Void (Skylight Above)",
+              "label": "Dry Zen Light-Court (Sealable AC Sliders)",
               "x": 8.58,
               "y": 24.6,
-              "w": 7.15,
+              "w": 6.875,
               "h": 6.9300000000000015,
               "kind": "zen"
             },
             {
               "id": "f1_dining",
-              "label": "Family Dining + Breeze Gallery",
-              "x": 15.73,
+              "label": "Family Dining Pavilion",
+              "x": 15.455,
               "y": 24.6,
-              "w": 6.6,
+              "w": 6.875,
               "h": 12.600000000000001,
               "kind": "living"
             },
@@ -1873,63 +1809,72 @@
             },
             {
               "id": "f1_sbalc",
-              "label": "SE Planted Breeze Balcony",
-              "x": 3.5,
+              "label": "SE Monsoon Breeze Balcony",
+              "x": 3.3,
               "y": 48.6,
-              "w": 18.83,
-              "h": 3.0,
+              "w": 19.029999999999998,
+              "h": 3.5,
               "kind": "balcony"
             }
           ],
           "f2": [
             {
               "id": "f2_nbalc",
-              "label": "North Private Master Veranda",
+              "label": "Master Teak-Louvered Sky Terrace",
               "x": 1.5,
-              "y": 3.5999999999999996,
-              "w": 20.83,
-              "h": 3.2,
+              "y": 3.1999999999999997,
+              "w": 13.2675,
+              "h": 3.6,
               "kind": "balcony"
             },
             {
+              "id": "f2_loggia_void",
+              "label": "Double-Height NE Loggia Void (Open Below)",
+              "x": 14.7675,
+              "y": 3.1999999999999997,
+              "w": 7.562500000000001,
+              "h": 7.4,
+              "kind": "zen"
+            },
+            {
               "id": "f2_bed3",
-              "label": "Bedroom 3 (Master Suite)",
+              "label": "Bedroom 3 (Grand Master Suite)",
               "x": 1.5,
               "y": 6.8,
               "w": 20.83,
-              "h": 12.599999999999998,
+              "h": 12.399999999999999,
               "kind": "bedroom"
             },
             {
               "id": "f2_bath3",
-              "label": "Master Bath + Walk-in",
+              "label": "Master Bath + Walk-in Wardrobe",
               "x": 1.5,
-              "y": 19.4,
+              "y": 19.2,
               "w": 7.08,
-              "h": 5.200000000000003,
+              "h": 5.400000000000002,
               "kind": "service"
             },
             {
               "id": "f2_bed4",
               "label": "Bedroom 4 (East Morning Suite)",
               "x": 8.58,
-              "y": 19.4,
+              "y": 19.2,
               "w": 13.75,
-              "h": 12.816000000000003,
+              "h": 12.240000000000004,
               "kind": "bedroom"
             },
             {
               "id": "f2_ebalc",
-              "label": "East Hanging Sky-Garden Terrace",
+              "label": "East Morning Cantilevered Balcony",
               "x": 22.333,
-              "y": 18.2,
-              "w": 2.0,
-              "h": 14.0,
+              "y": 18.7,
+              "w": 2.2,
+              "h": 13.0,
               "kind": "balcony"
             },
             {
               "id": "f2_stair",
-              "label": "Stair / Sky-Bridge",
+              "label": "Stair & Upper Library Gallery",
               "x": 1.5,
               "y": 24.6,
               "w": 7.08,
@@ -1938,16 +1883,16 @@
             },
             {
               "id": "f2_void",
-              "label": "Canyon / Skylight Void",
+              "label": "Dry Zen Skylight Well (Open Above)",
               "x": 8.58,
-              "y": 27.1,
+              "y": 28.6,
               "w": 13.75,
-              "h": 9.600000000000001,
+              "h": 8.400000000000002,
               "kind": "zen"
             },
             {
               "id": "f2_bath5",
-              "label": "Bath 5",
+              "label": "Bath 4 & 5 Wet Core",
               "x": 1.5,
               "y": 37.2,
               "w": 7.08,
@@ -1966,35 +1911,35 @@
             {
               "id": "f2_sbalc",
               "label": "SE Sun-Shaded Balcony",
-              "x": 3.0,
+              "x": 3.3,
               "y": 48.6,
-              "w": 19.33,
-              "h": 3.0,
+              "w": 19.029999999999998,
+              "h": 3.5,
               "kind": "balcony"
             }
           ],
           "roof": [
             {
               "id": "rf_terrace",
-              "label": "North Star-Gazing Deck",
+              "label": "North Star-Gazing Sky Terrace",
               "x": 1.5,
-              "y": 4.8,
+              "y": 4.199999999999999,
               "w": 20.83,
-              "h": 5.0,
+              "h": 5.2,
               "kind": "balcony"
             },
             {
               "id": "rf_bed6",
               "label": "Bedroom 6 (Sky Pavilion + Clerestory Roof Windows)",
               "x": 1.5,
-              "y": 9.8,
+              "y": 9.4,
               "w": 20.83,
-              "h": 13.5,
+              "h": 14.0,
               "kind": "bedroom"
             },
             {
               "id": "rf_skylight1",
-              "label": "Operable Monsoon Skylight Window #1 (Stair)",
+              "label": "Operable Monsoon Skylight #1 (Stair \u00b7 18\" Hood)",
               "x": 2.0,
               "y": 24.6,
               "w": 6.08,
@@ -2003,7 +1948,7 @@
             },
             {
               "id": "rf_skylight2",
-              "label": "Operable Louvered Roof Skylight #2 (Atrium/Canyon)",
+              "label": "Operable Louvered Roof Skylight #2 (Zen Well)",
               "x": 9.08,
               "y": 24.6,
               "w": 12.55,
@@ -2012,27 +1957,27 @@
             },
             {
               "id": "rf_pool_deck",
-              "label": "Timber Pool Lounge + BBQ Pergola",
+              "label": "Composite Teak Pool Lounge & BBQ Deck",
               "x": 1.5,
-              "y": 35.2,
+              "y": 35.0,
               "w": 20.83,
-              "h": 3.2,
+              "h": 3.4,
               "kind": "balcony"
             },
             {
               "id": "rf_pool",
-              "label": "Glass-Edge Rooftop Pool (15.5'\u00d78.2'\u00d74' \u00b7 6-Col Bay)",
-              "x": 6.232999999999999,
+              "label": "Glass-Edge Rooftop Infinity Pool (16.0'\u00d78.0'\u00d74' \u00b7 6-Col Bay)",
+              "x": 5.732999999999999,
               "y": 38.400000000000006,
-              "w": 15.5,
-              "h": 8.2,
+              "w": 16.0,
+              "h": 8.0,
               "kind": "pool"
             }
           ]
         },
         "pool_ft": {
-          "w": 15.5,
-          "l": 8.2,
+          "w": 16.0,
+          "l": 8.0,
           "depth": 4.0
         }
       },
@@ -2040,8 +1985,8 @@
         "solar": {
           "status": "PASS",
           "west_irradiance_unshaded_wm2": 509.4,
-          "west_irradiance_shaded_wm2": 207.1,
-          "west_heat_reduction_pct": 59.4,
+          "west_irradiance_shaded_wm2": 202.6,
+          "west_heat_reduction_pct": 60.2,
           "apr_16_solar_alt_deg": 31.36,
           "apr_16_solar_az_deg": 266.71,
           "pv_capacity_kwp": 6.38,
@@ -2064,66 +2009,66 @@
           "annual_savings_bdt": 119146,
           "payback_years": 5.4,
           "formula": "I_west = DNI\u00b7cos(\u03b1)\u00b7cos(\u03b3-270\u00b0) + 0.5\u00b7DHI | E_PV = kWp \u00b7 GHI \u00b7 R_tilt \u00b7 PR \u00b7 (1 + \u03b1_bifacial)",
-          "inputs": "Lat 23.62\u00b0N \u00b7 West visor 3.4' + fins \u00b7 11\u00d7580W Bifacial @ 23.5\u00b0S \u00b7 PR=0.78 \u00b7 Albedo +14%",
+          "inputs": "Lat 23.62\u00b0N \u00b7 West visor 3.5' + fins \u00b7 11\u00d7580W Bifacial @ 23.5\u00b0S \u00b7 PR=0.78 \u00b7 Albedo +14%",
           "target": "\u2265 42% West solar rejection & \u2265 8,000 kWh/yr clean PV generation"
         },
         "thermal": {
           "status": "PASS",
-          "peak_load_kw": 19.68,
-          "baseline_box_kw": 53.32,
-          "ac_tonnage_tr": 5.6,
-          "baseline_box_tr": 15.16,
-          "cooling_reduction_pct": 63.1,
-          "monthly_ac_bill_baseline_bdt": 36391,
-          "monthly_ac_bill_net_bdt": 1939,
+          "peak_load_kw": 19.07,
+          "baseline_box_kw": 53.29,
+          "ac_tonnage_tr": 5.42,
+          "baseline_box_tr": 15.15,
+          "cooling_reduction_pct": 64.2,
+          "monthly_ac_bill_baseline_bdt": 36371,
+          "monthly_ac_bill_net_bdt": 1679,
           "breakdown_kw": {
-            "walls": 5.17,
+            "walls": 4.34,
             "roof": 0.39,
-            "glazing_solar_and_cond": 9.83,
-            "internal_and_monsoon_latent": 4.28
+            "glazing_solar_and_cond": 10.07,
+            "internal_and_monsoon_latent": 4.27
           },
           "formula": "Q_cool = \u03a3(U\u00b7A\u00b7CLTD) + \u03a3(A_g\u00b7I_shaded\u00b7SHGC) + Q_latent(80% RH) | TR = Q_cool / 3,517 W",
-          "inputs": "Faridpur Peak 35.4\u00b0C -> 25.0\u00b0C \u00b7 West U=0.9 \u00b7 Roof U=0.42 (Solar-Wing shaded) \u00b7 Low-E SHGC=0.35",
+          "inputs": "Faridpur Peak 35.4\u00b0C -> 25.0\u00b0C \u00b7 West U=0.54 \u00b7 Roof U=0.42 (Solar-Wing shaded) \u00b7 Low-E SHGC=0.34",
           "target": "\u2265 38% cooling load reduction vs. unshaded brick box"
         },
         "ventilation": {
           "status": "PASS",
-          "ach_total": 6.6,
+          "ach_total": 7.3,
           "ach_baseline_box": 2.3,
-          "wind_flow_m3s": 1.22,
-          "stack_flow_m3s": 0.33,
-          "total_flow_m3s": 1.27,
+          "wind_flow_m3s": 1.35,
+          "stack_flow_m3s": 0.36,
+          "total_flow_m3s": 1.4,
           "local_breeze_ms": 1.77,
-          "pressure_coeff_delta": 0.62,
-          "stack_height_ft": 33.5,
+          "pressure_coeff_delta": 0.76,
+          "stack_height_ft": 34.5,
           "formula": "Q_w = C_d\u00b7A_eff(mesh 0.48)\u00b7v\u00b7\u221a(\u0394C_p) | Q_s = C_d\u00b7A_roof\u00b7\u221a(2gH\u00b7\u0394T/T) | ACH = 3600\u00b7\u221a(Q_w\u00b2+Q_s\u00b2)/V",
-          "inputs": "SSE Breeze 3.4 m/s (162\u00b0) \u00b7 Mesh Porosity 48% \u00b7 Corridor \u00d71.0 \u00b7 Stack H=33.5'",
+          "inputs": "SSE Breeze 3.4 m/s (162\u00b0) \u00b7 Mesh Porosity 48% \u00b7 Corridor \u00d71.0 \u00b7 Stack H=34.5'",
           "target": "\u2265 6.0 ACH passive tropical cross-ventilation comfort threshold (vs. 2.3 ACH box)"
         },
         "structural": {
           "status": "PASS",
           "column_count": 13,
           "parking_center_columns": 0,
-          "pool_water_tons": 14.4,
+          "pool_water_tons": 14.5,
           "seismic_zone": "Zone 2 (Z = 0.20, SMRF R = 8)",
           "seismic_period_s": 0.46,
           "seismic_cs": 0.056,
-          "seismic_base_shear_kn": 149.0,
+          "seismic_base_shear_kn": 141.0,
           "pool_deflection_mm": 5.0,
           "pool_beam_size_in": "12\"\u00d724\"",
           "pool_deflection_ratio": "L/807",
           "pool_deflection_ratio_num": 807,
           "old_10col_deflection_mm": 14.7,
           "pool_deflection_reduction_pct": 65.9,
-          "cantilever_max_ft": 4.0,
-          "cantilever_deflection_mm": 1.06,
-          "cantilever_ratio": "L/1154",
-          "max_column_pu_kn": 525.0,
-          "max_column_pu_tons": 53.5,
+          "cantilever_max_ft": 3.8,
+          "cantilever_deflection_mm": 0.86,
+          "cantilever_ratio": "L/1346",
+          "max_column_pu_kn": 498.0,
+          "max_column_pu_tons": 50.8,
           "column_capacity_kn": 2484.0,
-          "column_utilization": 0.21,
+          "column_utilization": 0.2,
           "formula": "V = C_s\u00b7W (BNBC Zone 2) | \u0394_pool = \u03bb\u00b7(2.5/384)\u00b7wL\u2074/(E_c\u00b7I_e) \u2264 L/480 | P_u/(\u03c6P_n) \u2264 0.80",
-          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 13 cols (0 in parking) \u00b7 Pool 14.4T on 6-col Bay D-E",
+          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 13 cols (0 in parking) \u00b7 Pool 14.5T on 6-col Bay D-E",
           "target": "Pool \u0394 \u2264 L/480 (crack-proof) \u00b7 Cantilever \u0394 \u2264 L/240 \u00b7 Column P_u/\u03c6P_n \u2264 0.80"
         },
         "vehicles": {
@@ -2156,40 +2101,40 @@
           "target": "Center door gap \u2265 28\" & 0 center columns in Grids A\u2013B"
         },
         "boq": {
-          "status": "WARN",
-          "concrete_m3": 131.2,
-          "rebar_tons": 15.3,
-          "formwork_premium_pct": 8.5,
-          "phase1_shallow_lakh": 55.5,
-          "phase1_piled_lakh": 67.0,
-          "phase2_lakh": 26.7,
-          "phase3_lakh": 29.5,
-          "total_shallow_lakh": 111.7,
-          "total_piled_lakh": 123.2,
+          "status": "PASS",
+          "concrete_m3": 133.7,
+          "rebar_tons": 15.4,
+          "formwork_premium_pct": 2.5,
+          "phase1_shallow_lakh": 53.5,
+          "phase1_piled_lakh": 65.0,
+          "phase2_lakh": 25.9,
+          "phase3_lakh": 29.1,
+          "total_shallow_lakh": 108.5,
+          "total_piled_lakh": 120.0,
           "phase1_target_lakh": 50.0,
-          "phase1_variance_lakh": 5.5,
+          "phase1_variance_lakh": 3.5,
           "piling_contingency_lakh": 11.5,
           "formula": "Cost = \u03a3(A_struct \u00b7 R_rcc \u00b7 (1+p_form)) + \u03a3(A_fin \u00b7 R_fin) + Pool(\u09f311.5L) + Solar(\u09f36.4L) + Gates(\u09f33.2L)",
-          "inputs": "Faridpur 2026 rates \u00b7 Concrete 131.2 m\u00b3 \u00b7 Grade-500 Rebar 15.3 MT \u00b7 Formwork +8.5%",
+          "inputs": "Faridpur 2026 rates \u00b7 Concrete 133.7 m\u00b3 \u00b7 Grade-500 Rebar 15.4 MT \u00b7 Formwork +2.5%",
           "target": "Phase 1 \u2264 \u09f354 Lakh (Shallow Mat) + transparent +\u09f311.5L SPT Bored Pile contingency"
         }
       },
       "score": {
-        "overall": 87.3,
+        "overall": 89.6,
         "axes": {
-          "solar_shading": 91,
+          "solar_shading": 92,
           "thermal_ac": 98,
-          "airflow_ach": 70,
+          "airflow_ach": 74,
           "structural_safety": 98,
           "parking_kinematics": 94,
-          "outdoor_living": 87,
-          "budget_discipline": 67
+          "outdoor_living": 93,
+          "budget_discipline": 75
         }
       }
     },
-    "fluid_ribbons__bnbc": {
-      "key": "fluid_ribbons__bnbc",
-      "morphology_id": "fluid_ribbons",
+    "pavilion_house__bnbc": {
+      "key": "pavilion_house__bnbc",
+      "morphology_id": "pavilion_house",
       "setback_id": "bnbc",
       "geometry": {
         "envelope": {
@@ -2220,9 +2165,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 263.0,
-            "pu_tons": 26.8,
-            "util_ratio": 0.11,
+            "pu_kn": 250.0,
+            "pu_tons": 25.5,
+            "util_ratio": 0.1,
             "status": "PASS"
           },
           {
@@ -2236,9 +2181,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 263.0,
-            "pu_tons": 26.8,
-            "util_ratio": 0.11,
+            "pu_kn": 250.0,
+            "pu_tons": 25.5,
+            "util_ratio": 0.1,
             "status": "PASS"
           },
           {
@@ -2252,9 +2197,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 263.0,
-            "pu_tons": 26.8,
-            "util_ratio": 0.11,
+            "pu_kn": 250.0,
+            "pu_tons": 25.5,
+            "util_ratio": 0.1,
             "status": "PASS"
           },
           {
@@ -2268,9 +2213,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 263.0,
-            "pu_tons": 26.8,
-            "util_ratio": 0.11,
+            "pu_kn": 250.0,
+            "pu_tons": 25.5,
+            "util_ratio": 0.1,
             "status": "PASS"
           },
           {
@@ -2284,9 +2229,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 263.0,
-            "pu_tons": 26.8,
-            "util_ratio": 0.11,
+            "pu_kn": 250.0,
+            "pu_tons": 25.5,
+            "util_ratio": 0.1,
             "status": "PASS"
           },
           {
@@ -2300,9 +2245,9 @@
               15
             ],
             "role": "Concealed Spine",
-            "pu_kn": 339.0,
-            "pu_tons": 34.5,
-            "util_ratio": 0.14,
+            "pu_kn": 322.0,
+            "pu_tons": 32.8,
+            "util_ratio": 0.13,
             "status": "PASS"
           },
           {
@@ -2316,9 +2261,9 @@
               16
             ],
             "role": "Perimeter Frame",
-            "pu_kn": 263.0,
-            "pu_tons": 26.8,
-            "util_ratio": 0.11,
+            "pu_kn": 250.0,
+            "pu_tons": 25.5,
+            "util_ratio": 0.1,
             "status": "PASS"
           },
           {
@@ -2332,9 +2277,9 @@
               18
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 367.0,
-            "pu_tons": 37.4,
-            "util_ratio": 0.15,
+            "pu_kn": 348.0,
+            "pu_tons": 35.5,
+            "util_ratio": 0.14,
             "status": "PASS"
           },
           {
@@ -2348,9 +2293,9 @@
               18
             ],
             "role": "Pool Interior Support",
-            "pu_kn": 470.0,
-            "pu_tons": 47.9,
-            "util_ratio": 0.19,
+            "pu_kn": 447.0,
+            "pu_tons": 45.5,
+            "util_ratio": 0.18,
             "status": "PASS"
           },
           {
@@ -2364,9 +2309,9 @@
               18
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 367.0,
-            "pu_tons": 37.4,
-            "util_ratio": 0.15,
+            "pu_kn": 348.0,
+            "pu_tons": 35.5,
+            "util_ratio": 0.14,
             "status": "PASS"
           },
           {
@@ -2380,9 +2325,9 @@
               18
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 367.0,
-            "pu_tons": 37.4,
-            "util_ratio": 0.15,
+            "pu_kn": 348.0,
+            "pu_tons": 35.5,
+            "util_ratio": 0.14,
             "status": "PASS"
           },
           {
@@ -2396,9 +2341,9 @@
               18
             ],
             "role": "Pool Interior Support",
-            "pu_kn": 470.0,
-            "pu_tons": 47.9,
-            "util_ratio": 0.19,
+            "pu_kn": 447.0,
+            "pu_tons": 45.5,
+            "util_ratio": 0.18,
             "status": "PASS"
           },
           {
@@ -2412,9 +2357,9 @@
               18
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 367.0,
-            "pu_tons": 37.4,
-            "util_ratio": 0.15,
+            "pu_kn": 348.0,
+            "pu_tons": 35.5,
+            "util_ratio": 0.14,
             "status": "PASS"
           }
         ],
@@ -2422,12 +2367,12 @@
           "plot_sqft": 1309.9,
           "gf_parking_sqft": 326,
           "gf_enclosed_sqft": 422,
-          "f1_enclosed_sqft": 687,
-          "f2_enclosed_sqft": 687,
+          "f1_enclosed_sqft": 685,
+          "f2_enclosed_sqft": 685,
           "roof_enclosed_sqft": 290,
-          "total_enclosed_sqft": 2086,
-          "total_balcony_sqft": 374,
-          "total_builtup_sqft": 2786,
+          "total_enclosed_sqft": 2082,
+          "total_balcony_sqft": 428,
+          "total_builtup_sqft": 2836,
           "ground_coverage_pct": 57.1,
           "far_ratio": 1.59
         },
@@ -2435,7 +2380,7 @@
           "gf": [
             {
               "id": "gf_apron",
-              "label": "Entry Apron & Sliding Gate",
+              "label": "1:8 Flood Ramp (+3' Plinth) & 12kL Cistern Below",
               "x": 3.0,
               "y": 0.6,
               "w": 18.33,
@@ -2444,7 +2389,7 @@
             },
             {
               "id": "gf_parking",
-              "label": "Drive-In Gallery (2 Cars \u00b7 16.33' Clear)",
+              "label": "Teak-Soffit Drive-In Gallery (2 Cars \u00b7 16.33' Clear)",
               "x": 3.0,
               "y": 6.0,
               "w": 18.33,
@@ -2453,7 +2398,7 @@
             },
             {
               "id": "gf_stair",
-              "label": "Linear Stair & Lift-Ready Core",
+              "label": "West Stair & Lift-Ready Core",
               "x": 3.0,
               "y": 23.8,
               "w": 6.23,
@@ -2462,25 +2407,25 @@
             },
             {
               "id": "gf_zen",
-              "label": "Dry Zen Pebble Court (No Water)",
+              "label": "Dry Zen Pebble Court (4 Pots \u00b7 0 Water)",
               "x": 9.23,
               "y": 23.8,
               "w": 12.1,
-              "h": 7.055999999999999,
+              "h": 6.803999999999999,
               "kind": "zen"
             },
             {
               "id": "gf_foyer",
-              "label": "Garden Lobby & Powder",
+              "label": "Entry Foyer & Guest Powder",
               "x": 9.23,
-              "y": 30.856,
+              "y": 30.604,
               "w": 12.1,
-              "h": 5.543999999999999,
+              "h": 5.795999999999999,
               "kind": "living"
             },
             {
               "id": "gf_bath1",
-              "label": "Bath 1 & Utility",
+              "label": "Bath 1 (Accessible) & Utility",
               "x": 3.0,
               "y": 36.4,
               "w": 6.23,
@@ -2489,7 +2434,7 @@
             },
             {
               "id": "gf_bed1",
-              "label": "Bedroom 1 (Parents / Guest Suite)",
+              "label": "Bedroom 1 (Parents / Ground Suite)",
               "x": 9.23,
               "y": 36.4,
               "w": 12.1,
@@ -2502,50 +2447,68 @@
               "x": 4.5,
               "y": 47.8,
               "w": 16.83,
-              "h": 3.0,
+              "h": 3.5,
               "kind": "balcony"
             }
           ],
           "f1": [
             {
+              "id": "f1_loggia",
+              "label": "Carved 21' Double-Height NE Teak Loggia",
+              "x": 9.23,
+              "y": 2.4,
+              "w": 12.1,
+              "h": 7.6,
+              "kind": "balcony"
+            },
+            {
               "id": "f1_nbalc",
-              "label": "Curved/Stepped North Balcony",
+              "label": "NW Louvered Veranda",
               "x": 3.0,
-              "y": 3.0,
-              "w": 18.33,
-              "h": 3.0,
+              "y": 2.4,
+              "w": 6.23,
+              "h": 3.6,
               "kind": "balcony"
             },
             {
               "id": "f1_living",
-              "label": "Double-Aspect Living Lounge",
+              "label": "Open Living Lounge (4-Panel Glass Sliders)",
               "x": 3.0,
               "y": 6.0,
               "w": 18.33,
-              "h": 9.4,
+              "h": 10.4,
               "kind": "living"
             },
             {
-              "id": "f1_kitchen",
-              "label": "Open-Concept Waterfall Island Kitchen",
+              "id": "f1_scullery",
+              "label": "Spice Scullery (West Exhaust)",
               "x": 3.0,
-              "y": 15.4,
-              "w": 18.33,
-              "h": 8.4,
+              "y": 16.4,
+              "w": 6.23,
+              "h": 7.400000000000002,
+              "kind": "service"
+            },
+            {
+              "id": "f1_kitchen",
+              "label": "Open-Concept 10' Waterfall Island Kitchen",
+              "x": 9.23,
+              "y": 16.4,
+              "w": 12.1,
+              "h": 7.400000000000002,
               "kind": "kitchen"
             },
             {
               "id": "f1_ebalc",
-              "label": "East Morning Dining Balcony",
+              "label": "East Breakfast & Breeze Balcony",
               "x": 21.333,
               "y": 15.4,
-              "w": 1.5,
-              "h": 12.9,
+              "w": 1.8,
+              "h": 15.12,
               "kind": "balcony"
             },
             {
               "id": "f1_stair",
-              "label": "Stair & Powder Core",
+              "label": "Feature Stair & AC Service Duct",
               "x": 3.0,
               "y": 23.8,
               "w": 6.23,
@@ -2554,19 +2517,19 @@
             },
             {
               "id": "f1_atrium",
-              "label": "Dry Zen Atrium Void (Skylight Above)",
+              "label": "Dry Zen Light-Court (Sealable AC Sliders)",
               "x": 9.23,
               "y": 23.8,
-              "w": 6.292,
+              "w": 6.05,
               "h": 6.93,
               "kind": "zen"
             },
             {
               "id": "f1_dining",
-              "label": "Family Dining + Breeze Gallery",
-              "x": 15.522,
+              "label": "Family Dining Pavilion",
+              "x": 15.280000000000001,
               "y": 23.8,
-              "w": 5.808,
+              "w": 6.05,
               "h": 12.599999999999998,
               "kind": "living"
             },
@@ -2590,63 +2553,72 @@
             },
             {
               "id": "f1_sbalc",
-              "label": "SE Planted Breeze Balcony",
-              "x": 5.0,
+              "label": "SE Monsoon Breeze Balcony",
+              "x": 4.8,
               "y": 47.8,
-              "w": 16.33,
-              "h": 3.0,
+              "w": 16.529999999999998,
+              "h": 3.5,
               "kind": "balcony"
             }
           ],
           "f2": [
             {
               "id": "f2_nbalc",
-              "label": "North Private Master Veranda",
+              "label": "Master Teak-Louvered Sky Terrace",
               "x": 3.0,
-              "y": 2.8,
-              "w": 18.33,
-              "h": 3.2,
+              "y": 2.4,
+              "w": 11.675,
+              "h": 3.6,
               "kind": "balcony"
             },
             {
+              "id": "f2_loggia_void",
+              "label": "Double-Height NE Loggia Void (Open Below)",
+              "x": 14.675,
+              "y": 2.4,
+              "w": 6.655,
+              "h": 7.4,
+              "kind": "zen"
+            },
+            {
               "id": "f2_bed3",
-              "label": "Bedroom 3 (Master Suite)",
+              "label": "Bedroom 3 (Grand Master Suite)",
               "x": 3.0,
               "y": 6.0,
               "w": 18.33,
-              "h": 12.600000000000001,
+              "h": 12.4,
               "kind": "bedroom"
             },
             {
               "id": "f2_bath3",
-              "label": "Master Bath + Walk-in",
+              "label": "Master Bath + Walk-in Wardrobe",
               "x": 3.0,
-              "y": 18.6,
+              "y": 18.4,
               "w": 6.23,
-              "h": 5.199999999999999,
+              "h": 5.400000000000002,
               "kind": "service"
             },
             {
               "id": "f2_bed4",
               "label": "Bedroom 4 (East Morning Suite)",
               "x": 9.23,
-              "y": 18.6,
+              "y": 18.4,
               "w": 12.1,
-              "h": 12.815999999999997,
+              "h": 12.24,
               "kind": "bedroom"
             },
             {
               "id": "f2_ebalc",
-              "label": "East Hanging Sky-Garden Terrace",
+              "label": "East Morning Cantilevered Balcony",
               "x": 21.333,
-              "y": 17.4,
-              "w": 1.5,
-              "h": 14.0,
+              "y": 17.9,
+              "w": 1.8,
+              "h": 13.0,
               "kind": "balcony"
             },
             {
               "id": "f2_stair",
-              "label": "Stair / Sky-Bridge",
+              "label": "Stair & Upper Library Gallery",
               "x": 3.0,
               "y": 23.8,
               "w": 6.23,
@@ -2655,2964 +2627,100 @@
             },
             {
               "id": "f2_void",
-              "label": "Canyon / Skylight Void",
+              "label": "Dry Zen Skylight Well (Open Above)",
               "x": 9.23,
-              "y": 26.3,
+              "y": 27.8,
               "w": 12.1,
-              "h": 9.599999999999998,
-              "kind": "zen"
-            },
-            {
-              "id": "f2_bath5",
-              "label": "Bath 5",
-              "x": 3.0,
-              "y": 36.4,
-              "w": 6.23,
-              "h": 11.399999999999999,
-              "kind": "service"
-            },
-            {
-              "id": "f2_bed5",
-              "label": "Bedroom 5 (South Breeze Suite)",
-              "x": 9.23,
-              "y": 36.4,
-              "w": 12.1,
-              "h": 11.399999999999999,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_sbalc",
-              "label": "SE Sun-Shaded Balcony",
-              "x": 4.5,
-              "y": 47.8,
-              "w": 16.83,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "roof": [
-            {
-              "id": "rf_terrace",
-              "label": "North Star-Gazing Deck",
-              "x": 3.0,
-              "y": 4.0,
-              "w": 18.33,
-              "h": 5.0,
-              "kind": "balcony"
-            },
-            {
-              "id": "rf_bed6",
-              "label": "Bedroom 6 (Sky Pavilion + Clerestory Roof Windows)",
-              "x": 3.0,
-              "y": 9.0,
-              "w": 18.33,
-              "h": 13.5,
-              "kind": "bedroom"
-            },
-            {
-              "id": "rf_skylight1",
-              "label": "Operable Monsoon Skylight Window #1 (Stair)",
-              "x": 3.5,
-              "y": 23.8,
-              "w": 5.23,
-              "h": 6.5,
-              "kind": "skylight"
-            },
-            {
-              "id": "rf_skylight2",
-              "label": "Operable Louvered Roof Skylight #2 (Atrium/Canyon)",
-              "x": 9.73,
-              "y": 23.8,
-              "w": 10.9,
-              "h": 9.071999999999997,
-              "kind": "skylight"
-            },
-            {
-              "id": "rf_pool_deck",
-              "label": "Timber Pool Lounge + BBQ Pergola",
-              "x": 3.0,
-              "y": 34.4,
-              "w": 18.33,
-              "h": 3.2,
-              "kind": "balcony"
-            },
-            {
-              "id": "rf_pool",
-              "label": "Glass-Edge Rooftop Pool (15.5'\u00d78.2'\u00d74' \u00b7 6-Col Bay)",
-              "x": 5.232999999999999,
-              "y": 37.6,
-              "w": 15.5,
-              "h": 8.2,
-              "kind": "pool"
-            }
-          ]
-        },
-        "pool_ft": {
-          "w": 15.5,
-          "l": 8.2,
-          "depth": 4.0
-        }
-      },
-      "physics": {
-        "solar": {
-          "status": "PASS",
-          "west_irradiance_unshaded_wm2": 509.4,
-          "west_irradiance_shaded_wm2": 207.1,
-          "west_heat_reduction_pct": 59.4,
-          "apr_16_solar_alt_deg": 31.36,
-          "apr_16_solar_az_deg": 266.71,
-          "pv_capacity_kwp": 6.38,
-          "pv_tilt_deg": 23.5,
-          "annual_pv_kwh": 10638,
-          "monthly_pv_kwh": [
-            948.0,
-            935.0,
-            1099.0,
-            1025.0,
-            922.0,
-            694.0,
-            676.0,
-            742.0,
-            758.0,
-            942.0,
-            950.0,
-            947.0
-          ],
-          "annual_savings_bdt": 119146,
-          "payback_years": 5.4,
-          "formula": "I_west = DNI\u00b7cos(\u03b1)\u00b7cos(\u03b3-270\u00b0) + 0.5\u00b7DHI | E_PV = kWp \u00b7 GHI \u00b7 R_tilt \u00b7 PR \u00b7 (1 + \u03b1_bifacial)",
-          "inputs": "Lat 23.62\u00b0N \u00b7 West visor 3.4' + fins \u00b7 11\u00d7580W Bifacial @ 23.5\u00b0S \u00b7 PR=0.78 \u00b7 Albedo +14%",
-          "target": "\u2265 42% West solar rejection & \u2265 8,000 kWh/yr clean PV generation"
-        },
-        "thermal": {
-          "status": "PASS",
-          "peak_load_kw": 18.39,
-          "baseline_box_kw": 50.74,
-          "ac_tonnage_tr": 5.23,
-          "baseline_box_tr": 14.43,
-          "cooling_reduction_pct": 63.8,
-          "monthly_ac_bill_baseline_bdt": 34628,
-          "monthly_ac_bill_net_bdt": 1388,
-          "breakdown_kw": {
-            "walls": 4.96,
-            "roof": 0.34,
-            "glazing_solar_and_cond": 9.34,
-            "internal_and_monsoon_latent": 3.74
-          },
-          "formula": "Q_cool = \u03a3(U\u00b7A\u00b7CLTD) + \u03a3(A_g\u00b7I_shaded\u00b7SHGC) + Q_latent(80% RH) | TR = Q_cool / 3,517 W",
-          "inputs": "Faridpur Peak 35.4\u00b0C -> 25.0\u00b0C \u00b7 West U=0.9 \u00b7 Roof U=0.42 (Solar-Wing shaded) \u00b7 Low-E SHGC=0.35",
-          "target": "\u2265 38% cooling load reduction vs. unshaded brick box"
-        },
-        "ventilation": {
-          "status": "PASS",
-          "ach_total": 9.4,
-          "ach_baseline_box": 2.3,
-          "wind_flow_m3s": 1.54,
-          "stack_flow_m3s": 0.33,
-          "total_flow_m3s": 1.58,
-          "local_breeze_ms": 2.16,
-          "pressure_coeff_delta": 0.76,
-          "stack_height_ft": 33.5,
-          "formula": "Q_w = C_d\u00b7A_eff(mesh 0.48)\u00b7v\u00b7\u221a(\u0394C_p) | Q_s = C_d\u00b7A_roof\u00b7\u221a(2gH\u00b7\u0394T/T) | ACH = 3600\u00b7\u221a(Q_w\u00b2+Q_s\u00b2)/V",
-          "inputs": "SSE Breeze 3.4 m/s (162\u00b0) \u00b7 Mesh Porosity 48% \u00b7 Corridor \u00d71.22 \u00b7 Stack H=33.5'",
-          "target": "\u2265 6.0 ACH passive tropical cross-ventilation comfort threshold (vs. 2.3 ACH box)"
-        },
-        "structural": {
-          "status": "PASS",
-          "column_count": 13,
-          "parking_center_columns": 0,
-          "pool_water_tons": 14.4,
-          "seismic_zone": "Zone 2 (Z = 0.20, SMRF R = 8)",
-          "seismic_period_s": 0.46,
-          "seismic_cs": 0.056,
-          "seismic_base_shear_kn": 131.0,
-          "pool_deflection_mm": 4.42,
-          "pool_beam_size_in": "12\"\u00d722\"",
-          "pool_deflection_ratio": "L/799",
-          "pool_deflection_ratio_num": 799,
-          "old_10col_deflection_mm": 17.7,
-          "pool_deflection_reduction_pct": 75.0,
-          "cantilever_max_ft": 4.0,
-          "cantilever_deflection_mm": 1.06,
-          "cantilever_ratio": "L/1154",
-          "max_column_pu_kn": 470.0,
-          "max_column_pu_tons": 47.9,
-          "column_capacity_kn": 2484.0,
-          "column_utilization": 0.19,
-          "formula": "V = C_s\u00b7W (BNBC Zone 2) | \u0394_pool = \u03bb\u00b7(2.5/384)\u00b7wL\u2074/(E_c\u00b7I_e) \u2264 L/480 | P_u/(\u03c6P_n) \u2264 0.80",
-          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 13 cols (0 in parking) \u00b7 Pool 14.4T on 6-col Bay D-E",
-          "target": "Pool \u0394 \u2264 L/480 (crack-proof) \u00b7 Cantilever \u0394 \u2264 L/240 \u00b7 Column P_u/\u03c6P_n \u2264 0.80"
-        },
-        "vehicles": {
-          "status": "WARN",
-          "verdict": "Tight side-by-side door gap under Strict BNBC width \u2014 fold mirrors or stagger nose-in by 3'-0\"",
-          "clear_garage_width_ft": 16.33,
-          "clear_garage_depth_ft": 17.8,
-          "sliding_gate_ft": 18.5,
-          "wicket_gate_ft": 3.5,
-          "side_wall_gap_in": 14.0,
-          "center_door_gap_in": 25.9,
-          "entry_throat_ft": 14.0,
-          "turn_margin_ft": 0.4,
-          "parking_layout": {
-            "corolla_cross": {
-              "x": 5.17,
-              "y": 7.4,
-              "w": 5.99,
-              "l": 14.63
-            },
-            "family_sedan": {
-              "x": 13.32,
-              "y": 9.200000000000001,
-              "w": 5.84,
-              "l": 15.19
-            }
-          },
-          "formula": "Gap_center = 0.48\u00b7(W_clear - W_SUV - W_sedan) | Throat = W_road(8') + Apron \u2265 13.6' (R_out=18.3')",
-          "inputs": "Corolla Cross (14.6'\u00d76.0', R=18.3') + Sedan (15.2'\u00d75.8', R=18.8') \u00b7 18.5' Sliding Gate \u00b7 16.33' Clear Bay",
-          "target": "Center door gap \u2265 28\" & 0 center columns in Grids A\u2013B"
-        },
-        "boq": {
-          "status": "PASS",
-          "concrete_m3": 114.2,
-          "rebar_tons": 13.3,
-          "formwork_premium_pct": 8.5,
-          "phase1_shallow_lakh": 50.7,
-          "phase1_piled_lakh": 62.2,
-          "phase2_lakh": 23.2,
-          "phase3_lakh": 28.5,
-          "total_shallow_lakh": 102.4,
-          "total_piled_lakh": 113.9,
-          "phase1_target_lakh": 50.0,
-          "phase1_variance_lakh": 0.7,
-          "piling_contingency_lakh": 11.5,
-          "formula": "Cost = \u03a3(A_struct \u00b7 R_rcc \u00b7 (1+p_form)) + \u03a3(A_fin \u00b7 R_fin) + Pool(\u09f311.5L) + Solar(\u09f36.4L) + Gates(\u09f33.2L)",
-          "inputs": "Faridpur 2026 rates \u00b7 Concrete 114.2 m\u00b3 \u00b7 Grade-500 Rebar 13.3 MT \u00b7 Formwork +8.5%",
-          "target": "Phase 1 \u2264 \u09f354 Lakh (Shallow Mat) + transparent +\u09f311.5L SPT Bored Pile contingency"
-        }
-      },
-      "score": {
-        "overall": 88.4,
-        "axes": {
-          "solar_shading": 91,
-          "thermal_ac": 98,
-          "airflow_ach": 87,
-          "structural_safety": 98,
-          "parking_kinematics": 68,
-          "outdoor_living": 81,
-          "budget_discipline": 86
-        }
-      }
-    },
-    "cascading_terraces__pourashava": {
-      "key": "cascading_terraces__pourashava",
-      "morphology_id": "cascading_terraces",
-      "setback_id": "pourashava",
-      "geometry": {
-        "envelope": {
-          "x_west_ft": 1.5,
-          "x_east_ft": 22.33,
-          "x_spine_ft": 8.58,
-          "width_ft": 20.83,
-          "y_north_grid_a_ft": 6.8,
-          "y_grid_b_ft": 16.2,
-          "y_grid_c_ft": 24.6,
-          "y_grid_d_ft": 37.2,
-          "y_south_grid_e_ft": 48.6,
-          "length_ft": 41.8,
-          "parking_clear_width_ft": 18.83,
-          "pool_long_span_ft": 11.4,
-          "pool_trans_span_max_ft": 13.25,
-          "canyon_span_ft": 12.6
-        },
-        "columns": [
-          {
-            "id": "C-A1",
-            "grid": "A",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 6.8,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 296.0,
-            "pu_tons": 30.1,
-            "util_ratio": 0.12,
-            "status": "PASS"
-          },
-          {
-            "id": "C-A3",
-            "grid": "A",
-            "line": "East",
-            "x_ft": 21.83,
-            "y_ft": 6.8,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 296.0,
-            "pu_tons": 30.1,
-            "util_ratio": 0.12,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B1",
-            "grid": "B",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 16.2,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 296.0,
-            "pu_tons": 30.1,
-            "util_ratio": 0.12,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B3",
-            "grid": "B",
-            "line": "East",
-            "x_ft": 21.83,
-            "y_ft": 16.2,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 296.0,
-            "pu_tons": 30.1,
-            "util_ratio": 0.12,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C1",
-            "grid": "C",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 24.6,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 296.0,
-            "pu_tons": 30.1,
-            "util_ratio": 0.12,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C2",
-            "grid": "C",
-            "line": "Spine (Concealed)",
-            "x_ft": 8.58,
-            "y_ft": 24.6,
-            "size_in": [
-              12,
-              15
-            ],
-            "role": "Concealed Spine",
-            "pu_kn": 380.0,
-            "pu_tons": 38.7,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C3",
-            "grid": "C",
-            "line": "East",
-            "x_ft": 21.83,
-            "y_ft": 24.6,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 296.0,
-            "pu_tons": 30.1,
-            "util_ratio": 0.12,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D1",
-            "grid": "D",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 37.2,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 412.0,
-            "pu_tons": 42.0,
-            "util_ratio": 0.16,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D2",
-            "grid": "D",
-            "line": "Spine (Concealed)",
-            "x_ft": 8.58,
-            "y_ft": 37.2,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Interior Support",
-            "pu_kn": 528.0,
-            "pu_tons": 53.8,
-            "util_ratio": 0.21,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D3",
-            "grid": "D",
-            "line": "East",
-            "x_ft": 21.83,
-            "y_ft": 37.2,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 412.0,
-            "pu_tons": 42.0,
-            "util_ratio": 0.16,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E1",
-            "grid": "E",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 48.6,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 412.0,
-            "pu_tons": 42.0,
-            "util_ratio": 0.16,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E2",
-            "grid": "E",
-            "line": "Spine (Concealed)",
-            "x_ft": 8.58,
-            "y_ft": 48.6,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Interior Support",
-            "pu_kn": 528.0,
-            "pu_tons": 53.8,
-            "util_ratio": 0.21,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E3",
-            "grid": "E",
-            "line": "East",
-            "x_ft": 21.83,
-            "y_ft": 48.6,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 412.0,
-            "pu_tons": 42.0,
-            "util_ratio": 0.16,
-            "status": "PASS"
-          }
-        ],
-        "areas": {
-          "plot_sqft": 1309.9,
-          "gf_parking_sqft": 371,
-          "gf_enclosed_sqft": 480,
-          "f1_enclosed_sqft": 774,
-          "f2_enclosed_sqft": 748,
-          "roof_enclosed_sqft": 329,
-          "total_enclosed_sqft": 2331,
-          "total_balcony_sqft": 520,
-          "total_builtup_sqft": 3222,
-          "ground_coverage_pct": 65.0,
-          "far_ratio": 1.78
-        },
-        "floors": {
-          "gf": [
-            {
-              "id": "gf_apron",
-              "label": "Entry Apron & Sliding Gate",
-              "x": 1.5,
-              "y": 0.6,
-              "w": 20.83,
-              "h": 6.2,
-              "kind": "exterior"
-            },
-            {
-              "id": "gf_parking",
-              "label": "Drive-In Gallery (2 Cars \u00b7 18.83' Clear)",
-              "x": 1.5,
-              "y": 6.8,
-              "w": 20.83,
-              "h": 17.8,
-              "kind": "parking"
-            },
-            {
-              "id": "gf_stair",
-              "label": "Linear Stair & Lift-Ready Core",
-              "x": 1.5,
-              "y": 24.6,
-              "w": 7.08,
-              "h": 12.600000000000001,
-              "kind": "service"
-            },
-            {
-              "id": "gf_zen",
-              "label": "Dry Zen Pebble Court (No Water)",
-              "x": 8.58,
-              "y": 24.6,
-              "w": 13.75,
-              "h": 7.056000000000002,
-              "kind": "zen"
-            },
-            {
-              "id": "gf_foyer",
-              "label": "Garden Lobby & Powder",
-              "x": 8.58,
-              "y": 31.656000000000002,
-              "w": 13.75,
-              "h": 5.5440000000000005,
-              "kind": "living"
-            },
-            {
-              "id": "gf_bath1",
-              "label": "Bath 1 & Utility",
-              "x": 1.5,
-              "y": 37.2,
-              "w": 7.08,
-              "h": 11.399999999999999,
-              "kind": "service"
-            },
-            {
-              "id": "gf_bed1",
-              "label": "Bedroom 1 (Parents / Guest Suite)",
-              "x": 8.58,
-              "y": 37.2,
-              "w": 13.75,
-              "h": 11.399999999999999,
-              "kind": "bedroom"
-            },
-            {
-              "id": "gf_deck",
-              "label": "SE Shaded Garden Veranda",
-              "x": 3.0,
-              "y": 48.6,
-              "w": 19.33,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "f1": [
-            {
-              "id": "f1_nbalc",
-              "label": "Curved/Stepped North Balcony",
-              "x": 1.5,
-              "y": 3.8,
-              "w": 20.83,
-              "h": 3.0,
-              "kind": "balcony"
-            },
-            {
-              "id": "f1_living",
-              "label": "Double-Aspect Living Lounge",
-              "x": 1.5,
-              "y": 6.8,
-              "w": 20.83,
-              "h": 9.399999999999999,
-              "kind": "living"
-            },
-            {
-              "id": "f1_kitchen",
-              "label": "Open-Concept Waterfall Island Kitchen",
-              "x": 1.5,
-              "y": 16.2,
-              "w": 20.83,
-              "h": 8.400000000000002,
-              "kind": "kitchen"
-            },
-            {
-              "id": "f1_ebalc",
-              "label": "East Morning Dining Balcony",
-              "x": 22.333,
-              "y": 16.2,
-              "w": 2.0,
-              "h": 12.900000000000002,
-              "kind": "balcony"
-            },
-            {
-              "id": "f1_stair",
-              "label": "Stair & Powder Core",
-              "x": 1.5,
-              "y": 24.6,
-              "w": 7.08,
-              "h": 12.600000000000001,
-              "kind": "service"
-            },
-            {
-              "id": "f1_atrium",
-              "label": "Dry Zen Atrium Void (Skylight Above)",
-              "x": 8.58,
-              "y": 24.6,
-              "w": 7.15,
-              "h": 6.9300000000000015,
-              "kind": "zen"
-            },
-            {
-              "id": "f1_dining",
-              "label": "Family Dining + Breeze Gallery",
-              "x": 15.73,
-              "y": 24.6,
-              "w": 6.6,
-              "h": 12.600000000000001,
-              "kind": "living"
-            },
-            {
-              "id": "f1_bath2",
-              "label": "Bath 2",
-              "x": 1.5,
-              "y": 37.2,
-              "w": 7.08,
-              "h": 11.399999999999999,
-              "kind": "service"
-            },
-            {
-              "id": "f1_bed2",
-              "label": "Bedroom 2 (Study / Family Suite)",
-              "x": 8.58,
-              "y": 37.2,
-              "w": 13.75,
-              "h": 11.399999999999999,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f1_sbalc",
-              "label": "SE Planted Breeze Balcony",
-              "x": 3.5,
-              "y": 48.6,
-              "w": 18.83,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "f2": [
-            {
-              "id": "f2_nbalc",
-              "label": "North Private Master Veranda",
-              "x": 1.5,
-              "y": 3.5999999999999996,
-              "w": 20.83,
-              "h": 3.2,
-              "kind": "balcony"
-            },
-            {
-              "id": "f2_bed3",
-              "label": "Bedroom 3 (Master Suite)",
-              "x": 1.5,
-              "y": 6.8,
-              "w": 20.83,
-              "h": 12.599999999999998,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_bath3",
-              "label": "Master Bath + Walk-in",
-              "x": 1.5,
-              "y": 19.4,
-              "w": 7.08,
-              "h": 5.200000000000003,
-              "kind": "service"
-            },
-            {
-              "id": "f2_bed4",
-              "label": "Bedroom 4 (East Morning Suite)",
-              "x": 8.58,
-              "y": 19.4,
-              "w": 13.75,
-              "h": 12.816000000000003,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_ebalc",
-              "label": "East Hanging Sky-Garden Terrace",
-              "x": 22.333,
-              "y": 18.2,
-              "w": 2.0,
-              "h": 14.0,
-              "kind": "balcony"
-            },
-            {
-              "id": "f2_stair",
-              "label": "Stair / Sky-Bridge",
-              "x": 1.5,
-              "y": 24.6,
-              "w": 7.08,
-              "h": 12.600000000000001,
-              "kind": "service"
-            },
-            {
-              "id": "f2_void",
-              "label": "Canyon / Skylight Void",
-              "x": 8.58,
-              "y": 27.1,
-              "w": 13.75,
-              "h": 9.600000000000001,
-              "kind": "zen"
-            },
-            {
-              "id": "f2_bath5",
-              "label": "Bath 5",
-              "x": 1.5,
-              "y": 37.2,
-              "w": 7.08,
-              "h": 11.399999999999999,
-              "kind": "service"
-            },
-            {
-              "id": "f2_bed5",
-              "label": "Bedroom 5 (South Breeze Suite)",
-              "x": 8.58,
-              "y": 37.2,
-              "w": 13.75,
-              "h": 11.399999999999999,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_sbalc",
-              "label": "SE Sun-Shaded Balcony",
-              "x": 3.0,
-              "y": 48.6,
-              "w": 19.33,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "roof": [
-            {
-              "id": "rf_terrace",
-              "label": "North Star-Gazing Deck",
-              "x": 1.5,
-              "y": 4.8,
-              "w": 20.83,
-              "h": 5.0,
-              "kind": "balcony"
-            },
-            {
-              "id": "rf_bed6",
-              "label": "Bedroom 6 (Sky Pavilion + Clerestory Roof Windows)",
-              "x": 1.5,
-              "y": 9.8,
-              "w": 20.83,
-              "h": 13.5,
-              "kind": "bedroom"
-            },
-            {
-              "id": "rf_skylight1",
-              "label": "Operable Monsoon Skylight Window #1 (Stair)",
-              "x": 2.0,
-              "y": 24.6,
-              "w": 6.08,
-              "h": 6.5,
-              "kind": "skylight"
-            },
-            {
-              "id": "rf_skylight2",
-              "label": "Operable Louvered Roof Skylight #2 (Atrium/Canyon)",
-              "x": 9.08,
-              "y": 24.6,
-              "w": 12.55,
-              "h": 9.072000000000001,
-              "kind": "skylight"
-            },
-            {
-              "id": "rf_pool_deck",
-              "label": "Timber Pool Lounge + BBQ Pergola",
-              "x": 1.5,
-              "y": 35.2,
-              "w": 20.83,
-              "h": 3.2,
-              "kind": "balcony"
-            },
-            {
-              "id": "rf_pool",
-              "label": "Glass-Edge Rooftop Pool (16.5'\u00d78.0'\u00d74' \u00b7 6-Col Bay)",
-              "x": 5.232999999999999,
-              "y": 38.400000000000006,
-              "w": 16.5,
-              "h": 8.0,
-              "kind": "pool"
-            }
-          ]
-        },
-        "pool_ft": {
-          "w": 16.5,
-          "l": 8.0,
-          "depth": 4.0
-        }
-      },
-      "physics": {
-        "solar": {
-          "status": "PASS",
-          "west_irradiance_unshaded_wm2": 509.4,
-          "west_irradiance_shaded_wm2": 229.3,
-          "west_heat_reduction_pct": 55.0,
-          "apr_16_solar_alt_deg": 31.36,
-          "apr_16_solar_az_deg": 266.71,
-          "pv_capacity_kwp": 6.38,
-          "pv_tilt_deg": 23.5,
-          "annual_pv_kwh": 10638,
-          "monthly_pv_kwh": [
-            948.0,
-            935.0,
-            1099.0,
-            1025.0,
-            922.0,
-            694.0,
-            676.0,
-            742.0,
-            758.0,
-            942.0,
-            950.0,
-            947.0
-          ],
-          "annual_savings_bdt": 119146,
-          "payback_years": 5.4,
-          "formula": "I_west = DNI\u00b7cos(\u03b1)\u00b7cos(\u03b3-270\u00b0) + 0.5\u00b7DHI | E_PV = kWp \u00b7 GHI \u00b7 R_tilt \u00b7 PR \u00b7 (1 + \u03b1_bifacial)",
-          "inputs": "Lat 23.62\u00b0N \u00b7 West visor 2.9' + fins \u00b7 11\u00d7580W Bifacial @ 23.5\u00b0S \u00b7 PR=0.78 \u00b7 Albedo +14%",
-          "target": "\u2265 42% West solar rejection & \u2265 8,000 kWh/yr clean PV generation"
-        },
-        "thermal": {
-          "status": "PASS",
-          "peak_load_kw": 20.37,
-          "baseline_box_kw": 53.0,
-          "ac_tonnage_tr": 5.79,
-          "baseline_box_tr": 15.07,
-          "cooling_reduction_pct": 61.6,
-          "monthly_ac_bill_baseline_bdt": 36169,
-          "monthly_ac_bill_net_bdt": 2234,
-          "breakdown_kw": {
-            "walls": 5.15,
-            "roof": 0.37,
-            "glazing_solar_and_cond": 10.71,
-            "internal_and_monsoon_latent": 4.14
-          },
-          "formula": "Q_cool = \u03a3(U\u00b7A\u00b7CLTD) + \u03a3(A_g\u00b7I_shaded\u00b7SHGC) + Q_latent(80% RH) | TR = Q_cool / 3,517 W",
-          "inputs": "Faridpur Peak 35.4\u00b0C -> 25.0\u00b0C \u00b7 West U=0.94 \u00b7 Roof U=0.42 (Solar-Wing shaded) \u00b7 Low-E SHGC=0.36",
-          "target": "\u2265 38% cooling load reduction vs. unshaded brick box"
-        },
-        "ventilation": {
-          "status": "PASS",
-          "ach_total": 7.0,
-          "ach_baseline_box": 2.3,
-          "wind_flow_m3s": 1.28,
-          "stack_flow_m3s": 0.31,
-          "total_flow_m3s": 1.32,
-          "local_breeze_ms": 1.77,
-          "pressure_coeff_delta": 0.68,
-          "stack_height_ft": 34.0,
-          "formula": "Q_w = C_d\u00b7A_eff(mesh 0.48)\u00b7v\u00b7\u221a(\u0394C_p) | Q_s = C_d\u00b7A_roof\u00b7\u221a(2gH\u00b7\u0394T/T) | ACH = 3600\u00b7\u221a(Q_w\u00b2+Q_s\u00b2)/V",
-          "inputs": "SSE Breeze 3.4 m/s (162\u00b0) \u00b7 Mesh Porosity 48% \u00b7 Corridor \u00d71.0 \u00b7 Stack H=34.0'",
-          "target": "\u2265 6.0 ACH passive tropical cross-ventilation comfort threshold (vs. 2.3 ACH box)"
-        },
-        "structural": {
-          "status": "PASS",
-          "column_count": 13,
-          "parking_center_columns": 0,
-          "pool_water_tons": 15.0,
-          "seismic_zone": "Zone 2 (Z = 0.20, SMRF R = 8)",
-          "seismic_period_s": 0.46,
-          "seismic_cs": 0.056,
-          "seismic_base_shear_kn": 150.0,
-          "pool_deflection_mm": 5.0,
-          "pool_beam_size_in": "12\"\u00d724\"",
-          "pool_deflection_ratio": "L/807",
-          "pool_deflection_ratio_num": 807,
-          "old_10col_deflection_mm": 14.7,
-          "pool_deflection_reduction_pct": 65.9,
-          "cantilever_max_ft": 3.8,
-          "cantilever_deflection_mm": 0.86,
-          "cantilever_ratio": "L/1346",
-          "max_column_pu_kn": 528.0,
-          "max_column_pu_tons": 53.8,
-          "column_capacity_kn": 2484.0,
-          "column_utilization": 0.21,
-          "formula": "V = C_s\u00b7W (BNBC Zone 2) | \u0394_pool = \u03bb\u00b7(2.5/384)\u00b7wL\u2074/(E_c\u00b7I_e) \u2264 L/480 | P_u/(\u03c6P_n) \u2264 0.80",
-          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 13 cols (0 in parking) \u00b7 Pool 15.0T on 6-col Bay D-E",
-          "target": "Pool \u0394 \u2264 L/480 (crack-proof) \u00b7 Cantilever \u0394 \u2264 L/240 \u00b7 Column P_u/\u03c6P_n \u2264 0.80"
-        },
-        "vehicles": {
-          "status": "PASS",
-          "verdict": "Comfortable side-by-side parking & single-sweep entry off 8'-0\" lane",
-          "clear_garage_width_ft": 18.83,
-          "clear_garage_depth_ft": 17.8,
-          "sliding_gate_ft": 18.5,
-          "wicket_gate_ft": 3.5,
-          "side_wall_gap_in": 21.8,
-          "center_door_gap_in": 40.3,
-          "entry_throat_ft": 14.8,
-          "turn_margin_ft": 1.2,
-          "parking_layout": {
-            "corolla_cross": {
-              "x": 4.32,
-              "y": 8.2,
-              "w": 5.99,
-              "l": 14.63
-            },
-            "family_sedan": {
-              "x": 13.67,
-              "y": 8.2,
-              "w": 5.84,
-              "l": 15.19
-            }
-          },
-          "formula": "Gap_center = 0.48\u00b7(W_clear - W_SUV - W_sedan) | Throat = W_road(8') + Apron \u2265 13.6' (R_out=18.3')",
-          "inputs": "Corolla Cross (14.6'\u00d76.0', R=18.3') + Sedan (15.2'\u00d75.8', R=18.8') \u00b7 18.5' Sliding Gate \u00b7 18.83' Clear Bay",
-          "target": "Center door gap \u2265 28\" & 0 center columns in Grids A\u2013B"
-        },
-        "boq": {
-          "status": "WARN",
-          "concrete_m3": 132.1,
-          "rebar_tons": 15.2,
-          "formwork_premium_pct": 3.5,
-          "phase1_shallow_lakh": 54.3,
-          "phase1_piled_lakh": 65.8,
-          "phase2_lakh": 25.6,
-          "phase3_lakh": 29.3,
-          "total_shallow_lakh": 109.2,
-          "total_piled_lakh": 120.7,
-          "phase1_target_lakh": 50.0,
-          "phase1_variance_lakh": 4.3,
-          "piling_contingency_lakh": 11.5,
-          "formula": "Cost = \u03a3(A_struct \u00b7 R_rcc \u00b7 (1+p_form)) + \u03a3(A_fin \u00b7 R_fin) + Pool(\u09f311.5L) + Solar(\u09f36.4L) + Gates(\u09f33.2L)",
-          "inputs": "Faridpur 2026 rates \u00b7 Concrete 132.1 m\u00b3 \u00b7 Grade-500 Rebar 15.2 MT \u00b7 Formwork +3.5%",
-          "target": "Phase 1 \u2264 \u09f354 Lakh (Shallow Mat) + transparent +\u09f311.5L SPT Bored Pile contingency"
-        }
-      },
-      "score": {
-        "overall": 88.3,
-        "axes": {
-          "solar_shading": 87,
-          "thermal_ac": 98,
-          "airflow_ach": 73,
-          "structural_safety": 98,
-          "parking_kinematics": 94,
-          "outdoor_living": 94,
-          "budget_discipline": 72
-        }
-      }
-    },
-    "cascading_terraces__bnbc": {
-      "key": "cascading_terraces__bnbc",
-      "morphology_id": "cascading_terraces",
-      "setback_id": "bnbc",
-      "geometry": {
-        "envelope": {
-          "x_west_ft": 3.0,
-          "x_east_ft": 21.33,
-          "x_spine_ft": 9.23,
-          "width_ft": 18.33,
-          "y_north_grid_a_ft": 6.0,
-          "y_grid_b_ft": 15.4,
-          "y_grid_c_ft": 23.8,
-          "y_grid_d_ft": 36.4,
-          "y_south_grid_e_ft": 47.8,
-          "length_ft": 41.8,
-          "parking_clear_width_ft": 16.33,
-          "pool_long_span_ft": 11.4,
-          "pool_trans_span_max_ft": 11.6,
-          "canyon_span_ft": 12.6
-        },
-        "columns": [
-          {
-            "id": "C-A1",
-            "grid": "A",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 6.0,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 264.0,
-            "pu_tons": 26.9,
-            "util_ratio": 0.11,
-            "status": "PASS"
-          },
-          {
-            "id": "C-A3",
-            "grid": "A",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 6.0,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 264.0,
-            "pu_tons": 26.9,
-            "util_ratio": 0.11,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B1",
-            "grid": "B",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 15.4,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 264.0,
-            "pu_tons": 26.9,
-            "util_ratio": 0.11,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B3",
-            "grid": "B",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 15.4,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 264.0,
-            "pu_tons": 26.9,
-            "util_ratio": 0.11,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C1",
-            "grid": "C",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 23.8,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 264.0,
-            "pu_tons": 26.9,
-            "util_ratio": 0.11,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C2",
-            "grid": "C",
-            "line": "Spine (Concealed)",
-            "x_ft": 9.23,
-            "y_ft": 23.8,
-            "size_in": [
-              12,
-              15
-            ],
-            "role": "Concealed Spine",
-            "pu_kn": 339.0,
-            "pu_tons": 34.6,
-            "util_ratio": 0.14,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C3",
-            "grid": "C",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 23.8,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 264.0,
-            "pu_tons": 26.9,
-            "util_ratio": 0.11,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D1",
-            "grid": "D",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 36.4,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 368.0,
-            "pu_tons": 37.5,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D2",
-            "grid": "D",
-            "line": "Spine (Concealed)",
-            "x_ft": 9.23,
-            "y_ft": 36.4,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Interior Support",
-            "pu_kn": 471.0,
-            "pu_tons": 48.0,
-            "util_ratio": 0.19,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D3",
-            "grid": "D",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 36.4,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 368.0,
-            "pu_tons": 37.5,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E1",
-            "grid": "E",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 47.8,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 368.0,
-            "pu_tons": 37.5,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E2",
-            "grid": "E",
-            "line": "Spine (Concealed)",
-            "x_ft": 9.23,
-            "y_ft": 47.8,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Interior Support",
-            "pu_kn": 471.0,
-            "pu_tons": 48.0,
-            "util_ratio": 0.19,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E3",
-            "grid": "E",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 47.8,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 368.0,
-            "pu_tons": 37.5,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          }
-        ],
-        "areas": {
-          "plot_sqft": 1309.9,
-          "gf_parking_sqft": 326,
-          "gf_enclosed_sqft": 422,
-          "f1_enclosed_sqft": 676,
-          "f2_enclosed_sqft": 653,
-          "roof_enclosed_sqft": 290,
-          "total_enclosed_sqft": 2041,
-          "total_balcony_sqft": 437,
-          "total_builtup_sqft": 2804,
-          "ground_coverage_pct": 57.1,
-          "far_ratio": 1.56
-        },
-        "floors": {
-          "gf": [
-            {
-              "id": "gf_apron",
-              "label": "Entry Apron & Sliding Gate",
-              "x": 3.0,
-              "y": 0.6,
-              "w": 18.33,
-              "h": 5.4,
-              "kind": "exterior"
-            },
-            {
-              "id": "gf_parking",
-              "label": "Drive-In Gallery (2 Cars \u00b7 16.33' Clear)",
-              "x": 3.0,
-              "y": 6.0,
-              "w": 18.33,
-              "h": 17.8,
-              "kind": "parking"
-            },
-            {
-              "id": "gf_stair",
-              "label": "Linear Stair & Lift-Ready Core",
-              "x": 3.0,
-              "y": 23.8,
-              "w": 6.23,
-              "h": 12.599999999999998,
-              "kind": "service"
-            },
-            {
-              "id": "gf_zen",
-              "label": "Dry Zen Pebble Court (No Water)",
-              "x": 9.23,
-              "y": 23.8,
-              "w": 12.1,
-              "h": 7.055999999999999,
-              "kind": "zen"
-            },
-            {
-              "id": "gf_foyer",
-              "label": "Garden Lobby & Powder",
-              "x": 9.23,
-              "y": 30.856,
-              "w": 12.1,
-              "h": 5.543999999999999,
-              "kind": "living"
-            },
-            {
-              "id": "gf_bath1",
-              "label": "Bath 1 & Utility",
-              "x": 3.0,
-              "y": 36.4,
-              "w": 6.23,
-              "h": 11.399999999999999,
-              "kind": "service"
-            },
-            {
-              "id": "gf_bed1",
-              "label": "Bedroom 1 (Parents / Guest Suite)",
-              "x": 9.23,
-              "y": 36.4,
-              "w": 12.1,
-              "h": 11.399999999999999,
-              "kind": "bedroom"
-            },
-            {
-              "id": "gf_deck",
-              "label": "SE Shaded Garden Veranda",
-              "x": 4.5,
-              "y": 47.8,
-              "w": 16.83,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "f1": [
-            {
-              "id": "f1_nbalc",
-              "label": "Curved/Stepped North Balcony",
-              "x": 3.0,
-              "y": 3.0,
-              "w": 18.33,
-              "h": 3.0,
-              "kind": "balcony"
-            },
-            {
-              "id": "f1_living",
-              "label": "Double-Aspect Living Lounge",
-              "x": 3.0,
-              "y": 6.0,
-              "w": 18.33,
-              "h": 9.4,
-              "kind": "living"
-            },
-            {
-              "id": "f1_kitchen",
-              "label": "Open-Concept Waterfall Island Kitchen",
-              "x": 3.0,
-              "y": 15.4,
-              "w": 18.33,
-              "h": 8.4,
-              "kind": "kitchen"
-            },
-            {
-              "id": "f1_ebalc",
-              "label": "East Morning Dining Balcony",
-              "x": 21.333,
-              "y": 15.4,
-              "w": 1.5,
-              "h": 12.9,
-              "kind": "balcony"
-            },
-            {
-              "id": "f1_stair",
-              "label": "Stair & Powder Core",
-              "x": 3.0,
-              "y": 23.8,
-              "w": 6.23,
-              "h": 12.599999999999998,
-              "kind": "service"
-            },
-            {
-              "id": "f1_atrium",
-              "label": "Dry Zen Atrium Void (Skylight Above)",
-              "x": 9.23,
-              "y": 23.8,
-              "w": 6.292,
-              "h": 6.93,
-              "kind": "zen"
-            },
-            {
-              "id": "f1_dining",
-              "label": "Family Dining + Breeze Gallery",
-              "x": 15.522,
-              "y": 23.8,
-              "w": 5.808,
-              "h": 12.599999999999998,
-              "kind": "living"
-            },
-            {
-              "id": "f1_bath2",
-              "label": "Bath 2",
-              "x": 3.0,
-              "y": 36.4,
-              "w": 6.23,
-              "h": 11.399999999999999,
-              "kind": "service"
-            },
-            {
-              "id": "f1_bed2",
-              "label": "Bedroom 2 (Study / Family Suite)",
-              "x": 9.23,
-              "y": 36.4,
-              "w": 12.1,
-              "h": 11.399999999999999,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f1_sbalc",
-              "label": "SE Planted Breeze Balcony",
-              "x": 5.0,
-              "y": 47.8,
-              "w": 16.33,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "f2": [
-            {
-              "id": "f2_nbalc",
-              "label": "North Private Master Veranda",
-              "x": 3.0,
-              "y": 2.8,
-              "w": 18.33,
-              "h": 3.2,
-              "kind": "balcony"
-            },
-            {
-              "id": "f2_bed3",
-              "label": "Bedroom 3 (Master Suite)",
-              "x": 3.0,
-              "y": 6.0,
-              "w": 18.33,
-              "h": 12.600000000000001,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_bath3",
-              "label": "Master Bath + Walk-in",
-              "x": 3.0,
-              "y": 18.6,
-              "w": 6.23,
-              "h": 5.199999999999999,
-              "kind": "service"
-            },
-            {
-              "id": "f2_bed4",
-              "label": "Bedroom 4 (East Morning Suite)",
-              "x": 9.23,
-              "y": 18.6,
-              "w": 12.1,
-              "h": 12.815999999999997,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_ebalc",
-              "label": "East Hanging Sky-Garden Terrace",
-              "x": 21.333,
-              "y": 17.4,
-              "w": 1.5,
-              "h": 14.0,
-              "kind": "balcony"
-            },
-            {
-              "id": "f2_stair",
-              "label": "Stair / Sky-Bridge",
-              "x": 3.0,
-              "y": 23.8,
-              "w": 6.23,
-              "h": 12.599999999999998,
-              "kind": "service"
-            },
-            {
-              "id": "f2_void",
-              "label": "Canyon / Skylight Void",
-              "x": 9.23,
-              "y": 26.3,
-              "w": 12.1,
-              "h": 9.599999999999998,
-              "kind": "zen"
-            },
-            {
-              "id": "f2_bath5",
-              "label": "Bath 5",
-              "x": 3.0,
-              "y": 36.4,
-              "w": 6.23,
-              "h": 11.399999999999999,
-              "kind": "service"
-            },
-            {
-              "id": "f2_bed5",
-              "label": "Bedroom 5 (South Breeze Suite)",
-              "x": 9.23,
-              "y": 36.4,
-              "w": 12.1,
-              "h": 11.399999999999999,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_sbalc",
-              "label": "SE Sun-Shaded Balcony",
-              "x": 4.5,
-              "y": 47.8,
-              "w": 16.83,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "roof": [
-            {
-              "id": "rf_terrace",
-              "label": "North Star-Gazing Deck",
-              "x": 3.0,
-              "y": 4.0,
-              "w": 18.33,
-              "h": 5.0,
-              "kind": "balcony"
-            },
-            {
-              "id": "rf_bed6",
-              "label": "Bedroom 6 (Sky Pavilion + Clerestory Roof Windows)",
-              "x": 3.0,
-              "y": 9.0,
-              "w": 18.33,
-              "h": 13.5,
-              "kind": "bedroom"
-            },
-            {
-              "id": "rf_skylight1",
-              "label": "Operable Monsoon Skylight Window #1 (Stair)",
-              "x": 3.5,
-              "y": 23.8,
-              "w": 5.23,
-              "h": 6.5,
-              "kind": "skylight"
-            },
-            {
-              "id": "rf_skylight2",
-              "label": "Operable Louvered Roof Skylight #2 (Atrium/Canyon)",
-              "x": 9.73,
-              "y": 23.8,
-              "w": 10.9,
-              "h": 9.071999999999997,
-              "kind": "skylight"
-            },
-            {
-              "id": "rf_pool_deck",
-              "label": "Timber Pool Lounge + BBQ Pergola",
-              "x": 3.0,
-              "y": 34.4,
-              "w": 18.33,
-              "h": 3.2,
-              "kind": "balcony"
-            },
-            {
-              "id": "rf_pool",
-              "label": "Glass-Edge Rooftop Pool (16.1'\u00d78.0'\u00d74' \u00b7 6-Col Bay)",
-              "x": 4.632999999999997,
-              "y": 37.6,
-              "w": 16.1,
-              "h": 8.0,
-              "kind": "pool"
-            }
-          ]
-        },
-        "pool_ft": {
-          "w": 16.1,
-          "l": 8.0,
-          "depth": 4.0
-        }
-      },
-      "physics": {
-        "solar": {
-          "status": "PASS",
-          "west_irradiance_unshaded_wm2": 509.4,
-          "west_irradiance_shaded_wm2": 229.3,
-          "west_heat_reduction_pct": 55.0,
-          "apr_16_solar_alt_deg": 31.36,
-          "apr_16_solar_az_deg": 266.71,
-          "pv_capacity_kwp": 6.38,
-          "pv_tilt_deg": 23.5,
-          "annual_pv_kwh": 10638,
-          "monthly_pv_kwh": [
-            948.0,
-            935.0,
-            1099.0,
-            1025.0,
-            922.0,
-            694.0,
-            676.0,
-            742.0,
-            758.0,
-            942.0,
-            950.0,
-            947.0
-          ],
-          "annual_savings_bdt": 119146,
-          "payback_years": 5.4,
-          "formula": "I_west = DNI\u00b7cos(\u03b1)\u00b7cos(\u03b3-270\u00b0) + 0.5\u00b7DHI | E_PV = kWp \u00b7 GHI \u00b7 R_tilt \u00b7 PR \u00b7 (1 + \u03b1_bifacial)",
-          "inputs": "Lat 23.62\u00b0N \u00b7 West visor 2.9' + fins \u00b7 11\u00d7580W Bifacial @ 23.5\u00b0S \u00b7 PR=0.78 \u00b7 Albedo +14%",
-          "target": "\u2265 42% West solar rejection & \u2265 8,000 kWh/yr clean PV generation"
-        },
-        "thermal": {
-          "status": "PASS",
-          "peak_load_kw": 19.1,
-          "baseline_box_kw": 50.46,
-          "ac_tonnage_tr": 5.43,
-          "baseline_box_tr": 14.35,
-          "cooling_reduction_pct": 62.2,
-          "monthly_ac_bill_baseline_bdt": 34442,
-          "monthly_ac_bill_net_bdt": 1690,
-          "breakdown_kw": {
-            "walls": 4.94,
-            "roof": 0.33,
-            "glazing_solar_and_cond": 10.21,
-            "internal_and_monsoon_latent": 3.62
-          },
-          "formula": "Q_cool = \u03a3(U\u00b7A\u00b7CLTD) + \u03a3(A_g\u00b7I_shaded\u00b7SHGC) + Q_latent(80% RH) | TR = Q_cool / 3,517 W",
-          "inputs": "Faridpur Peak 35.4\u00b0C -> 25.0\u00b0C \u00b7 West U=0.94 \u00b7 Roof U=0.42 (Solar-Wing shaded) \u00b7 Low-E SHGC=0.36",
-          "target": "\u2265 38% cooling load reduction vs. unshaded brick box"
-        },
-        "ventilation": {
-          "status": "PASS",
-          "ach_total": 10.0,
-          "ach_baseline_box": 2.3,
-          "wind_flow_m3s": 1.61,
-          "stack_flow_m3s": 0.31,
-          "total_flow_m3s": 1.64,
-          "local_breeze_ms": 2.16,
-          "pressure_coeff_delta": 0.83,
-          "stack_height_ft": 34.0,
-          "formula": "Q_w = C_d\u00b7A_eff(mesh 0.48)\u00b7v\u00b7\u221a(\u0394C_p) | Q_s = C_d\u00b7A_roof\u00b7\u221a(2gH\u00b7\u0394T/T) | ACH = 3600\u00b7\u221a(Q_w\u00b2+Q_s\u00b2)/V",
-          "inputs": "SSE Breeze 3.4 m/s (162\u00b0) \u00b7 Mesh Porosity 48% \u00b7 Corridor \u00d71.22 \u00b7 Stack H=34.0'",
-          "target": "\u2265 6.0 ACH passive tropical cross-ventilation comfort threshold (vs. 2.3 ACH box)"
-        },
-        "structural": {
-          "status": "PASS",
-          "column_count": 13,
-          "parking_center_columns": 0,
-          "pool_water_tons": 14.6,
-          "seismic_zone": "Zone 2 (Z = 0.20, SMRF R = 8)",
-          "seismic_period_s": 0.46,
-          "seismic_cs": 0.056,
-          "seismic_base_shear_kn": 132.0,
-          "pool_deflection_mm": 4.42,
-          "pool_beam_size_in": "12\"\u00d722\"",
-          "pool_deflection_ratio": "L/799",
-          "pool_deflection_ratio_num": 799,
-          "old_10col_deflection_mm": 17.7,
-          "pool_deflection_reduction_pct": 75.0,
-          "cantilever_max_ft": 3.8,
-          "cantilever_deflection_mm": 0.86,
-          "cantilever_ratio": "L/1346",
-          "max_column_pu_kn": 471.0,
-          "max_column_pu_tons": 48.0,
-          "column_capacity_kn": 2484.0,
-          "column_utilization": 0.19,
-          "formula": "V = C_s\u00b7W (BNBC Zone 2) | \u0394_pool = \u03bb\u00b7(2.5/384)\u00b7wL\u2074/(E_c\u00b7I_e) \u2264 L/480 | P_u/(\u03c6P_n) \u2264 0.80",
-          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 13 cols (0 in parking) \u00b7 Pool 14.6T on 6-col Bay D-E",
-          "target": "Pool \u0394 \u2264 L/480 (crack-proof) \u00b7 Cantilever \u0394 \u2264 L/240 \u00b7 Column P_u/\u03c6P_n \u2264 0.80"
-        },
-        "vehicles": {
-          "status": "WARN",
-          "verdict": "Tight side-by-side door gap under Strict BNBC width \u2014 fold mirrors or stagger nose-in by 3'-0\"",
-          "clear_garage_width_ft": 16.33,
-          "clear_garage_depth_ft": 17.8,
-          "sliding_gate_ft": 18.5,
-          "wicket_gate_ft": 3.5,
-          "side_wall_gap_in": 14.0,
-          "center_door_gap_in": 25.9,
-          "entry_throat_ft": 14.0,
-          "turn_margin_ft": 0.4,
-          "parking_layout": {
-            "corolla_cross": {
-              "x": 5.17,
-              "y": 7.4,
-              "w": 5.99,
-              "l": 14.63
-            },
-            "family_sedan": {
-              "x": 13.32,
-              "y": 9.200000000000001,
-              "w": 5.84,
-              "l": 15.19
-            }
-          },
-          "formula": "Gap_center = 0.48\u00b7(W_clear - W_SUV - W_sedan) | Throat = W_road(8') + Apron \u2265 13.6' (R_out=18.3')",
-          "inputs": "Corolla Cross (14.6'\u00d76.0', R=18.3') + Sedan (15.2'\u00d75.8', R=18.8') \u00b7 18.5' Sliding Gate \u00b7 16.33' Clear Bay",
-          "target": "Center door gap \u2265 28\" & 0 center columns in Grids A\u2013B"
-        },
-        "boq": {
-          "status": "PASS",
-          "concrete_m3": 115.0,
-          "rebar_tons": 13.3,
-          "formwork_premium_pct": 3.5,
-          "phase1_shallow_lakh": 49.7,
-          "phase1_piled_lakh": 61.2,
-          "phase2_lakh": 22.2,
-          "phase3_lakh": 28.3,
-          "total_shallow_lakh": 100.2,
-          "total_piled_lakh": 111.7,
-          "phase1_target_lakh": 50.0,
-          "phase1_variance_lakh": -0.3,
-          "piling_contingency_lakh": 11.5,
-          "formula": "Cost = \u03a3(A_struct \u00b7 R_rcc \u00b7 (1+p_form)) + \u03a3(A_fin \u00b7 R_fin) + Pool(\u09f311.5L) + Solar(\u09f36.4L) + Gates(\u09f33.2L)",
-          "inputs": "Faridpur 2026 rates \u00b7 Concrete 115.0 m\u00b3 \u00b7 Grade-500 Rebar 13.3 MT \u00b7 Formwork +3.5%",
-          "target": "Phase 1 \u2264 \u09f354 Lakh (Shallow Mat) + transparent +\u09f311.5L SPT Bored Pile contingency"
-        }
-      },
-      "score": {
-        "overall": 89.0,
-        "axes": {
-          "solar_shading": 87,
-          "thermal_ac": 98,
-          "airflow_ach": 90,
-          "structural_safety": 98,
-          "parking_kinematics": 68,
-          "outdoor_living": 86,
-          "budget_discipline": 89
-        }
-      }
-    },
-    "split_pavilions__pourashava": {
-      "key": "split_pavilions__pourashava",
-      "morphology_id": "split_pavilions",
-      "setback_id": "pourashava",
-      "geometry": {
-        "envelope": {
-          "x_west_ft": 1.5,
-          "x_east_ft": 22.33,
-          "x_spine_ft": 8.58,
-          "width_ft": 20.83,
-          "y_north_grid_a_ft": 6.8,
-          "y_grid_b_ft": 16.0,
-          "y_grid_c_ft": 24.4,
-          "y_grid_d_ft": 33.9,
-          "y_south_grid_e_ft": 48.1,
-          "length_ft": 41.3,
-          "parking_clear_width_ft": 18.83,
-          "pool_long_span_ft": 14.2,
-          "pool_trans_span_max_ft": 13.25,
-          "canyon_span_ft": 9.5
-        },
-        "columns": [
-          {
-            "id": "C-A1",
-            "grid": "A",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 6.8,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 356.0,
-            "pu_tons": 36.3,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          },
-          {
-            "id": "C-A3",
-            "grid": "A",
-            "line": "East",
-            "x_ft": 21.83,
-            "y_ft": 6.8,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 356.0,
-            "pu_tons": 36.3,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B1",
-            "grid": "B",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 16.0,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 356.0,
-            "pu_tons": 36.3,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B3",
-            "grid": "B",
-            "line": "East",
-            "x_ft": 21.83,
-            "y_ft": 16.0,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 356.0,
-            "pu_tons": 36.3,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C1",
-            "grid": "C",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 24.4,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 356.0,
-            "pu_tons": 36.3,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C2",
-            "grid": "C",
-            "line": "Spine (Concealed)",
-            "x_ft": 8.58,
-            "y_ft": 24.4,
-            "size_in": [
-              12,
-              15
-            ],
-            "role": "Concealed Spine",
-            "pu_kn": 458.0,
-            "pu_tons": 46.7,
-            "util_ratio": 0.19,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C3",
-            "grid": "C",
-            "line": "East",
-            "x_ft": 21.83,
-            "y_ft": 24.4,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 356.0,
-            "pu_tons": 36.3,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D1",
-            "grid": "D",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 33.9,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 496.0,
-            "pu_tons": 50.6,
-            "util_ratio": 0.2,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D2",
-            "grid": "D",
-            "line": "Spine (Concealed)",
-            "x_ft": 8.58,
-            "y_ft": 33.9,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Interior Support",
-            "pu_kn": 636.0,
-            "pu_tons": 64.8,
-            "util_ratio": 0.26,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D3",
-            "grid": "D",
-            "line": "East",
-            "x_ft": 21.83,
-            "y_ft": 33.9,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 496.0,
-            "pu_tons": 50.6,
-            "util_ratio": 0.2,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E1",
-            "grid": "E",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 48.1,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 496.0,
-            "pu_tons": 50.6,
-            "util_ratio": 0.2,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E2",
-            "grid": "E",
-            "line": "Spine (Concealed)",
-            "x_ft": 8.58,
-            "y_ft": 48.1,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Interior Support",
-            "pu_kn": 636.0,
-            "pu_tons": 64.8,
-            "util_ratio": 0.26,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E3",
-            "grid": "E",
-            "line": "East",
-            "x_ft": 21.83,
-            "y_ft": 48.1,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 496.0,
-            "pu_tons": 50.6,
-            "util_ratio": 0.2,
-            "status": "PASS"
-          },
-          {
-            "id": "C-F3",
-            "grid": "F",
-            "line": "SE Skew Pier",
-            "x_ft": 21.83,
-            "y_ft": 50.9,
-            "size_in": [
-              12,
-              15
-            ],
-            "role": "SE Skew Deck Pier",
-            "pu_kn": 356.0,
-            "pu_tons": 36.3,
-            "util_ratio": 0.15,
-            "status": "PASS"
-          }
-        ],
-        "areas": {
-          "plot_sqft": 1309.9,
-          "gf_parking_sqft": 367,
-          "gf_enclosed_sqft": 474,
-          "f1_enclosed_sqft": 719,
-          "f2_enclosed_sqft": 719,
-          "roof_enclosed_sqft": 329,
-          "total_enclosed_sqft": 2241,
-          "total_balcony_sqft": 470,
-          "total_builtup_sqft": 3078,
-          "ground_coverage_pct": 64.2,
-          "far_ratio": 1.71
-        },
-        "floors": {
-          "gf": [
-            {
-              "id": "gf_apron",
-              "label": "Entry Apron & Sliding Gate",
-              "x": 1.5,
-              "y": 0.6,
-              "w": 20.83,
-              "h": 6.2,
-              "kind": "exterior"
-            },
-            {
-              "id": "gf_parking",
-              "label": "Drive-In Gallery (2 Cars \u00b7 18.83' Clear)",
-              "x": 1.5,
-              "y": 6.8,
-              "w": 20.83,
-              "h": 17.599999999999998,
-              "kind": "parking"
-            },
-            {
-              "id": "gf_stair",
-              "label": "Linear Stair & Lift-Ready Core",
-              "x": 1.5,
-              "y": 24.4,
-              "w": 7.08,
-              "h": 9.5,
-              "kind": "service"
-            },
-            {
-              "id": "gf_zen",
-              "label": "Dry Zen Pebble Court (No Water)",
-              "x": 8.58,
-              "y": 24.4,
-              "w": 13.75,
-              "h": 5.32,
-              "kind": "zen"
-            },
-            {
-              "id": "gf_foyer",
-              "label": "Garden Lobby & Powder",
-              "x": 8.58,
-              "y": 29.72,
-              "w": 13.75,
-              "h": 4.18,
-              "kind": "living"
-            },
-            {
-              "id": "gf_bath1",
-              "label": "Bath 1 & Utility",
-              "x": 1.5,
-              "y": 33.9,
-              "w": 7.08,
-              "h": 14.200000000000003,
-              "kind": "service"
-            },
-            {
-              "id": "gf_bed1",
-              "label": "Bedroom 1 (Parents / Guest Suite)",
-              "x": 8.58,
-              "y": 33.9,
-              "w": 13.75,
-              "h": 14.200000000000003,
-              "kind": "bedroom"
-            },
-            {
-              "id": "gf_deck",
-              "label": "SE Shaded Garden Veranda",
-              "x": 3.0,
-              "y": 48.1,
-              "w": 19.33,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "f1": [
-            {
-              "id": "f1_nbalc",
-              "label": "North Sculpted Sky Veranda",
-              "x": 1.5,
-              "y": 4.199999999999999,
-              "w": 20.83,
-              "h": 2.6,
-              "kind": "balcony"
-            },
-            {
-              "id": "f1_living",
-              "label": "Open Living Lounge",
-              "x": 1.5,
-              "y": 6.8,
-              "w": 20.83,
-              "h": 9.2,
-              "kind": "living"
-            },
-            {
-              "id": "f1_kitchen",
-              "label": "Open-Concept Island Kitchen + Dining",
-              "x": 1.5,
-              "y": 16.0,
-              "w": 20.83,
               "h": 8.399999999999999,
-              "kind": "kitchen"
-            },
-            {
-              "id": "f1_bridge",
-              "label": "Glazed Sky-Bridge",
-              "x": 1.5,
-              "y": 24.4,
-              "w": 5.8056,
-              "h": 9.5,
-              "kind": "service"
-            },
-            {
-              "id": "f1_canyon",
-              "label": "11' Open Thermal Canyon Void",
-              "x": 7.3056,
-              "y": 24.4,
-              "w": 15.024399999999998,
-              "h": 9.5,
-              "kind": "zen"
-            },
-            {
-              "id": "f1_bath2",
-              "label": "Bath 2 + Stair",
-              "x": 1.5,
-              "y": 33.9,
-              "w": 7.08,
-              "h": 14.200000000000003,
-              "kind": "service"
-            },
-            {
-              "id": "f1_bed2",
-              "label": "Bedroom 2 (South Breeze Suite)",
-              "x": 8.58,
-              "y": 33.9,
-              "w": 13.75,
-              "h": 14.200000000000003,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f1_sbalc",
-              "label": "SE Cantilevered Balcony",
-              "x": 7.58,
-              "y": 48.1,
-              "w": 14.75,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "f2": [
-            {
-              "id": "f2_nbalc",
-              "label": "North Private Master Veranda",
-              "x": 1.5,
-              "y": 3.5999999999999996,
-              "w": 20.83,
-              "h": 3.2,
-              "kind": "balcony"
-            },
-            {
-              "id": "f2_bed3",
-              "label": "Bedroom 3 (Master Suite)",
-              "x": 1.5,
-              "y": 6.8,
-              "w": 20.83,
-              "h": 12.399999999999999,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_bath3",
-              "label": "Master Bath + Walk-in",
-              "x": 1.5,
-              "y": 19.2,
-              "w": 7.08,
-              "h": 5.199999999999999,
-              "kind": "service"
-            },
-            {
-              "id": "f2_bed4",
-              "label": "Bedroom 4 (East Morning Suite)",
-              "x": 8.58,
-              "y": 19.2,
-              "w": 13.75,
-              "h": 7.055999999999999,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_ebalc",
-              "label": "East Hanging Sky-Garden Terrace",
-              "x": 22.333,
-              "y": 18.0,
-              "w": 2.0,
-              "h": 14.0,
-              "kind": "balcony"
-            },
-            {
-              "id": "f2_stair",
-              "label": "Stair / Sky-Bridge",
-              "x": 1.5,
-              "y": 24.4,
-              "w": 7.08,
-              "h": 9.5,
-              "kind": "service"
-            },
-            {
-              "id": "f2_void",
-              "label": "Canyon / Skylight Void",
-              "x": 8.58,
-              "y": 26.9,
-              "w": 13.75,
-              "h": 6.5,
               "kind": "zen"
             },
             {
               "id": "f2_bath5",
-              "label": "Bath 5",
-              "x": 1.5,
-              "y": 33.9,
-              "w": 7.08,
-              "h": 14.200000000000003,
+              "label": "Bath 4 & 5 Wet Core",
+              "x": 3.0,
+              "y": 36.4,
+              "w": 6.23,
+              "h": 11.399999999999999,
               "kind": "service"
             },
             {
               "id": "f2_bed5",
               "label": "Bedroom 5 (South Breeze Suite)",
-              "x": 8.58,
-              "y": 33.9,
-              "w": 13.75,
-              "h": 14.200000000000003,
+              "x": 9.23,
+              "y": 36.4,
+              "w": 12.1,
+              "h": 11.399999999999999,
               "kind": "bedroom"
             },
             {
               "id": "f2_sbalc",
               "label": "SE Sun-Shaded Balcony",
-              "x": 3.0,
-              "y": 48.1,
-              "w": 19.33,
-              "h": 3.0,
+              "x": 4.8,
+              "y": 47.8,
+              "w": 16.529999999999998,
+              "h": 3.5,
               "kind": "balcony"
             }
           ],
           "roof": [
             {
               "id": "rf_terrace",
-              "label": "North Star-Gazing Deck",
-              "x": 1.5,
-              "y": 4.8,
-              "w": 20.83,
-              "h": 5.0,
-              "kind": "balcony"
-            },
-            {
-              "id": "rf_bed6",
-              "label": "Bedroom 6 (Sky Pavilion + Clerestory Roof Windows)",
-              "x": 1.5,
-              "y": 9.8,
-              "w": 20.83,
-              "h": 13.5,
-              "kind": "bedroom"
-            },
-            {
-              "id": "rf_skylight1",
-              "label": "Operable Monsoon Skylight Window #1 (Stair)",
-              "x": 2.0,
-              "y": 24.4,
-              "w": 6.08,
-              "h": 6.5,
-              "kind": "skylight"
-            },
-            {
-              "id": "rf_skylight2",
-              "label": "Operable Louvered Roof Skylight #2 (Atrium/Canyon)",
-              "x": 9.08,
-              "y": 24.4,
-              "w": 12.55,
-              "h": 6.84,
-              "kind": "skylight"
-            },
-            {
-              "id": "rf_pool_deck",
-              "label": "Timber Pool Lounge + BBQ Pergola",
-              "x": 1.5,
-              "y": 31.9,
-              "w": 20.83,
-              "h": 3.2,
-              "kind": "balcony"
-            },
-            {
-              "id": "rf_pool",
-              "label": "Glass-Edge Rooftop Pool (15.5'\u00d78.0'\u00d74' \u00b7 6-Col Bay)",
-              "x": 6.232999999999999,
-              "y": 35.1,
-              "w": 15.5,
-              "h": 8.0,
-              "kind": "pool"
-            }
-          ]
-        },
-        "pool_ft": {
-          "w": 15.5,
-          "l": 8.0,
-          "depth": 4.0
-        }
-      },
-      "physics": {
-        "solar": {
-          "status": "PASS",
-          "west_irradiance_unshaded_wm2": 509.4,
-          "west_irradiance_shaded_wm2": 220.4,
-          "west_heat_reduction_pct": 56.7,
-          "apr_16_solar_alt_deg": 31.36,
-          "apr_16_solar_az_deg": 266.71,
-          "pv_capacity_kwp": 6.38,
-          "pv_tilt_deg": 23.5,
-          "annual_pv_kwh": 10638,
-          "monthly_pv_kwh": [
-            948.0,
-            935.0,
-            1099.0,
-            1025.0,
-            922.0,
-            694.0,
-            676.0,
-            742.0,
-            758.0,
-            942.0,
-            950.0,
-            947.0
-          ],
-          "annual_savings_bdt": 119146,
-          "payback_years": 5.4,
-          "formula": "I_west = DNI\u00b7cos(\u03b1)\u00b7cos(\u03b3-270\u00b0) + 0.5\u00b7DHI | E_PV = kWp \u00b7 GHI \u00b7 R_tilt \u00b7 PR \u00b7 (1 + \u03b1_bifacial)",
-          "inputs": "Lat 23.62\u00b0N \u00b7 West visor 3.1' + fins \u00b7 11\u00d7580W Bifacial @ 23.5\u00b0S \u00b7 PR=0.78 \u00b7 Albedo +14%",
-          "target": "\u2265 42% West solar rejection & \u2265 8,000 kWh/yr clean PV generation"
-        },
-        "thermal": {
-          "status": "PASS",
-          "peak_load_kw": 20.26,
-          "baseline_box_kw": 52.26,
-          "ac_tonnage_tr": 5.76,
-          "baseline_box_tr": 14.86,
-          "cooling_reduction_pct": 61.2,
-          "monthly_ac_bill_baseline_bdt": 35668,
-          "monthly_ac_bill_net_bdt": 2187,
-          "breakdown_kw": {
-            "walls": 4.87,
-            "roof": 0.36,
-            "glazing_solar_and_cond": 11.28,
-            "internal_and_monsoon_latent": 3.76
-          },
-          "formula": "Q_cool = \u03a3(U\u00b7A\u00b7CLTD) + \u03a3(A_g\u00b7I_shaded\u00b7SHGC) + Q_latent(80% RH) | TR = Q_cool / 3,517 W",
-          "inputs": "Faridpur Peak 35.4\u00b0C -> 25.0\u00b0C \u00b7 West U=0.92 \u00b7 Roof U=0.42 (Solar-Wing shaded) \u00b7 Low-E SHGC=0.36",
-          "target": "\u2265 38% cooling load reduction vs. unshaded brick box"
-        },
-        "ventilation": {
-          "status": "PASS",
-          "ach_total": 8.4,
-          "ach_baseline_box": 2.3,
-          "wind_flow_m3s": 1.41,
-          "stack_flow_m3s": 0.55,
-          "total_flow_m3s": 1.52,
-          "local_breeze_ms": 1.77,
-          "pressure_coeff_delta": 0.84,
-          "stack_height_ft": 36.0,
-          "formula": "Q_w = C_d\u00b7A_eff(mesh 0.48)\u00b7v\u00b7\u221a(\u0394C_p) | Q_s = C_d\u00b7A_roof\u00b7\u221a(2gH\u00b7\u0394T/T) | ACH = 3600\u00b7\u221a(Q_w\u00b2+Q_s\u00b2)/V",
-          "inputs": "SSE Breeze 3.4 m/s (162\u00b0) \u00b7 Mesh Porosity 48% \u00b7 Corridor \u00d71.0 \u00b7 Stack H=36.0'",
-          "target": "\u2265 6.0 ACH passive tropical cross-ventilation comfort threshold (vs. 2.3 ACH box)"
-        },
-        "structural": {
-          "status": "PASS",
-          "column_count": 14,
-          "parking_center_columns": 0,
-          "pool_water_tons": 14.1,
-          "seismic_zone": "Zone 2 (Z = 0.20, SMRF R = 8)",
-          "seismic_period_s": 0.46,
-          "seismic_cs": 0.056,
-          "seismic_base_shear_kn": 143.0,
-          "pool_deflection_mm": 8.42,
-          "pool_beam_size_in": "12\"\u00d724\"",
-          "pool_deflection_ratio": "L/514",
-          "pool_deflection_ratio_num": 514,
-          "old_10col_deflection_mm": 20.0,
-          "pool_deflection_reduction_pct": 57.9,
-          "cantilever_max_ft": 3.4,
-          "cantilever_deflection_mm": 0.55,
-          "cantilever_ratio": "L/1879",
-          "max_column_pu_kn": 636.0,
-          "max_column_pu_tons": 64.8,
-          "column_capacity_kn": 2484.0,
-          "column_utilization": 0.26,
-          "formula": "V = C_s\u00b7W (BNBC Zone 2) | \u0394_pool = \u03bb\u00b7(2.5/384)\u00b7wL\u2074/(E_c\u00b7I_e) \u2264 L/480 | P_u/(\u03c6P_n) \u2264 0.80",
-          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 14 cols (0 in parking) \u00b7 Pool 14.1T on 6-col Bay D-E",
-          "target": "Pool \u0394 \u2264 L/480 (crack-proof) \u00b7 Cantilever \u0394 \u2264 L/240 \u00b7 Column P_u/\u03c6P_n \u2264 0.80"
-        },
-        "vehicles": {
-          "status": "PASS",
-          "verdict": "Comfortable side-by-side parking & single-sweep entry off 8'-0\" lane",
-          "clear_garage_width_ft": 18.83,
-          "clear_garage_depth_ft": 17.6,
-          "sliding_gate_ft": 18.5,
-          "wicket_gate_ft": 3.5,
-          "side_wall_gap_in": 21.8,
-          "center_door_gap_in": 40.3,
-          "entry_throat_ft": 14.8,
-          "turn_margin_ft": 1.2,
-          "parking_layout": {
-            "corolla_cross": {
-              "x": 4.32,
-              "y": 8.2,
-              "w": 5.99,
-              "l": 14.63
-            },
-            "family_sedan": {
-              "x": 13.67,
-              "y": 8.2,
-              "w": 5.84,
-              "l": 15.19
-            }
-          },
-          "formula": "Gap_center = 0.48\u00b7(W_clear - W_SUV - W_sedan) | Throat = W_road(8') + Apron \u2265 13.6' (R_out=18.3')",
-          "inputs": "Corolla Cross (14.6'\u00d76.0', R=18.3') + Sedan (15.2'\u00d75.8', R=18.8') \u00b7 18.5' Sliding Gate \u00b7 18.83' Clear Bay",
-          "target": "Center door gap \u2265 28\" & 0 center columns in Grids A\u2013B"
-        },
-        "boq": {
-          "status": "PASS",
-          "concrete_m3": 130.0,
-          "rebar_tons": 14.3,
-          "formwork_premium_pct": 5.5,
-          "phase1_shallow_lakh": 53.6,
-          "phase1_piled_lakh": 65.1,
-          "phase2_lakh": 24.7,
-          "phase3_lakh": 29.4,
-          "total_shallow_lakh": 107.7,
-          "total_piled_lakh": 119.2,
-          "phase1_target_lakh": 50.0,
-          "phase1_variance_lakh": 3.6,
-          "piling_contingency_lakh": 11.5,
-          "formula": "Cost = \u03a3(A_struct \u00b7 R_rcc \u00b7 (1+p_form)) + \u03a3(A_fin \u00b7 R_fin) + Pool(\u09f311.5L) + Solar(\u09f36.4L) + Gates(\u09f33.2L)",
-          "inputs": "Faridpur 2026 rates \u00b7 Concrete 130.0 m\u00b3 \u00b7 Grade-500 Rebar 14.3 MT \u00b7 Formwork +5.5%",
-          "target": "Phase 1 \u2264 \u09f354 Lakh (Shallow Mat) + transparent +\u09f311.5L SPT Bored Pile contingency"
-        }
-      },
-      "score": {
-        "overall": 87.6,
-        "axes": {
-          "solar_shading": 89,
-          "thermal_ac": 98,
-          "airflow_ach": 81,
-          "structural_safety": 84,
-          "parking_kinematics": 94,
-          "outdoor_living": 89,
-          "budget_discipline": 75
-        }
-      }
-    },
-    "split_pavilions__bnbc": {
-      "key": "split_pavilions__bnbc",
-      "morphology_id": "split_pavilions",
-      "setback_id": "bnbc",
-      "geometry": {
-        "envelope": {
-          "x_west_ft": 3.0,
-          "x_east_ft": 21.33,
-          "x_spine_ft": 9.23,
-          "width_ft": 18.33,
-          "y_north_grid_a_ft": 6.0,
-          "y_grid_b_ft": 15.2,
-          "y_grid_c_ft": 23.6,
-          "y_grid_d_ft": 33.1,
-          "y_south_grid_e_ft": 47.3,
-          "length_ft": 41.3,
-          "parking_clear_width_ft": 16.33,
-          "pool_long_span_ft": 14.2,
-          "pool_trans_span_max_ft": 11.6,
-          "canyon_span_ft": 9.5
-        },
-        "columns": [
-          {
-            "id": "C-A1",
-            "grid": "A",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 6.0,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 318.0,
-            "pu_tons": 32.4,
-            "util_ratio": 0.13,
-            "status": "PASS"
-          },
-          {
-            "id": "C-A3",
-            "grid": "A",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 6.0,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 318.0,
-            "pu_tons": 32.4,
-            "util_ratio": 0.13,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B1",
-            "grid": "B",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 15.2,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 318.0,
-            "pu_tons": 32.4,
-            "util_ratio": 0.13,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B3",
-            "grid": "B",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 15.2,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 318.0,
-            "pu_tons": 32.4,
-            "util_ratio": 0.13,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C1",
-            "grid": "C",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 23.6,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 318.0,
-            "pu_tons": 32.4,
-            "util_ratio": 0.13,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C2",
-            "grid": "C",
-            "line": "Spine (Concealed)",
-            "x_ft": 9.23,
-            "y_ft": 23.6,
-            "size_in": [
-              12,
-              15
-            ],
-            "role": "Concealed Spine",
-            "pu_kn": 409.0,
-            "pu_tons": 41.6,
-            "util_ratio": 0.17,
-            "status": "PASS"
-          },
-          {
-            "id": "C-C3",
-            "grid": "C",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 23.6,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 318.0,
-            "pu_tons": 32.4,
-            "util_ratio": 0.13,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D1",
-            "grid": "D",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 33.1,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 443.0,
-            "pu_tons": 45.1,
-            "util_ratio": 0.18,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D2",
-            "grid": "D",
-            "line": "Spine (Concealed)",
-            "x_ft": 9.23,
-            "y_ft": 33.1,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Interior Support",
-            "pu_kn": 567.0,
-            "pu_tons": 57.8,
-            "util_ratio": 0.23,
-            "status": "PASS"
-          },
-          {
-            "id": "C-D3",
-            "grid": "D",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 33.1,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 443.0,
-            "pu_tons": 45.1,
-            "util_ratio": 0.18,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E1",
-            "grid": "E",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 47.3,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 443.0,
-            "pu_tons": 45.1,
-            "util_ratio": 0.18,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E2",
-            "grid": "E",
-            "line": "Spine (Concealed)",
-            "x_ft": 9.23,
-            "y_ft": 47.3,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Interior Support",
-            "pu_kn": 567.0,
-            "pu_tons": 57.8,
-            "util_ratio": 0.23,
-            "status": "PASS"
-          },
-          {
-            "id": "C-E3",
-            "grid": "E",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 47.3,
-            "size_in": [
-              12,
-              18
-            ],
-            "role": "Pool Transfer Perimeter",
-            "pu_kn": 443.0,
-            "pu_tons": 45.1,
-            "util_ratio": 0.18,
-            "status": "PASS"
-          },
-          {
-            "id": "C-F3",
-            "grid": "F",
-            "line": "SE Skew Pier",
-            "x_ft": 20.83,
-            "y_ft": 50.1,
-            "size_in": [
-              12,
-              15
-            ],
-            "role": "SE Skew Deck Pier",
-            "pu_kn": 318.0,
-            "pu_tons": 32.4,
-            "util_ratio": 0.13,
-            "status": "PASS"
-          }
-        ],
-        "areas": {
-          "plot_sqft": 1309.9,
-          "gf_parking_sqft": 323,
-          "gf_enclosed_sqft": 417,
-          "f1_enclosed_sqft": 623,
-          "f2_enclosed_sqft": 623,
-          "roof_enclosed_sqft": 290,
-          "total_enclosed_sqft": 1953,
-          "total_balcony_sqft": 395,
-          "total_builtup_sqft": 2671,
-          "ground_coverage_pct": 56.5,
-          "far_ratio": 1.49
-        },
-        "floors": {
-          "gf": [
-            {
-              "id": "gf_apron",
-              "label": "Entry Apron & Sliding Gate",
-              "x": 3.0,
-              "y": 0.6,
-              "w": 18.33,
-              "h": 5.4,
-              "kind": "exterior"
-            },
-            {
-              "id": "gf_parking",
-              "label": "Drive-In Gallery (2 Cars \u00b7 16.33' Clear)",
-              "x": 3.0,
-              "y": 6.0,
-              "w": 18.33,
-              "h": 17.6,
-              "kind": "parking"
-            },
-            {
-              "id": "gf_stair",
-              "label": "Linear Stair & Lift-Ready Core",
-              "x": 3.0,
-              "y": 23.6,
-              "w": 6.23,
-              "h": 9.5,
-              "kind": "service"
-            },
-            {
-              "id": "gf_zen",
-              "label": "Dry Zen Pebble Court (No Water)",
-              "x": 9.23,
-              "y": 23.6,
-              "w": 12.1,
-              "h": 5.32,
-              "kind": "zen"
-            },
-            {
-              "id": "gf_foyer",
-              "label": "Garden Lobby & Powder",
-              "x": 9.23,
-              "y": 28.92,
-              "w": 12.1,
-              "h": 4.18,
-              "kind": "living"
-            },
-            {
-              "id": "gf_bath1",
-              "label": "Bath 1 & Utility",
-              "x": 3.0,
-              "y": 33.1,
-              "w": 6.23,
-              "h": 14.199999999999996,
-              "kind": "service"
-            },
-            {
-              "id": "gf_bed1",
-              "label": "Bedroom 1 (Parents / Guest Suite)",
-              "x": 9.23,
-              "y": 33.1,
-              "w": 12.1,
-              "h": 14.199999999999996,
-              "kind": "bedroom"
-            },
-            {
-              "id": "gf_deck",
-              "label": "SE Shaded Garden Veranda",
-              "x": 4.5,
-              "y": 47.3,
-              "w": 16.83,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "f1": [
-            {
-              "id": "f1_nbalc",
-              "label": "North Sculpted Sky Veranda",
+              "label": "North Star-Gazing Sky Terrace",
               "x": 3.0,
               "y": 3.4,
               "w": 18.33,
-              "h": 2.6,
-              "kind": "balcony"
-            },
-            {
-              "id": "f1_living",
-              "label": "Open Living Lounge",
-              "x": 3.0,
-              "y": 6.0,
-              "w": 18.33,
-              "h": 9.2,
-              "kind": "living"
-            },
-            {
-              "id": "f1_kitchen",
-              "label": "Open-Concept Island Kitchen + Dining",
-              "x": 3.0,
-              "y": 15.2,
-              "w": 18.33,
-              "h": 8.400000000000002,
-              "kind": "kitchen"
-            },
-            {
-              "id": "f1_bridge",
-              "label": "Glazed Sky-Bridge",
-              "x": 3.0,
-              "y": 23.6,
-              "w": 5.1086,
-              "h": 9.5,
-              "kind": "service"
-            },
-            {
-              "id": "f1_canyon",
-              "label": "11' Open Thermal Canyon Void",
-              "x": 8.1086,
-              "y": 23.6,
-              "w": 13.2214,
-              "h": 9.5,
-              "kind": "zen"
-            },
-            {
-              "id": "f1_bath2",
-              "label": "Bath 2 + Stair",
-              "x": 3.0,
-              "y": 33.1,
-              "w": 6.23,
-              "h": 14.199999999999996,
-              "kind": "service"
-            },
-            {
-              "id": "f1_bed2",
-              "label": "Bedroom 2 (South Breeze Suite)",
-              "x": 9.23,
-              "y": 33.1,
-              "w": 12.1,
-              "h": 14.199999999999996,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f1_sbalc",
-              "label": "SE Cantilevered Balcony",
-              "x": 8.23,
-              "y": 47.3,
-              "w": 13.1,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "f2": [
-            {
-              "id": "f2_nbalc",
-              "label": "North Private Master Veranda",
-              "x": 3.0,
-              "y": 2.8,
-              "w": 18.33,
-              "h": 3.2,
-              "kind": "balcony"
-            },
-            {
-              "id": "f2_bed3",
-              "label": "Bedroom 3 (Master Suite)",
-              "x": 3.0,
-              "y": 6.0,
-              "w": 18.33,
-              "h": 12.399999999999999,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_bath3",
-              "label": "Master Bath + Walk-in",
-              "x": 3.0,
-              "y": 18.4,
-              "w": 6.23,
-              "h": 5.200000000000003,
-              "kind": "service"
-            },
-            {
-              "id": "f2_bed4",
-              "label": "Bedroom 4 (East Morning Suite)",
-              "x": 9.23,
-              "y": 18.4,
-              "w": 12.1,
-              "h": 7.056000000000001,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_ebalc",
-              "label": "East Hanging Sky-Garden Terrace",
-              "x": 21.333,
-              "y": 17.2,
-              "w": 1.5,
-              "h": 14.0,
-              "kind": "balcony"
-            },
-            {
-              "id": "f2_stair",
-              "label": "Stair / Sky-Bridge",
-              "x": 3.0,
-              "y": 23.6,
-              "w": 6.23,
-              "h": 9.5,
-              "kind": "service"
-            },
-            {
-              "id": "f2_void",
-              "label": "Canyon / Skylight Void",
-              "x": 9.23,
-              "y": 26.1,
-              "w": 12.1,
-              "h": 6.5,
-              "kind": "zen"
-            },
-            {
-              "id": "f2_bath5",
-              "label": "Bath 5",
-              "x": 3.0,
-              "y": 33.1,
-              "w": 6.23,
-              "h": 14.199999999999996,
-              "kind": "service"
-            },
-            {
-              "id": "f2_bed5",
-              "label": "Bedroom 5 (South Breeze Suite)",
-              "x": 9.23,
-              "y": 33.1,
-              "w": 12.1,
-              "h": 14.199999999999996,
-              "kind": "bedroom"
-            },
-            {
-              "id": "f2_sbalc",
-              "label": "SE Sun-Shaded Balcony",
-              "x": 4.5,
-              "y": 47.3,
-              "w": 16.83,
-              "h": 3.0,
-              "kind": "balcony"
-            }
-          ],
-          "roof": [
-            {
-              "id": "rf_terrace",
-              "label": "North Star-Gazing Deck",
-              "x": 3.0,
-              "y": 4.0,
-              "w": 18.33,
-              "h": 5.0,
+              "h": 5.2,
               "kind": "balcony"
             },
             {
               "id": "rf_bed6",
               "label": "Bedroom 6 (Sky Pavilion + Clerestory Roof Windows)",
               "x": 3.0,
-              "y": 9.0,
+              "y": 8.6,
               "w": 18.33,
-              "h": 13.5,
+              "h": 14.0,
               "kind": "bedroom"
             },
             {
               "id": "rf_skylight1",
-              "label": "Operable Monsoon Skylight Window #1 (Stair)",
+              "label": "Operable Monsoon Skylight #1 (Stair \u00b7 18\" Hood)",
               "x": 3.5,
-              "y": 23.6,
+              "y": 23.8,
               "w": 5.23,
               "h": 6.5,
               "kind": "skylight"
             },
             {
               "id": "rf_skylight2",
-              "label": "Operable Louvered Roof Skylight #2 (Atrium/Canyon)",
+              "label": "Operable Louvered Roof Skylight #2 (Zen Well)",
               "x": 9.73,
-              "y": 23.6,
+              "y": 23.8,
               "w": 10.9,
-              "h": 6.84,
+              "h": 9.071999999999997,
               "kind": "skylight"
             },
             {
               "id": "rf_pool_deck",
-              "label": "Timber Pool Lounge + BBQ Pergola",
+              "label": "Composite Teak Pool Lounge & BBQ Deck",
               "x": 3.0,
-              "y": 31.1,
+              "y": 34.199999999999996,
               "w": 18.33,
-              "h": 3.2,
+              "h": 3.4,
               "kind": "balcony"
             },
             {
               "id": "rf_pool",
-              "label": "Glass-Edge Rooftop Pool (15.5'\u00d78.0'\u00d74' \u00b7 6-Col Bay)",
-              "x": 5.232999999999999,
-              "y": 34.300000000000004,
-              "w": 15.5,
+              "label": "Glass-Edge Rooftop Infinity Pool (16.0'\u00d78.0'\u00d74' \u00b7 6-Col Bay)",
+              "x": 4.732999999999999,
+              "y": 37.6,
+              "w": 16.0,
               "h": 8.0,
               "kind": "pool"
             }
           ]
         },
         "pool_ft": {
-          "w": 15.5,
+          "w": 16.0,
           "l": 8.0,
           "depth": 4.0
         }
@@ -5621,8 +2729,8 @@
         "solar": {
           "status": "PASS",
           "west_irradiance_unshaded_wm2": 509.4,
-          "west_irradiance_shaded_wm2": 220.4,
-          "west_heat_reduction_pct": 56.7,
+          "west_irradiance_shaded_wm2": 202.6,
+          "west_heat_reduction_pct": 60.2,
           "apr_16_solar_alt_deg": 31.36,
           "apr_16_solar_az_deg": 266.71,
           "pv_capacity_kwp": 6.38,
@@ -5645,73 +2753,73 @@
           "annual_savings_bdt": 119146,
           "payback_years": 5.4,
           "formula": "I_west = DNI\u00b7cos(\u03b1)\u00b7cos(\u03b3-270\u00b0) + 0.5\u00b7DHI | E_PV = kWp \u00b7 GHI \u00b7 R_tilt \u00b7 PR \u00b7 (1 + \u03b1_bifacial)",
-          "inputs": "Lat 23.62\u00b0N \u00b7 West visor 3.1' + fins \u00b7 11\u00d7580W Bifacial @ 23.5\u00b0S \u00b7 PR=0.78 \u00b7 Albedo +14%",
+          "inputs": "Lat 23.62\u00b0N \u00b7 West visor 3.5' + fins \u00b7 11\u00d7580W Bifacial @ 23.5\u00b0S \u00b7 PR=0.78 \u00b7 Albedo +14%",
           "target": "\u2265 42% West solar rejection & \u2265 8,000 kWh/yr clean PV generation"
         },
         "thermal": {
           "status": "PASS",
-          "peak_load_kw": 18.98,
-          "baseline_box_kw": 49.73,
-          "ac_tonnage_tr": 5.4,
-          "baseline_box_tr": 14.14,
-          "cooling_reduction_pct": 61.8,
-          "monthly_ac_bill_baseline_bdt": 33940,
-          "monthly_ac_bill_net_bdt": 1640,
+          "peak_load_kw": 17.76,
+          "baseline_box_kw": 50.72,
+          "ac_tonnage_tr": 5.05,
+          "baseline_box_tr": 14.42,
+          "cooling_reduction_pct": 65.0,
+          "monthly_ac_bill_baseline_bdt": 34615,
+          "monthly_ac_bill_net_bdt": 1121,
           "breakdown_kw": {
-            "walls": 4.67,
-            "roof": 0.31,
-            "glazing_solar_and_cond": 10.72,
-            "internal_and_monsoon_latent": 3.28
+            "walls": 4.14,
+            "roof": 0.34,
+            "glazing_solar_and_cond": 9.55,
+            "internal_and_monsoon_latent": 3.74
           },
           "formula": "Q_cool = \u03a3(U\u00b7A\u00b7CLTD) + \u03a3(A_g\u00b7I_shaded\u00b7SHGC) + Q_latent(80% RH) | TR = Q_cool / 3,517 W",
-          "inputs": "Faridpur Peak 35.4\u00b0C -> 25.0\u00b0C \u00b7 West U=0.92 \u00b7 Roof U=0.42 (Solar-Wing shaded) \u00b7 Low-E SHGC=0.36",
+          "inputs": "Faridpur Peak 35.4\u00b0C -> 25.0\u00b0C \u00b7 West U=0.54 \u00b7 Roof U=0.42 (Solar-Wing shaded) \u00b7 Low-E SHGC=0.34",
           "target": "\u2265 38% cooling load reduction vs. unshaded brick box"
         },
         "ventilation": {
           "status": "PASS",
-          "ach_total": 11.9,
+          "ach_total": 10.4,
           "ach_baseline_box": 2.3,
-          "wind_flow_m3s": 1.78,
-          "stack_flow_m3s": 0.55,
-          "total_flow_m3s": 1.87,
+          "wind_flow_m3s": 1.71,
+          "stack_flow_m3s": 0.36,
+          "total_flow_m3s": 1.74,
           "local_breeze_ms": 2.16,
-          "pressure_coeff_delta": 1.02,
-          "stack_height_ft": 36.0,
+          "pressure_coeff_delta": 0.93,
+          "stack_height_ft": 34.5,
           "formula": "Q_w = C_d\u00b7A_eff(mesh 0.48)\u00b7v\u00b7\u221a(\u0394C_p) | Q_s = C_d\u00b7A_roof\u00b7\u221a(2gH\u00b7\u0394T/T) | ACH = 3600\u00b7\u221a(Q_w\u00b2+Q_s\u00b2)/V",
-          "inputs": "SSE Breeze 3.4 m/s (162\u00b0) \u00b7 Mesh Porosity 48% \u00b7 Corridor \u00d71.22 \u00b7 Stack H=36.0'",
+          "inputs": "SSE Breeze 3.4 m/s (162\u00b0) \u00b7 Mesh Porosity 48% \u00b7 Corridor \u00d71.22 \u00b7 Stack H=34.5'",
           "target": "\u2265 6.0 ACH passive tropical cross-ventilation comfort threshold (vs. 2.3 ACH box)"
         },
         "structural": {
           "status": "PASS",
-          "column_count": 14,
+          "column_count": 13,
           "parking_center_columns": 0,
-          "pool_water_tons": 14.1,
+          "pool_water_tons": 14.5,
           "seismic_zone": "Zone 2 (Z = 0.20, SMRF R = 8)",
           "seismic_period_s": 0.46,
           "seismic_cs": 0.056,
-          "seismic_base_shear_kn": 126.0,
-          "pool_deflection_mm": 6.03,
-          "pool_beam_size_in": "12\"\u00d724\"",
-          "pool_deflection_ratio": "L/718",
-          "pool_deflection_ratio_num": 718,
-          "old_10col_deflection_mm": 15.2,
-          "pool_deflection_reduction_pct": 60.3,
-          "cantilever_max_ft": 3.4,
-          "cantilever_deflection_mm": 0.55,
-          "cantilever_ratio": "L/1879",
-          "max_column_pu_kn": 567.0,
-          "max_column_pu_tons": 57.8,
+          "seismic_base_shear_kn": 124.0,
+          "pool_deflection_mm": 4.42,
+          "pool_beam_size_in": "12\"\u00d722\"",
+          "pool_deflection_ratio": "L/799",
+          "pool_deflection_ratio_num": 799,
+          "old_10col_deflection_mm": 17.7,
+          "pool_deflection_reduction_pct": 75.0,
+          "cantilever_max_ft": 3.8,
+          "cantilever_deflection_mm": 0.86,
+          "cantilever_ratio": "L/1346",
+          "max_column_pu_kn": 447.0,
+          "max_column_pu_tons": 45.5,
           "column_capacity_kn": 2484.0,
-          "column_utilization": 0.23,
+          "column_utilization": 0.18,
           "formula": "V = C_s\u00b7W (BNBC Zone 2) | \u0394_pool = \u03bb\u00b7(2.5/384)\u00b7wL\u2074/(E_c\u00b7I_e) \u2264 L/480 | P_u/(\u03c6P_n) \u2264 0.80",
-          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 14 cols (0 in parking) \u00b7 Pool 14.1T on 6-col Bay D-E",
+          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 13 cols (0 in parking) \u00b7 Pool 14.5T on 6-col Bay D-E",
           "target": "Pool \u0394 \u2264 L/480 (crack-proof) \u00b7 Cantilever \u0394 \u2264 L/240 \u00b7 Column P_u/\u03c6P_n \u2264 0.80"
         },
         "vehicles": {
           "status": "WARN",
           "verdict": "Tight side-by-side door gap under Strict BNBC width \u2014 fold mirrors or stagger nose-in by 3'-0\"",
           "clear_garage_width_ft": 16.33,
-          "clear_garage_depth_ft": 17.6,
+          "clear_garage_depth_ft": 17.8,
           "sliding_gate_ft": 18.5,
           "wicket_gate_ft": 3.5,
           "side_wall_gap_in": 14.0,
@@ -5738,32 +2846,32 @@
         },
         "boq": {
           "status": "PASS",
-          "concrete_m3": 112.8,
-          "rebar_tons": 12.4,
-          "formwork_premium_pct": 5.5,
-          "phase1_shallow_lakh": 49.0,
-          "phase1_piled_lakh": 60.5,
-          "phase2_lakh": 21.4,
-          "phase3_lakh": 28.4,
-          "total_shallow_lakh": 98.8,
-          "total_piled_lakh": 110.3,
+          "concrete_m3": 116.3,
+          "rebar_tons": 13.4,
+          "formwork_premium_pct": 2.5,
+          "phase1_shallow_lakh": 48.9,
+          "phase1_piled_lakh": 60.4,
+          "phase2_lakh": 22.5,
+          "phase3_lakh": 28.2,
+          "total_shallow_lakh": 99.6,
+          "total_piled_lakh": 111.1,
           "phase1_target_lakh": 50.0,
-          "phase1_variance_lakh": -1.0,
+          "phase1_variance_lakh": -1.1,
           "piling_contingency_lakh": 11.5,
           "formula": "Cost = \u03a3(A_struct \u00b7 R_rcc \u00b7 (1+p_form)) + \u03a3(A_fin \u00b7 R_fin) + Pool(\u09f311.5L) + Solar(\u09f36.4L) + Gates(\u09f33.2L)",
-          "inputs": "Faridpur 2026 rates \u00b7 Concrete 112.8 m\u00b3 \u00b7 Grade-500 Rebar 12.4 MT \u00b7 Formwork +5.5%",
+          "inputs": "Faridpur 2026 rates \u00b7 Concrete 116.3 m\u00b3 \u00b7 Grade-500 Rebar 13.4 MT \u00b7 Formwork +2.5%",
           "target": "Phase 1 \u2264 \u09f354 Lakh (Shallow Mat) + transparent +\u09f311.5L SPT Bored Pile contingency"
         }
       },
       "score": {
-        "overall": 90.7,
+        "overall": 90.5,
         "axes": {
-          "solar_shading": 89,
+          "solar_shading": 92,
           "thermal_ac": 98,
-          "airflow_ach": 98,
+          "airflow_ach": 92,
           "structural_safety": 98,
           "parking_kinematics": 68,
-          "outdoor_living": 83,
+          "outdoor_living": 86,
           "budget_discipline": 92
         }
       }
@@ -5771,128 +2879,59 @@
   },
   "comparison_matrix": [
     {
-      "key": "fluid_ribbons__pourashava",
-      "code": "A",
-      "name": "Fluid Solar Terraces",
+      "key": "pavilion_house__pourashava",
+      "code": "P",
+      "name": "The Pavilion House (v4.0)",
       "setback": "Pourashava",
-      "enclosed_sqft": 2385,
-      "balcony_sqft": 445,
-      "west_heat_red_pct": 59.4,
-      "ac_tonnage_tr": 5.6,
-      "ach": 6.6,
+      "enclosed_sqft": 2379,
+      "balcony_sqft": 510,
+      "west_heat_red_pct": 60.2,
+      "ac_tonnage_tr": 5.42,
+      "ach": 7.3,
       "pool_deflection": "L/807",
       "parking_gap_in": 40.3,
       "parking_status": "PASS",
-      "phase1_shallow_lakh": 55.5,
-      "total_shallow_lakh": 111.7,
-      "overall_score": 87.3
+      "phase1_shallow_lakh": 53.5,
+      "total_shallow_lakh": 108.5,
+      "overall_score": 89.6
     },
     {
-      "key": "fluid_ribbons__bnbc",
-      "code": "A",
-      "name": "Fluid Solar Terraces",
+      "key": "pavilion_house__bnbc",
+      "code": "P",
+      "name": "The Pavilion House (v4.0)",
       "setback": "Strict BNBC",
-      "enclosed_sqft": 2086,
-      "balcony_sqft": 374,
-      "west_heat_red_pct": 59.4,
-      "ac_tonnage_tr": 5.23,
-      "ach": 9.4,
+      "enclosed_sqft": 2082,
+      "balcony_sqft": 428,
+      "west_heat_red_pct": 60.2,
+      "ac_tonnage_tr": 5.05,
+      "ach": 10.4,
       "pool_deflection": "L/799",
       "parking_gap_in": 25.9,
       "parking_status": "WARN",
-      "phase1_shallow_lakh": 50.7,
-      "total_shallow_lakh": 102.4,
-      "overall_score": 88.4
-    },
-    {
-      "key": "cascading_terraces__pourashava",
-      "code": "B",
-      "name": "Cascading Wind-Scoop",
-      "setback": "Pourashava",
-      "enclosed_sqft": 2331,
-      "balcony_sqft": 520,
-      "west_heat_red_pct": 55.0,
-      "ac_tonnage_tr": 5.79,
-      "ach": 7.0,
-      "pool_deflection": "L/807",
-      "parking_gap_in": 40.3,
-      "parking_status": "PASS",
-      "phase1_shallow_lakh": 54.3,
-      "total_shallow_lakh": 109.2,
-      "overall_score": 88.3
-    },
-    {
-      "key": "cascading_terraces__bnbc",
-      "code": "B",
-      "name": "Cascading Wind-Scoop",
-      "setback": "Strict BNBC",
-      "enclosed_sqft": 2041,
-      "balcony_sqft": 437,
-      "west_heat_red_pct": 55.0,
-      "ac_tonnage_tr": 5.43,
-      "ach": 10.0,
-      "pool_deflection": "L/799",
-      "parking_gap_in": 25.9,
-      "parking_status": "WARN",
-      "phase1_shallow_lakh": 49.7,
-      "total_shallow_lakh": 100.2,
-      "overall_score": 89.0
-    },
-    {
-      "key": "split_pavilions__pourashava",
-      "code": "C",
-      "name": "Split Canyon Pavilions",
-      "setback": "Pourashava",
-      "enclosed_sqft": 2241,
-      "balcony_sqft": 470,
-      "west_heat_red_pct": 56.7,
-      "ac_tonnage_tr": 5.76,
-      "ach": 8.4,
-      "pool_deflection": "L/514",
-      "parking_gap_in": 40.3,
-      "parking_status": "PASS",
-      "phase1_shallow_lakh": 53.6,
-      "total_shallow_lakh": 107.7,
-      "overall_score": 87.6
-    },
-    {
-      "key": "split_pavilions__bnbc",
-      "code": "C",
-      "name": "Split Canyon Pavilions",
-      "setback": "Strict BNBC",
-      "enclosed_sqft": 1953,
-      "balcony_sqft": 395,
-      "west_heat_red_pct": 56.7,
-      "ac_tonnage_tr": 5.4,
-      "ach": 11.9,
-      "pool_deflection": "L/718",
-      "parking_gap_in": 25.9,
-      "parking_status": "WARN",
-      "phase1_shallow_lakh": 49.0,
-      "total_shallow_lakh": 98.8,
-      "overall_score": 90.7
+      "phase1_shallow_lakh": 48.9,
+      "total_shallow_lakh": 99.6,
+      "overall_score": 90.5
     }
   ],
   "changelog": [
+    {
+      "version": "v4.0",
+      "date": "2026-12-15",
+      "gate": "Gate 2 \u00b7 Complete From-Scratch Redesign: The Pavilion House",
+      "notes": [
+        "Scrapped all v3.0 impractical curved/split shapes and redesigned from scratch into The Pavilion House \u2014 authentic Singapore/SAOTA-grade contemporary tropical luxury architecture.",
+        "Engineered 100% buildable orthogonal interior rooms + 21-ft carved NE double-height Burma teak living loggia + knife-edge 3'-6\" to 4'-0\" cantilevered terraces + movable bi-fold timber louvers + double-skin terracotta West sun-shield.",
+        "Rebuilt 3D WebGL engine with real procedural PBR textures (board-formed concrete, Burma teak wood grain, terracotta jali, stone pavers, HDRI sky reflections, architectural window mullions, glowing furnished interiors, realistic palms).",
+        "Upgraded Home Page into an executive architectural showcase and added dedicated Architectural Render & Material Gallery page."
+      ]
+    },
     {
       "version": "v3.1",
       "date": "2026-12-15",
       "gate": "Gate 1+ \u00b7 Faridpur Bioclimatic & Site Research Atlas",
       "notes": [
         "Added dedicated Faridpur Site Research Atlas page with interactive Polar Solar & Wind/Kalbaishakhi Rose, 12-Month Climate + Wet-Bulb/Dew-Point Chart, and Givoni Comfort Strategy.",
-        "Integrated verified BNBC 2020 Faridpur extreme wind speed (202 km/h), wind-driven rain angles, Padma-Kumar 25m SPT soil/liquefaction profile, and Corolla Cross 1:8 flood-plinth ramp clearance math.",
-        "Added Rainwater Harvesting model (162,000+ L/yr), Faridpur Iron/Arsenic groundwater spec, 4-Wall Thermal Lag comparison, SREDA 100% Net Metering strategy, and 12-Point Science->Design Action Matrix."
-      ]
-    },
-    {
-      "version": "v3.0",
-      "date": "2026-12-15",
-      "gate": "Gate 1 \u2014 Sculptural Massing & Building-Science Studio",
-      "notes": [
-        "Archived all inconsistent v1/v2 boxy files; established Single-Source-of-Truth Python Physics Engine.",
-        "Engineered 3 radically non-boxy 3D morphologies (Fluid Solar Terraces, Cascading Wind-Scoop, Split Canyon Pavilions).",
-        "Added live Faridpur Pourashava vs. Strict BNBC 2020 setback comparison across all 6 disciplines.",
-        "Integrated interactive WebGL 3D orbit viewport with real Faridpur solar shadow scrubber, Structural X-Ray, S/SE wind streamlines, and synchronized 2D plans."
+        "Integrated verified BNBC 2020 Faridpur extreme wind speed (202 km/h), wind-driven rain angles, Padma-Kumar 25m SPT soil/liquefaction profile, and Corolla Cross 1:8 flood-plinth ramp clearance math."
       ]
     }
   ]

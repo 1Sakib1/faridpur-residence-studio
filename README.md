@@ -1,9 +1,10 @@
-# Faridpur Residence Studio (`v3.1`)
+# The Pavilion House · Faridpur Residence Studio (`v4.0`)
 
-**Science-Driven Parametric 3D Architecture, Faridpur Bioclimatic Research Atlas & Building-Physics Studio** for a 3.01-decimal (`24'-4" × 52'-0"/55'-8"`) North-facing plot in Chunaghata / Guhalakshmipur, Faridpur, Bangladesh (`23.618° N, 89.842° E`).
+**Complete From-Scratch Practical Tropical Luxury Redesign + Faridpur Bioclimatic Research Atlas + Interactive PBR 3D Studio** for a 3.01-decimal (`24'-4" × 52'-0"/55'-8"`) North-facing plot in Chunaghata / Guhalakshmipur, Faridpur, Bangladesh (`23.618° N, 89.842° E`).
 
-🌐 **Live Interactive 3D Studio:** [https://1Sakib1.github.io/faridpur-residence-studio/](https://1Sakib1.github.io/faridpur-residence-studio/)  
-🧭 **Direct Link · Dedicated Faridpur Site Research Atlas:** [https://1Sakib1.github.io/faridpur-residence-studio/?tab=research](https://1Sakib1.github.io/faridpur-residence-studio/?tab=research)
+🌐 **Live Studio Home Page:** [https://1Sakib1.github.io/faridpur-residence-studio/](https://1Sakib1.github.io/faridpur-residence-studio/)  
+📸 **Render & Material Reference Gallery:** [https://1Sakib1.github.io/faridpur-residence-studio/?tab=gallery](https://1Sakib1.github.io/faridpur-residence-studio/?tab=gallery)  
+🧭 **Faridpur Site Research Atlas:** [https://1Sakib1.github.io/faridpur-residence-studio/?tab=research](https://1Sakib1.github.io/faridpur-residence-studio/?tab=research)
 
 ---
 

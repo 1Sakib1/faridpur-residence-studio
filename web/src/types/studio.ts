@@ -1,8 +1,9 @@
-export type MorphologyId = 'fluid_ribbons' | 'cascading_terraces' | 'split_pavilions';
+export type MorphologyId = 'pavilion_house';
 export type SetbackId = 'pourashava' | 'bnbc';
 export type SeasonId = 'apr_peak' | 'jun_solstice' | 'sep_monsoon' | 'dec_winter';
 export type FloorSlice = 'all' | 'roof' | 'f2' | 'f1' | 'gf';
-export type StudioTab = 'research' | '3d' | 'plans' | 'science' | 'review';
+export type StudioTab = 'home' | 'gallery' | 'research' | '3d' | 'plans' | 'science' | 'review';
+export type CameraPreset = 'hero' | 'street' | 'loggia' | 'east' | 'west' | 'roof' | 'top';
 
 export interface SunSample {
   hour: number;
@@ -222,7 +223,7 @@ export interface DesignState {
 
 export interface MorphologyMeta {
   id: MorphologyId;
-  code: 'A' | 'B' | 'C';
+  code: string;
   name: string;
   tagline: string;
   anti_box_principle: string;

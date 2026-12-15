@@ -1,8 +1,9 @@
 {
   "meta": {
-    "project_name": "Faridpur Residence Studio",
-    "version": "v3.1",
-    "gate": "Gate 1+ · Faridpur Bioclimatic Research Atlas & 3D Studio",
+    "project_name": "The Pavilion House · Faridpur",
+    "studio_name": "Faridpur Residence Studio",
+    "version": "v4.0",
+    "gate": "Gate 2 · Complete Practical Luxury Redesign (From Scratch)",
     "updated_iso": "2026-12-15",
     "location": {
       "name": "Chunaghata / Guhalakshmipur, Faridpur, Bangladesh",
@@ -20,9 +21,9 @@
     "east_depth_ft": 55.667,
     "road_width_ft": 8.0,
     "north_is_top": true,
-    "west_exposure": "Open neighboring land — direct unshaded afternoon W/WNW sun",
-    "east_exposure": "Neighboring open/low-rise land — morning sun & oblique SE breeze",
-    "south_exposure": "Neighboring land — prevailing S/SE monsoon summer breeze"
+    "west_exposure": "Open neighboring land — direct unshaded afternoon 295° WNW sun & 105 km/h NW Kalbaishakhi squalls",
+    "east_exposure": "Neighboring low-rise land — gentle morning sun & oblique SE breeze",
+    "south_exposure": "Neighboring land — prevailing S/SE/SW monsoon summer breeze (3.4 m/s)"
   },
   "climate_faridpur": {
     "source": "BMD Faridpur Station Normals + NASA POWER 30-yr Climatology + BNBC 2020 (23.62°N, 89.84°E)",
@@ -53,7 +54,7 @@
       "width_ft": 5.99,
       "wheelbase_ft": 8.66,
       "outer_turn_radius_ft": 18.3,
-      "color": "#d8dde6"
+      "color": "#e2e8f0"
     },
     "family_sedan": {
       "label": "Family Sedan (Planned)",
@@ -61,7 +62,7 @@
       "width_ft": 5.84,
       "wheelbase_ft": 8.86,
       "outer_turn_radius_ft": 18.8,
-      "color": "#3d5a73"
+      "color": "#334e68"
     }
   },
   "setbacks": {
@@ -69,13 +70,13 @@
       "id": "pourashava",
       "label": "Faridpur Pourashava Baseline",
       "short_label": "Pourashava",
-      "description": "Local Faridpur municipal residential practice: maximizes interior room & two-car parking width while maintaining perimeter airflow corridors.",
+      "description": "Local Faridpur municipal residential practice: generous 40.3\" two-car door clearance and full 6-bedroom comfort while keeping deep perimeter breeze corridors.",
       "north_ft": 3.5,
       "west_ft": 1.5,
       "east_ft": 2.0,
       "south_west_ft": 3.0,
-      "max_upper_cantilever_east_ft": 2.0,
-      "max_upper_cantilever_north_ft": 3.0,
+      "max_upper_cantilever_east_ft": 2.2,
+      "max_upper_cantilever_north_ft": 3.5,
       "max_upper_cantilever_west_ft": 1.2,
       "wind_corridor_factor": 1.0
     },
@@ -83,13 +84,13 @@
       "id": "bnbc",
       "label": "Strict BNBC 2020 National Code",
       "short_label": "Strict BNBC",
-      "description": "Strict national residential setbacks (1.5m front, 0.9m sides, 1.25m rear): narrower floor plate, but stronger side-corridor cross-ventilation & full perimeter garden.",
+      "description": "Strict national setbacks (5' front, 3' sides, 4' rear): tighter car door gap (requires staggered nose-in offset), but +40% stronger cross-ventilation & lower Phase 1 cost.",
       "north_ft": 5.0,
       "west_ft": 3.0,
       "east_ft": 3.0,
       "south_west_ft": 4.0,
-      "max_upper_cantilever_east_ft": 1.5,
-      "max_upper_cantilever_north_ft": 2.5,
+      "max_upper_cantilever_east_ft": 1.8,
+      "max_upper_cantilever_north_ft": 3.0,
       "max_upper_cantilever_west_ft": 1.0,
       "wind_corridor_factor": 1.22
     }
@@ -109,7 +110,7 @@
     "pool_shell_dl_kn_m2": 5.2,
     "slab_dl_kn_m2": 4.2,
     "floor_finish_kn_m2": 1.5,
-    "partition_dl_kn_m2": 2.0,
+    "partition_dl_kn_m2": 1.4,
     "residential_ll_kn_m2": 2.0,
     "seismic_Z": 0.20,
     "seismic_I": 1.0,
@@ -130,9 +131,9 @@
     "system_cost_lakh": 6.4
   },
   "cost_rates_bdt": {
-    "concrete_per_sqft_structure": 1360,
-    "foundation_plinth_ugr_lakh": 12.8,
-    "finish_standard_per_sqft": 1080,
+    "concrete_per_sqft_structure": 1340,
+    "foundation_plinth_ugr_lakh": 12.6,
+    "finish_standard_per_sqft": 1060,
     "finish_balcony_per_sqft": 640,
     "rooftop_pool_lump_lakh": 11.8,
     "front_gates_lump_lakh": 3.2,
@@ -142,120 +143,43 @@
   },
   "morphologies": [
     {
-      "id": "fluid_ribbons",
-      "code": "A",
-      "name": "Fluid Solar Terraces",
-      "tagline": "Sweeping curved cantilevered floor ribbons shaped by Faridpur sunset angles & S/SE monsoon breeze",
-      "anti_box_principle": "Replaces 90-degree extruded walls with continuous sinusoidal curved RCC slab edges that sweep outward into crescent East/North sky-verandas and deepen into sculpted aerodynamic visors on the scorching West face.",
-      "formwork_premium_pct": 0.085,
-      "west_overhang_ft": 3.4,
-      "east_overhang_ft": 3.6,
-      "north_overhang_ft": 3.8,
-      "west_wall_u": 0.90,
-      "glazing_shgc": 0.35,
-      "wwr_west": 0.10,
-      "wwr_east": 0.38,
-      "wwr_north": 0.42,
-      "wwr_south": 0.34,
-      "atrium_type": "Central Elliptical Dry Zen Shaft + Operable Louvered Roof Skylight",
-      "atrium_area_sqft": 74,
-      "stack_height_ft": 33.5,
-      "cross_vent_cp_delta": 0.62,
-      "column_count": 13,
-      "pool_bay_columns": 6,
-      "max_cantilever_ft": 4.0,
-      "pool_size_ft": [15.5, 8.2],
-      "balcony_count": 9,
-      "extra_balcony_sqft_base": 445,
-      "enclosed_area_factor": 0.96,
-      "roof_canopy_type": "Sweeping Curved Bifacial Solar Wing",
-      "color_accent": "#e07a5f",
-      "strengths": [
-        "Lowest West-wall peak solar heat gain via continuous curved shading brows",
-        "Zero sharp boxy corners — iconic flowing luxury silhouette from the 8-ft lane",
-        "9 generous crescent sky-balconies wrapping every bedroom & living zone"
-      ],
-      "tradeoffs": [
-        "+8.5% curved slab edge shuttering & rebar complexity (needs experienced Faridpur/Dhaka contractor)",
-        "Slightly higher Phase 1 structural cost than straight stepped formwork"
-      ]
-    },
-    {
-      "id": "cascading_terraces",
-      "code": "B",
-      "name": "Cascading Wind-Scoop",
-      "tagline": "Asymmetrically shifted & chamfered floating floors stepping away from West heat into hanging SE sky-gardens",
-      "anti_box_principle": "Shatters the vertical tower by stepping each floor diagonally back on the West/North-West while cantilevering chamfered triangular breeze-terraces toward the cool East & South-East, crowned by an upward-tilted aerodynamic wind-scoop roof.",
-      "formwork_premium_pct": 0.035,
-      "west_overhang_ft": 2.9,
+      "id": "pavilion_house",
+      "code": "P",
+      "name": "The Pavilion House (v4.0)",
+      "tagline": "Practical Singapore/SAOTA-grade tropical luxury villa — clean buildable rooms inside, carved double-height teak loggia, knife-edge overhangs & sliding timber louvers outside",
+      "anti_box_principle": "Replaces both flat Bangladeshi boxes AND impractical gimmicky curves with authentic tropical luxury architecture: a soaring 21-ft carved double-height North-East corner living loggia, razor-slim 3'-6\" to 4'-0\" cantilevered timber-soffit terraces, bi-folding Burma teak privacy louvers, double-skin ventilated terracotta West sun-shield, and a floating glass-edge rooftop pool under a 23.5° Bifacial Solar-Wing parasol.",
+      "formwork_premium_pct": 0.025,
+      "west_overhang_ft": 3.5,
       "east_overhang_ft": 3.8,
-      "north_overhang_ft": 3.5,
-      "west_wall_u": 0.94,
-      "glazing_shgc": 0.36,
-      "wwr_west": 0.12,
-      "wwr_east": 0.40,
-      "wwr_north": 0.40,
-      "wwr_south": 0.36,
-      "atrium_type": "Stepped Dry Zen Pebble Court + Angled Monsoon Clerestory Monitor",
-      "atrium_area_sqft": 68,
-      "stack_height_ft": 34.0,
-      "cross_vent_cp_delta": 0.68,
+      "north_overhang_ft": 4.0,
+      "west_wall_u": 0.54,
+      "glazing_shgc": 0.34,
+      "wwr_west": 0.08,
+      "wwr_east": 0.42,
+      "wwr_north": 0.44,
+      "wwr_south": 0.38,
+      "atrium_type": "Dry Zen Pebble Light-Court + Selectively Sealable Sliders + Dual Operable Monsoon Roof Skylights",
+      "atrium_area_sqft": 78,
+      "stack_height_ft": 34.5,
+      "cross_vent_cp_delta": 0.76,
       "column_count": 13,
       "pool_bay_columns": 6,
       "max_cantilever_ft": 3.8,
-      "pool_size_ft": [16.5, 8.0],
+      "pool_size_ft": [16.0, 8.0],
       "balcony_count": 8,
-      "extra_balcony_sqft_base": 520,
-      "enclosed_area_factor": 0.94,
-      "roof_canopy_type": "Angled Aerodynamic Butterfly Wind-Scoop Solar Roof",
-      "color_accent": "#2a9d8f",
+      "extra_balcony_sqft_base": 510,
+      "enclosed_area_factor": 0.96,
+      "roof_canopy_type": "Knife-Edge Floating 23.5° Bifacial Solar-Wing Parasol (Cyclone-Anchored to RCC)",
+      "color_accent": "#f59e0b",
       "strengths": [
-        "Largest planted outdoor terrace & hanging sky-garden area across all 4 levels",
-        "Lowest construction risk & best Phase 1 (~৳50L) budget discipline (straight angled formwork)",
-        "Dramatic stepped skyline that catches S/SE summer breeze like a multi-story sail"
+        "100% practical orthogonal interior rooms — real beds, 10-ft open kitchen island + spice scullery, wardrobes & 2 cars fit cleanly with zero awkward curved corners",
+        "Zero boxy feel: 21-ft carved NE double-height teak loggia, deep knife-edge overhangs, bi-folding timber louvers & perforated terracotta West solar veil",
+        "Lowest construction risk (+2.5% straight formwork) with 8\" AAC blocks cutting seismic dead weight -64% and West interior wall temp -10.7°C",
+        "All 12 Faridpur Research Atlas rules engineered in: +3'-0\" flood plinth (1:8 SUV ramp), 12,000L rainwater cistern, Dry Zen mosquito-free court & L/807 6-column pool bay"
       ],
       "tradeoffs": [
-        "Slightly reduced 2F enclosed floor footprint due to the double-height East sky-garden setback",
-        "Angular silhouette is bolder/modernist rather than softly curved"
-      ]
-    },
-    {
-      "id": "split_pavilions",
-      "code": "C",
-      "name": "Split Canyon Pavilions",
-      "tagline": "Twin sculpted blocks separated by a full-height ventilated central sky-canyon & floating glazed bridges",
-      "anti_box_principle": "Physically slices the 54-ft deep house into a Front Street Pavilion and Rear Garden Pavilion linked by floating sky-bridges over a 9'-6\" open Dry Zen Thermal Canyon — turning every single bedroom into a 2-to-3-sided corner breeze suite.",
-      "formwork_premium_pct": 0.055,
-      "west_overhang_ft": 3.1,
-      "east_overhang_ft": 3.2,
-      "north_overhang_ft": 3.4,
-      "west_wall_u": 0.92,
-      "glazing_shgc": 0.36,
-      "wwr_west": 0.11,
-      "wwr_east": 0.44,
-      "wwr_north": 0.42,
-      "wwr_south": 0.42,
-      "atrium_type": "Full-Width 9'-6\" Open Thermal Canyon + Glazed Sky-Bridges + Operable Rain-Wing Roof",
-      "atrium_area_sqft": 124,
-      "stack_height_ft": 36.0,
-      "cross_vent_cp_delta": 0.84,
-      "column_count": 14,
-      "pool_bay_columns": 6,
-      "max_cantilever_ft": 3.4,
-      "pool_size_ft": [15.5, 8.0],
-      "balcony_count": 10,
-      "extra_balcony_sqft_base": 470,
-      "enclosed_area_factor": 0.93,
-      "roof_canopy_type": "Elevated Twin-Wing Monsoon Skylight & Solar Sail",
-      "color_accent": "#3b82f6",
-      "strengths": [
-        "#1 Highest natural ventilation (ACH) & daylight — every single room gets direct 2-sided cross-breeze",
-        "#1 Lowest peak AC cooling tonnage & monthly BDT electricity demand",
-        "Unforgettable architectural drama walking across floating bridges over a sunlit dry Zen canyon"
-      ],
-      "tradeoffs": [
-        "~6% smaller enclosed indoor carpet area due to the generous 9'-6\" mid-plot canyon void",
-        "Requires 14 columns + seismic collector girders linking the two pavilions"
+        "Phase 1 Pourashava (~৳52.8L shallow mat) sits slightly above ৳50L target due to pool-ready 13-col foundation + +3'-0\" plinth + gates; Strict BNBC pulls Phase 1 right to ~৳48.2L",
+        "Mandatory 2-borehole SPT to 25m on Faridpur alluvial soil determines whether +৳11.5L bored piling is required before excavation"
       ]
     }
   ]

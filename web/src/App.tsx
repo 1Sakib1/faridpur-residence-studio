@@ -4,24 +4,28 @@ import {
   Box,
   Compass,
   FlaskConical,
+  Home,
+  Image as ImageIcon,
   LayoutGrid,
   MessageSquarePlus,
   ShieldAlert,
-  SlidersHorizontal,
 } from 'lucide-react';
 import studioJson from './data/studio_data.json';
 import {
+  CameraPreset,
   MorphologyId,
   ResearchAtlasData,
   SetbackId,
   StudioPayload,
   StudioTab,
 } from './types/studio';
+import { HomePage } from './components/HomePage';
+import { PhotoGallery } from './components/PhotoGallery';
+import { ResearchAtlas } from './components/ResearchAtlas';
 import { Viewport3D } from './components/Viewport3D';
 import { Plans2D } from './components/Plans2D';
 import { ScienceAudit } from './components/ScienceAudit';
 import { FeedbackWorkflow } from './components/FeedbackWorkflow';
-import { ResearchAtlas } from './components/ResearchAtlas';
 
 const DATA = studioJson as unknown as StudioPayload;
 
@@ -35,45 +39,79 @@ function getInitialParam<T extends string>(key: string, allowed: readonly T[], f
   return fallback;
 }
 
+function getShotParams(): { shot: CameraPreset | null; hour: number | undefined } {
+  try {
+    const p = new URLSearchParams(window.location.search);
+    const s = p.get('shot') as CameraPreset | null;
+    const allowed: CameraPreset[] = ['hero', 'street', 'loggia', 'east', 'west', 'roof', 'top'];
+    const hRaw = p.get('hour');
+    const hour = hRaw ? parseFloat(hRaw) : undefined;
+    if (s && allowed.includes(s)) return { shot: s, hour: Number.isFinite(hour) ? hour : undefined };
+  } catch {
+    // ignore
+  }
+  return { shot: null, hour: undefined };
+}
+
 export function App() {
-  const [morphId, setMorphId] = useState<MorphologyId>(() =>
-    getInitialParam('opt', ['fluid_ribbons', 'cascading_terraces', 'split_pavilions'] as const, 'fluid_ribbons')
-  );
+  const morphId: MorphologyId = 'pavilion_house';
   const [setbackId, setSetbackId] = useState<SetbackId>(() =>
     getInitialParam('sb', ['pourashava', 'bnbc'] as const, 'pourashava')
   );
   const [usePiling, setUsePiling] = useState<boolean>(false);
   const [tab, setTab] = useState<StudioTab>(() =>
-    getInitialParam('tab', ['research', '3d', 'plans', 'science', 'review'] as const, '3d')
+    getInitialParam('tab', ['home', 'gallery', 'research', '3d', 'plans', 'science', 'review'] as const, 'home')
   );
+  const [activeCam, setActiveCam] = useState<CameraPreset>('hero');
   const [pinnedRules, setPinnedRules] = useState<ResearchAtlasData['design_rules']>([]);
 
-  const togglePinRule = (rule: ResearchAtlasData['design_rules'][number]) => {
-    setPinnedRules((prev) =>
-      prev.some((r) => r.id === rule.id)
-        ? prev.filter((r) => r.id !== rule.id)
-        : [...prev, rule]
-    );
-  };
+  const { shot: cleanShotCam, hour: cleanShotHour } = getShotParams();
 
   const stateKey = `${morphId}__${setbackId}`;
   const activeState = DATA.states[stateKey];
-  const activeMorph = DATA.morphologies.find((m) => m.id === morphId)!;
+  const activeMorph = DATA.morphologies[0];
+
+  // Clean UI-free high-res ArchViz capture mode for building Geometry-Locked Gallery renders
+  if (cleanShotCam) {
+    return (
+      <Viewport3D
+        state={activeState}
+        morphology={activeMorph}
+        sunPaths={DATA.sun_paths}
+        usePiling={usePiling}
+        initialCam={cleanShotCam}
+        initialHour={cleanShotHour}
+        cleanShotMode
+      />
+    );
+  }
+
+  const togglePinRule = (rule: ResearchAtlasData['design_rules'][number]) => {
+    setPinnedRules((prev) =>
+      prev.some((r) => r.id === rule.id) ? prev.filter((r) => r.id !== rule.id) : [...prev, rule]
+    );
+  };
+
+  const navigate = (nextTab: StudioTab, cam?: CameraPreset) => {
+    if (cam) setActiveCam(cam);
+    setTab(nextTab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <div className="min-h-screen bg-[#090d13] text-slate-100">
-      {/* Top Executive Engineering Header */}
+    <div className="min-h-screen bg-[#080c12] text-slate-100">
+      {/* Streamlined Executive Architectural Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0b1018]/95 backdrop-blur-md">
         <div className="mx-auto max-w-[1440px] px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Brand & Version */}
-            <div className="flex items-center gap-3">
+            {/* Brand Title */}
+            <button onClick={() => navigate('home')} className="flex items-center gap-3 text-left group">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 shadow-lg shadow-amber-500/20">
                 <Compass className="h-5 w-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-base font-extrabold tracking-tight text-white">
+                  <h1 className="text-base font-extrabold tracking-tight text-white group-hover:text-amber-300 transition">
                     {DATA.meta.project_name}
                   </h1>
                   <span className="rounded-md bg-amber-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-300">
@@ -81,15 +119,15 @@ export function App() {
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-400">
-                  {DATA.meta.location.name} · 3.01 Decimals (24&apos;-4&quot; × 52&apos;/55&apos;-8&quot;) · {DATA.meta.gate}
+                  {DATA.meta.location.name} · 3.01 Decimals · 6 Beds · 2 Cars · Rooftop Pool · 6.38 kW Solar
                 </p>
               </div>
-            </div>
+            </button>
 
-            {/* Global Controls: Setback Baseline & Soil Foundation Mode */}
+            {/* Global Engineering Baselines: Setback & Foundation Soil */}
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center rounded-xl border border-slate-700/80 bg-slate-900/90 p-1">
-                <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">
+                <span className="hidden px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 sm:inline">
                   Setback
                 </span>
                 {(['pourashava', 'bnbc'] as SetbackId[]).map((sb) => (
@@ -122,79 +160,58 @@ export function App() {
             </div>
           </div>
 
-          {/* Second Row: 3 Non-Boxy Morphology Cards + Main Studio Tabs */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            {/* Morphology Switcher (Solves "I am confused" visually in 1 click!) */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 hidden items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 md:inline-flex">
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                Compare 3 Forms:
-              </span>
-              {DATA.morphologies.map((m) => {
-                const st = DATA.states[`${m.id}__${setbackId}`];
-                const active = m.id === morphId;
-                return (
-                  <button
-                    key={m.id}
-                    onClick={() => setMorphId(m.id)}
-                    className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 text-left transition ${
-                      active
-                        ? 'border-amber-400/80 bg-slate-800/95 text-white shadow-md'
-                        : 'border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-600 hover:text-slate-200'
-                    }`}
-                  >
-                    <span
-                      className="flex h-5 w-5 items-center justify-center rounded-md text-[11px] font-extrabold text-slate-950"
-                      style={{ backgroundColor: m.color_accent }}
-                    >
-                      {m.code}
-                    </span>
-                    <div>
-                      <div className="text-xs font-bold leading-tight">{m.name}</div>
-                      <div className="font-mono text-[10px] text-slate-400">
-                        Score {st.score.overall} · {st.physics.ventilation.ach_total} ACH
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* 5 Studio Workspace Tabs (Dedicated Faridpur Research Atlas Page!) */}
-            <nav className="flex flex-wrap gap-1 rounded-xl border border-slate-800 bg-slate-950/80 p-1">
-              {(
-                [
-                  ['research', 'Site Research Atlas', BookOpen],
-                  ['3d', '3D Model Studio', Box],
-                  ['plans', '2D Plans & Parking', LayoutGrid],
-                  ['science', 'Science & Math Audit', FlaskConical],
-                  ['review', pinnedRules.length > 0 ? `Assess & Refine (${pinnedRules.length})` : 'Assess & Refine', MessageSquarePlus],
-                ] as [StudioTab, string, React.FC<{ className?: string }>][]
-              ).map(([id, label, Icon]) => (
+          {/* Primary Navigation Bar */}
+          <nav className="mt-3 flex flex-wrap gap-1 rounded-xl border border-slate-800 bg-slate-950/85 p-1">
+            {(
+              [
+                ['home', 'Home', Home],
+                ['gallery', 'Render & Photo Gallery', ImageIcon],
+                ['research', 'Site Research Atlas', BookOpen],
+                ['3d', 'Interactive 3D Studio', Box],
+                ['plans', '2D Plans & Parking', LayoutGrid],
+                ['science', 'Science & BOQ Audit', FlaskConical],
+                ['review', pinnedRules.length > 0 ? `Assess & Refine (${pinnedRules.length})` : 'Assess & Refine', MessageSquarePlus],
+              ] as [StudioTab, string, React.FC<{ className?: string }>][]
+            ).map(([id, label, Icon]) => {
+              const active = tab === id;
+              const highlight = id === 'gallery' || id === 'research';
+              return (
                 <button
                   key={id}
-                  onClick={() => setTab(id)}
+                  onClick={() => navigate(id)}
                   className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                    tab === id
-                      ? id === 'research'
-                        ? 'bg-amber-400 text-slate-950 shadow'
-                        : 'bg-slate-100 text-slate-950 shadow'
-                      : id === 'research'
-                      ? 'text-amber-300 hover:bg-amber-500/15 hover:text-amber-200'
+                    active
+                      ? 'bg-amber-400 text-slate-950 shadow'
+                      : highlight
+                      ? 'text-amber-200/90 hover:bg-amber-500/15 hover:text-amber-100'
                       : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
                   {label}
                 </button>
-              ))}
-            </nav>
-          </div>
+              );
+            })}
+          </nav>
         </div>
       </header>
 
-      {/* Active Stage Workspace */}
+      {/* Main Content Workspace */}
       <main className="mx-auto max-w-[1440px] px-4 py-5">
+        {tab === 'home' && (
+          <HomePage
+            data={DATA}
+            state={activeState}
+            morphology={activeMorph}
+            usePiling={usePiling}
+            onNavigate={navigate}
+          />
+        )}
+
+        {tab === 'gallery' && (
+          <PhotoGallery onOpenIn3D={(preset) => navigate('3d', preset)} />
+        )}
+
         {tab === 'research' && (
           <ResearchAtlas
             atlas={DATA.research_atlas}
@@ -202,7 +219,7 @@ export function App() {
             annualSavingsBdt={activeState.physics.solar.annual_savings_bdt}
             pinnedRuleIds={pinnedRules.map((r) => r.id)}
             onPinRule={togglePinRule}
-            onJumpTo3D={() => setTab('3d')}
+            onJumpTo3D={() => navigate('3d', 'hero')}
           />
         )}
 
@@ -212,6 +229,7 @@ export function App() {
             morphology={activeMorph}
             sunPaths={DATA.sun_paths}
             usePiling={usePiling}
+            initialCam={activeCam}
           />
         )}
 
@@ -225,10 +243,7 @@ export function App() {
             state={activeState}
             morphology={activeMorph}
             usePiling={usePiling}
-            onSelectState={(mId, sbId) => {
-              setMorphId(mId);
-              setSetbackId(sbId);
-            }}
+            onSelectState={(_mId, sbId) => setSetbackId(sbId)}
           />
         )}
 
@@ -245,14 +260,13 @@ export function App() {
         )}
       </main>
 
-      {/* Clean Engineering Footer */}
-      <footer className="mt-8 border-t border-slate-800/80 bg-[#0b1018] py-4 text-center text-[11px] text-slate-500">
-        <div className="mx-auto max-w-[1440px] px-4 flex flex-wrap items-center justify-between gap-2">
+      <footer className="mt-8 border-t border-slate-800/80 bg-[#0b1018] py-4 text-[11px] text-slate-500">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4">
           <span>
-            Faridpur Residence Studio ({DATA.meta.version}) · Single Source of Truth: <code className="text-slate-400">spec/design_spec.json</code> → <code className="text-slate-400">engine/physics_engine.py</code>
+            {DATA.meta.project_name} ({DATA.meta.version}) · Single Source of Truth: <code className="text-slate-400">spec/design_spec.json</code> → <code className="text-slate-400">engine/physics_engine.py</code>
           </span>
           <span>
-            Preliminary architectural &amp; building-science engineering · Final structural execution requires licensed BNBC/BUET structural stamp &amp; SPT soil test.
+            Preliminary bioclimatic &amp; architectural engineering · Final structural execution requires licensed BNBC/BUET stamp &amp; 25m SPT soil test.
           </span>
         </div>
       </footer>
