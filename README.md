@@ -1,10 +1,11 @@
-# The Pavilion House · Faridpur Residence Studio (`v4.0`)
+# Terracotta Courtyard Villa · Faridpur Architecture Studio (`v5.0`)
 
-**Complete From-Scratch Practical Tropical Luxury Redesign + Faridpur Bioclimatic Research Atlas + Interactive PBR 3D Studio** for a 3.01-decimal (`24'-4" × 52'-0"/55'-8"`) North-facing plot in Chunaghata / Guhalakshmipur, Faridpur, Bangladesh (`23.618° N, 89.842° E`).
+**Realistic, Achievable Bangladeshi Tropical Modernism + 8 Cohesive Hyper-Realistic Photographs + Faridpur Site Research Atlas + Interactive PBR 3D Studio** for a 3.01-decimal (`24'-4" × 52'-0"/55'-8"`) North-facing plot in Chunaghata / Guhalakshmipur, Faridpur, Bangladesh (`23.618° N, 89.842° E`).
 
 🌐 **Live Studio Home Page:** [https://1Sakib1.github.io/faridpur-residence-studio/](https://1Sakib1.github.io/faridpur-residence-studio/)  
-📸 **Render & Material Reference Gallery:** [https://1Sakib1.github.io/faridpur-residence-studio/?tab=gallery](https://1Sakib1.github.io/faridpur-residence-studio/?tab=gallery)  
-🧭 **Faridpur Site Research Atlas:** [https://1Sakib1.github.io/faridpur-residence-studio/?tab=research](https://1Sakib1.github.io/faridpur-residence-studio/?tab=research)
+📸 **8-Photo Hyper-Realistic Gallery:** [https://1Sakib1.github.io/faridpur-residence-studio/?tab=gallery](https://1Sakib1.github.io/faridpur-residence-studio/?tab=gallery)  
+🧭 **Faridpur Site Research Atlas:** [https://1Sakib1.github.io/faridpur-residence-studio/?tab=research](https://1Sakib1.github.io/faridpur-residence-studio/?tab=research)  
+🛣️ **3D Studio · Connecting Main Road View:** [https://1Sakib1.github.io/faridpur-residence-studio/?tab=3d&cam=mainroad](https://1Sakib1.github.io/faridpur-residence-studio/?tab=3d&cam=mainroad)
 
 ---
 

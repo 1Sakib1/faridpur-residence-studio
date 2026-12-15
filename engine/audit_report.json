@@ -1,38 +1,38 @@
 {
   "comparison_matrix": [
     {
-      "key": "pavilion_house__pourashava",
-      "code": "P",
-      "name": "The Pavilion House (v4.0)",
+      "key": "terracotta_villa__pourashava",
+      "code": "V5",
+      "name": "Terracotta Courtyard Villa (v5.0)",
       "setback": "Pourashava",
-      "enclosed_sqft": 2379,
-      "balcony_sqft": 510,
-      "west_heat_red_pct": 60.2,
-      "ac_tonnage_tr": 5.42,
-      "ach": 7.3,
+      "enclosed_sqft": 2381,
+      "balcony_sqft": 485,
+      "west_heat_red_pct": 57.6,
+      "ac_tonnage_tr": 4.68,
+      "ach": 7.2,
       "pool_deflection": "L/807",
       "parking_gap_in": 40.3,
       "parking_status": "PASS",
-      "phase1_shallow_lakh": 53.5,
-      "total_shallow_lakh": 108.5,
-      "overall_score": 89.6
+      "phase1_shallow_lakh": 51.7,
+      "total_shallow_lakh": 106.3,
+      "overall_score": 89.7
     },
     {
-      "key": "pavilion_house__bnbc",
-      "code": "P",
-      "name": "The Pavilion House (v4.0)",
+      "key": "terracotta_villa__bnbc",
+      "code": "V5",
+      "name": "Terracotta Courtyard Villa (v5.0)",
       "setback": "Strict BNBC",
-      "enclosed_sqft": 2082,
-      "balcony_sqft": 428,
-      "west_heat_red_pct": 60.2,
-      "ac_tonnage_tr": 5.05,
-      "ach": 10.4,
+      "enclosed_sqft": 2084,
+      "balcony_sqft": 407,
+      "west_heat_red_pct": 57.6,
+      "ac_tonnage_tr": 4.34,
+      "ach": 10.3,
       "pool_deflection": "L/799",
       "parking_gap_in": 25.9,
       "parking_status": "WARN",
-      "phase1_shallow_lakh": 48.9,
-      "total_shallow_lakh": 99.6,
-      "overall_score": 90.5
+      "phase1_shallow_lakh": 47.4,
+      "total_shallow_lakh": 97.9,
+      "overall_score": 89.9
     }
   ]
 }

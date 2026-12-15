@@ -2,9 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
+  AlertTriangle,
   Camera,
   CheckCircle2,
-  AlertTriangle,
   DoorOpen,
   Layers,
   Pause,
@@ -22,7 +22,7 @@ import {
   SeasonId,
   SeasonSunPath,
 } from '../types/studio';
-import { buildPavilionHouse, BuiltPavilionHandles, PLINTH_Y } from '../three/buildPavilionHouse';
+import { buildTerracottaVilla, BuiltVillaHandles, PLINTH_Y } from '../three/buildTerracottaVilla';
 import { createTropicalEnvMap } from '../three/textures';
 
 interface Viewport3DProps {
@@ -31,21 +31,19 @@ interface Viewport3DProps {
   sunPaths: Record<SeasonId, SeasonSunPath>;
   usePiling: boolean;
   initialCam?: CameraPreset;
-  cleanShotMode?: boolean;
-  initialHour?: number;
 }
 
 export const CAMERA_PRESETS: Record<
   CameraPreset,
   { label: string; pos: [number, number, number]; target: [number, number, number] }
 > = {
-  hero: { label: '3/4 Hero Street', pos: [52, 32, -84], target: [0, 21, 0] },
-  street: { label: "8' Lane Eye-Level", pos: [18, 10.5, -66], target: [0, 17, 0] },
-  loggia: { label: "21' Teak Loggia", pos: [28, 22, -40], target: [3, 21, -14] },
-  east: { label: 'East Balconies', pos: [76, 30, 8], target: [0, 21, 2] },
-  west: { label: 'West Terracotta Veil', pos: [-74, 28, -14], target: [0, 21, 2] },
-  roof: { label: 'Rooftop Pool & Solar', pos: [42, 62, 52], target: [0, 36, 6] },
-  top: { label: 'Aerial Top Plan', pos: [0.1, 108, 0.1], target: [0, 0, 0] },
+  hero: { label: '3/4 Hero Street', pos: [52, 32, -82], target: [0, 21, 0] },
+  mainroad: { label: 'Main Road → 8\' Lane', pos: [-96, 48, -86], target: [-18, 12, 6] },
+  street: { label: "Bi-Fold Gate Eye-Level", pos: [14, 10, -58], target: [0, 14, -4] },
+  east: { label: 'East Balconies', pos: [74, 30, 10], target: [0, 21, 2] },
+  west: { label: 'West Brick Jali', pos: [-74, 28, -12], target: [0, 21, 2] },
+  roof: { label: 'Roof Pool, OHT & Solar', pos: [44, 64, 52], target: [0, 36, 6] },
+  top: { label: 'Site + Main Road Plan', pos: [-22, 145, 0.1], target: [-22, 0, 2] },
 };
 
 function interpolateSun(season: SeasonSunPath, hour: number) {
@@ -82,11 +80,9 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   sunPaths,
   usePiling,
   initialCam = 'hero',
-  cleanShotMode = false,
-  initialHour,
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const handlesRef = useRef<BuiltPavilionHandles | null>(null);
+  const handlesRef = useRef<BuiltVillaHandles | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
   const sunLightRef = useRef<THREE.DirectionalLight | null>(null);
@@ -95,7 +91,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   const sceneRef = useRef<THREE.Scene | null>(null);
 
   const [seasonId, setSeasonId] = useState<SeasonId>('apr_peak');
-  const [hour, setHour] = useState<number>(initialHour ?? 9.5);
+  const [hour, setHour] = useState<number>(15.25);
   const [isPlayingSun, setIsPlayingSun] = useState<boolean>(false);
   const [floorSlice, setFloorSlice] = useState<FloorSlice>('all');
   const [xray, setXray] = useState<boolean>(false);
@@ -130,21 +126,20 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     return () => window.clearInterval(id);
   }, [isPlayingSun]);
 
-  // Initialize Three.js WebGL Scene ONCE with Procedural Tropical HDRI Reflections
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x88b4d8);
-    scene.fog = new THREE.Fog(0x9bc0de, 130, 290);
+    scene.fog = new THREE.Fog(0x9bc0de, 180, 420);
     sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(
       38,
       container.clientWidth / Math.max(1, container.clientHeight),
       0.5,
-      460
+      620
     );
     camera.position.set(...CAMERA_PRESETS[initialCam].pos);
     cameraRef.current = camera;
@@ -155,10 +150,9 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.06;
     container.appendChild(renderer.domElement);
 
-    // Real procedural sky environment map for realistic glass & metal specular sheen!
     const envTex = createTropicalEnvMap(renderer);
     scene.environment = envTex;
 
@@ -167,25 +161,24 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     controls.dampingFactor = 0.07;
     controls.maxPolarAngle = Math.PI / 2 - 0.025;
     controls.minDistance = 15;
-    controls.maxDistance = 165;
+    controls.maxDistance = 240;
     controls.target.set(...CAMERA_PRESETS[initialCam].target);
     controlsRef.current = controls;
 
-    // Warm Tropical ArchViz Lighting Rig
     const hemi = new THREE.HemisphereLight(0xeef6ff, 0x7c7161, 1.05);
     scene.add(hemi);
 
-    const fill = new THREE.DirectionalLight(0xdbeafe, 0.55);
-    fill.position.set(45, 36, -55);
+    const fill = new THREE.DirectionalLight(0xdbeafe, 0.52);
+    fill.position.set(55, 40, -65);
     scene.add(fill);
 
-    const sunLight = new THREE.DirectionalLight(0xfff1d2, 2.65);
+    const sunLight = new THREE.DirectionalLight(0xfff1d2, 2.55);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 2048;
     sunLight.shadow.mapSize.height = 2048;
     sunLight.shadow.camera.near = 5;
-    sunLight.shadow.camera.far = 230;
-    const d = 62;
+    sunLight.shadow.camera.far = 280;
+    const d = 92;
     sunLight.shadow.camera.left = -d;
     sunLight.shadow.camera.right = d;
     sunLight.shadow.camera.top = d;
@@ -195,7 +188,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     sunLightRef.current = sunLight;
 
     const sunSphere = new THREE.Mesh(
-      new THREE.SphereGeometry(2.4, 20, 20),
+      new THREE.SphereGeometry(2.6, 20, 20),
       new THREE.MeshBasicMaterial({ color: 0xfff0a6 })
     );
     scene.add(sunSphere);
@@ -203,9 +196,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
 
     const arcLine = new THREE.Line(
       new THREE.BufferGeometry(),
-      new THREE.LineDashedMaterial({ color: 0xf59e0b, dashSize: 2.2, gapSize: 1.4, opacity: 0.65, transparent: true })
+      new THREE.LineDashedMaterial({ color: 0xf59e0b, dashSize: 2.4, gapSize: 1.5, opacity: 0.65, transparent: true })
     );
-    arcLine.visible = !cleanShotMode;
     scene.add(arcLine);
     sunArcRef.current = arcLine;
 
@@ -218,8 +210,15 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
 
       const h = handlesRef.current;
       if (h) {
-        const targetX = gateOpenRef.current ? h.gateOpenX : h.gateClosedX;
-        h.slidingGateMesh.position.x += (targetX - h.slidingGateMesh.position.x) * Math.min(1, dt * 6.5);
+        // Smooth 4-Leaf Sequential Bi-Fold Gate accordion animation strictly INSIDE plot boundary!
+        const openRatio = gateOpenRef.current ? 1.0 : 0.0;
+        for (const bg of h.biFoldGates) {
+          const sign = bg.side === 'west' ? -1 : 1;
+          const target1 = sign * openRatio * THREE.MathUtils.degToRad(84);
+          const target2 = -sign * openRatio * THREE.MathUtils.degToRad(166);
+          bg.leaf1Pivot.rotation.y += (target1 - bg.leaf1Pivot.rotation.y) * Math.min(1, dt * 6.0);
+          bg.leaf2Pivot.rotation.y += (target2 - bg.leaf2Pivot.rotation.y) * Math.min(1, dt * 6.0);
+        }
         for (const lp of h.louverPanels) {
           const targetRot = louversOpenRef.current ? lp.openRot : lp.closedRot;
           lp.group.rotation.y += (targetRot - lp.group.rotation.y) * Math.min(1, dt * 6.0);
@@ -246,23 +245,26 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       controls.dispose();
       envTex.dispose();
       renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
-      }
+      if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
     };
-  }, [cleanShotMode]);
+  }, []);
 
-  // Rebuild The Pavilion House whenever Setback changes
   useEffect(() => {
     const scene = sceneRef.current;
     if (!scene) return;
     if (handlesRef.current) scene.remove(handlesRef.current.root);
-    const built = buildPavilionHouse(state);
+    const built = buildTerracottaVilla(state);
+    // Initialize bi-fold gate immediately to its open/closed folded pose (100% inside plot!)
+    const initOpen = gateOpenRef.current ? 1.0 : 0.0;
+    for (const bg of built.biFoldGates) {
+      const sign = bg.side === 'west' ? -1 : 1;
+      bg.leaf1Pivot.rotation.y = sign * initOpen * THREE.MathUtils.degToRad(84);
+      bg.leaf2Pivot.rotation.y = -sign * initOpen * THREE.MathUtils.degToRad(166);
+    }
     scene.add(built.root);
     handlesRef.current = built;
   }, [state]);
 
-  // Floor Slicer, X-Ray & Wind overlays
   useEffect(() => {
     const h = handlesRef.current;
     if (!h) return;
@@ -281,7 +283,6 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     h.windGroup.visible = showWind;
   }, [floorSlice, xray, showWind, state]);
 
-  // Update Real-Time Faridpur Sun Position & Atmospheric Sky
   useEffect(() => {
     const sunLight = sunLightRef.current;
     const sunSphere = sunSphereRef.current;
@@ -289,21 +290,19 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     const scene = sceneRef.current;
     if (!sunLight || !sunSphere || !arcLine || !scene) return;
 
-    const R = 82;
+    const R = 96;
     const [vx, vy, vz] = currentSun.vec_xyz;
     sunLight.position.set(vx * R, Math.max(0.08, vy) * R, vz * R);
     sunSphere.position.set(vx * R, Math.max(0.08, vy) * R, vz * R);
 
     const altNorm = Math.max(0, Math.min(1, currentSun.altitude_deg / 68));
-    sunLight.intensity = currentSun.altitude_deg > 1 ? 1.55 + altNorm * 1.4 : 0.25;
-    const sunColor = new THREE.Color().setHSL(0.09 + altNorm * 0.03, 0.72 - altNorm * 0.45, 0.78 + altNorm * 0.18);
-    sunLight.color.copy(sunColor);
+    sunLight.intensity = currentSun.altitude_deg > 1 ? 1.55 + altNorm * 1.35 : 0.25;
+    sunLight.color.setHSL(0.09 + altNorm * 0.03, 0.72 - altNorm * 0.45, 0.78 + altNorm * 0.18);
 
-    // Rich tropical golden-hour / bright daytime sky gradient tint
     const isGolden = currentSun.altitude_deg < 28;
     const skyCol = isGolden
       ? new THREE.Color().setHSL(0.08, 0.42, 0.36 + altNorm * 0.28)
-      : new THREE.Color().setHSL(0.57, 0.44, 0.42 + altNorm * 0.26);
+      : new THREE.Color().setHSL(0.57, 0.44, 0.44 + altNorm * 0.24);
     scene.background = skyCol;
     if (scene.fog instanceof THREE.Fog) scene.fog.color.copy(skyCol);
 
@@ -325,39 +324,28 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     ctrl.update();
   };
 
-  if (cleanShotMode) {
-    return (
-      <div className="fixed inset-0 z-50 bg-[#0d131d]">
-        <div ref={mountRef} className="h-full w-full" />
-      </div>
-    );
-  }
-
   const p1Cost = usePiling ? state.physics.boq.phase1_piled_lakh : state.physics.boq.phase1_shallow_lakh;
   const parkStatus = state.physics.vehicles.status;
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative h-[590px] lg:h-[660px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#0d131d] shadow-2xl">
+      <div className="relative h-[600px] lg:h-[670px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#0d131d] shadow-2xl">
         <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
 
-        {/* Top-Left Title Badge */}
-        <div className="pointer-events-none absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/75 bg-slate-950/82 px-4 py-3 backdrop-blur-md">
+        {/* Top-Left Badge */}
+        <div className="pointer-events-none absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/80 bg-slate-950/85 px-4 py-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-amber-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
-              v4.0 REDESIGN
+              v5.0 REALISTIC MASONRY
             </span>
             <h2 className="text-sm font-bold text-white">{morphology.name}</h2>
-            <span className="ml-auto rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-300">
-              {state.score.overall}/100
-            </span>
           </div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-            Practical buildable orthogonal rooms inside · 21&apos; carved NE double-height Burma teak loggia, knife-edge overhangs, bi-fold timber louvers &amp; terracotta West jali outside.
+            74% solid insulated plaster &amp; red brick · 26% recessed windows · 4-leaf sequential bi-fold gate (0&quot; neighbor trespass) · integrated 4,500L roof water tank · Connecting West Main Road modeled.
           </p>
         </div>
 
-        {/* Top-Right Camera Presets */}
+        {/* Top-Right Camera Presets (including Main Road -> 8' Lane!) */}
         <div className="absolute right-4 top-4 flex flex-wrap justify-end gap-1.5 max-w-xs sm:max-w-lg">
           {(Object.keys(CAMERA_PRESETS) as CameraPreset[]).map((key) => (
             <button
@@ -366,6 +354,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur-md transition ${
                 activeCam === key
                   ? 'border-amber-400 bg-amber-500/25 text-amber-100'
+                  : key === 'mainroad'
+                  ? 'border-cyan-500/60 bg-cyan-950/75 text-cyan-200 hover:border-cyan-300'
                   : 'border-slate-700/80 bg-slate-950/75 text-slate-300 hover:border-slate-500 hover:text-white'
               }`}
             >
@@ -375,12 +365,11 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           ))}
         </div>
 
-        {/* Bottom-Left Controls: Floor Slicer, X-Ray, Wind, Sliding Gate & Teak Louvers */}
-        <div className="absolute left-4 bottom-20 flex flex-col gap-2 rounded-xl border border-slate-700/75 bg-slate-950/85 p-3 backdrop-blur-md">
+        {/* Bottom-Left Controls */}
+        <div className="absolute left-4 bottom-20 flex flex-col gap-2 rounded-xl border border-slate-700/80 bg-slate-950/85 p-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              <Layers className="h-3.5 w-3.5 text-amber-400" />
-              Floor Slicer
+              <Layers className="h-3.5 w-3.5 text-amber-400" /> Floor Slicer
             </span>
             <div className="flex gap-1">
               {([['all', 'All'], ['roof', 'Roof'], ['f2', '2F'], ['f1', '1F'], ['gf', 'GF']] as [FloorSlice, string][]).map(([val, lbl]) => (
@@ -404,8 +393,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
                 xray ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
               }`}
             >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              X-Ray (13 Cols)
+              <ShieldCheck className="h-3.5 w-3.5" /> X-Ray (13 Cols + OHT)
             </button>
 
             <button
@@ -414,8 +402,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
                 showWind ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
               }`}
             >
-              <Wind className="h-3.5 w-3.5" />
-              Wind ({state.physics.ventilation.ach_total} ACH)
+              <Wind className="h-3.5 w-3.5" /> Wind ({state.physics.ventilation.ach_total} ACH)
             </button>
 
             <button
@@ -424,8 +411,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
                 gateOpen ? 'border-amber-400/70 bg-amber-500/15 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
               }`}
             >
-              <DoorOpen className="h-3.5 w-3.5" />
-              Gate: {gateOpen ? 'Open' : 'Closed'}
+              <DoorOpen className="h-3.5 w-3.5" /> Bi-Fold Gate: {gateOpen ? 'Folded Open' : 'Closed'}
             </button>
 
             <button
@@ -434,14 +420,22 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
                 louversOpen ? 'border-amber-400/70 bg-amber-500/15 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
               }`}
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              Teak Louvers: {louversOpen ? 'Open' : 'Shaded'}
+              <SlidersHorizontal className="h-3.5 w-3.5" /> Teak Louvers: {louversOpen ? 'Open' : 'Shaded'}
             </button>
           </div>
+
+          {xray && (
+            <div className="mt-0.5 flex flex-wrap items-center gap-2.5 border-t border-slate-800 pt-1.5 text-[10px] text-slate-300">
+              <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-orange-500" /> Perimeter</span>
+              <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-emerald-500" /> Spine</span>
+              <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-amber-500" /> 6-Col Pool</span>
+              <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-cyan-400" /> 4,500L OHT + Riser</span>
+            </div>
+          )}
         </div>
 
-        {/* Bottom-Right Faridpur Sun & Shadow Scrubber */}
-        <div className="absolute right-4 bottom-20 w-72 sm:w-80 rounded-xl border border-slate-700/75 bg-slate-950/88 p-3 backdrop-blur-md">
+        {/* Bottom-Right Faridpur Sun Scrubber */}
+        <div className="absolute right-4 bottom-20 w-72 sm:w-80 rounded-xl border border-slate-700/80 bg-slate-950/85 p-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
               <Sun className="h-3.5 w-3.5" /> Faridpur Sun · 23.62°N
@@ -454,7 +448,6 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               {isPlayingSun ? 'Pause' : 'Animate'}
             </button>
           </div>
-
           <select
             value={seasonId}
             onChange={(e) => setSeasonId(e.target.value as SeasonId)}
@@ -466,7 +459,6 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               </option>
             ))}
           </select>
-
           <div className="mt-2 flex items-center gap-2.5">
             <input
               type="range"
@@ -479,7 +471,6 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
             />
             <span className="w-16 text-right font-mono text-xs font-semibold text-amber-300">{formatHour(hour)}</span>
           </div>
-
           <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
             <span>Alt: <strong className="text-slate-200">{currentSun.altitude_deg.toFixed(1)}°</strong></span>
             <span>Az: <strong className="text-slate-200">{currentSun.azimuth_deg.toFixed(1)}°</strong></span>
@@ -488,16 +479,10 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         </div>
 
         {/* Bottom Telemetry Bar */}
-        <div className="absolute inset-x-0 bottom-0 grid grid-cols-3 sm:grid-cols-6 divide-x divide-slate-800 border-t border-slate-800 bg-slate-950/92 backdrop-blur-md">
+        <div className="absolute inset-x-0 bottom-0 grid grid-cols-3 sm:grid-cols-6 divide-x divide-slate-800 border-t border-slate-800 bg-slate-950/90 backdrop-blur-md">
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase text-slate-400">Enclosed / Balconies</div>
-            <div className="font-mono text-xs font-bold text-white">
-              {state.geometry.areas.total_enclosed_sqft} / <span className="text-emerald-400">+{state.geometry.areas.total_balcony_sqft} sf</span>
-            </div>
-          </div>
-          <div className="px-3 py-2">
-            <div className="text-[10px] uppercase text-slate-400">West Solar Cut</div>
-            <div className="font-mono text-xs font-bold text-amber-300">-{state.physics.solar.west_heat_reduction_pct}%</div>
+            <div className="text-[10px] uppercase text-slate-400">Masonry / Glass</div>
+            <div className="font-mono text-xs font-bold text-emerald-400">74% Solid / 26% Glass</div>
           </div>
           <div className="px-3 py-2">
             <div className="text-[10px] uppercase text-slate-400">Peak AC / Airflow</div>
@@ -506,16 +491,18 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
             </div>
           </div>
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase text-slate-400">Pool Deflection</div>
-            <div className="flex items-center gap-1 font-mono text-xs font-bold text-emerald-400">
-              <CheckCircle2 className="h-3.5 w-3.5" /> {state.physics.structural.pool_deflection_ratio}
-            </div>
+            <div className="text-[10px] uppercase text-slate-400">4-Leaf Bi-Fold Gate</div>
+            <div className="font-mono text-xs font-bold text-amber-300">17&apos;-4&quot; Clear · 0&quot; Trespass</div>
           </div>
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase text-slate-400">2-Car Door Gap</div>
+            <div className="text-[10px] uppercase text-slate-400">Overhead Water Tank</div>
+            <div className="font-mono text-xs font-bold text-sky-300">4,500L @ +44&apos;-6&quot;</div>
+          </div>
+          <div className="px-3 py-2">
+            <div className="text-[10px] uppercase text-slate-400">Pool / 2-Car Gap</div>
             <div className={`flex items-center gap-1 font-mono text-xs font-bold ${parkStatus === 'PASS' ? 'text-emerald-400' : 'text-amber-300'}`}>
               {parkStatus === 'PASS' ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
-              {state.physics.vehicles.center_door_gap_in}&quot; ({parkStatus})
+              {state.physics.structural.pool_deflection_ratio} · {state.physics.vehicles.center_door_gap_in}&quot;
             </div>
           </div>
           <div className="px-3 py-2">

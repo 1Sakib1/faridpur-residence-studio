@@ -1,9 +1,9 @@
-export type MorphologyId = 'pavilion_house';
+export type MorphologyId = 'terracotta_villa';
 export type SetbackId = 'pourashava' | 'bnbc';
 export type SeasonId = 'apr_peak' | 'jun_solstice' | 'sep_monsoon' | 'dec_winter';
 export type FloorSlice = 'all' | 'roof' | 'f2' | 'f1' | 'gf';
 export type StudioTab = 'home' | 'gallery' | 'research' | '3d' | 'plans' | 'science' | 'review';
-export type CameraPreset = 'hero' | 'street' | 'loggia' | 'east' | 'west' | 'roof' | 'top';
+export type CameraPreset = 'hero' | 'mainroad' | 'street' | 'east' | 'west' | 'roof' | 'top';
 
 export interface SunSample {
   hour: number;

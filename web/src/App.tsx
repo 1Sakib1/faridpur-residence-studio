@@ -39,22 +39,8 @@ function getInitialParam<T extends string>(key: string, allowed: readonly T[], f
   return fallback;
 }
 
-function getShotParams(): { shot: CameraPreset | null; hour: number | undefined } {
-  try {
-    const p = new URLSearchParams(window.location.search);
-    const s = p.get('shot') as CameraPreset | null;
-    const allowed: CameraPreset[] = ['hero', 'street', 'loggia', 'east', 'west', 'roof', 'top'];
-    const hRaw = p.get('hour');
-    const hour = hRaw ? parseFloat(hRaw) : undefined;
-    if (s && allowed.includes(s)) return { shot: s, hour: Number.isFinite(hour) ? hour : undefined };
-  } catch {
-    // ignore
-  }
-  return { shot: null, hour: undefined };
-}
-
 export function App() {
-  const morphId: MorphologyId = 'pavilion_house';
+  const morphId: MorphologyId = 'terracotta_villa';
   const [setbackId, setSetbackId] = useState<SetbackId>(() =>
     getInitialParam('sb', ['pourashava', 'bnbc'] as const, 'pourashava')
   );
@@ -62,29 +48,14 @@ export function App() {
   const [tab, setTab] = useState<StudioTab>(() =>
     getInitialParam('tab', ['home', 'gallery', 'research', '3d', 'plans', 'science', 'review'] as const, 'home')
   );
-  const [activeCam, setActiveCam] = useState<CameraPreset>('hero');
+  const [activeCam, setActiveCam] = useState<CameraPreset>(() =>
+    getInitialParam('cam', ['hero', 'mainroad', 'street', 'east', 'west', 'roof', 'top'] as const, 'hero')
+  );
   const [pinnedRules, setPinnedRules] = useState<ResearchAtlasData['design_rules']>([]);
-
-  const { shot: cleanShotCam, hour: cleanShotHour } = getShotParams();
 
   const stateKey = `${morphId}__${setbackId}`;
   const activeState = DATA.states[stateKey];
   const activeMorph = DATA.morphologies[0];
-
-  // Clean UI-free high-res ArchViz capture mode for building Geometry-Locked Gallery renders
-  if (cleanShotCam) {
-    return (
-      <Viewport3D
-        state={activeState}
-        morphology={activeMorph}
-        sunPaths={DATA.sun_paths}
-        usePiling={usePiling}
-        initialCam={cleanShotCam}
-        initialHour={cleanShotHour}
-        cleanShotMode
-      />
-    );
-  }
 
   const togglePinRule = (rule: ResearchAtlasData['design_rules'][number]) => {
     setPinnedRules((prev) =>
@@ -165,7 +136,7 @@ export function App() {
             {(
               [
                 ['home', 'Home', Home],
-                ['gallery', 'Render & Photo Gallery', ImageIcon],
+                ['gallery', 'Photo Gallery (8)', ImageIcon],
                 ['research', 'Site Research Atlas', BookOpen],
                 ['3d', 'Interactive 3D Studio', Box],
                 ['plans', '2D Plans & Parking', LayoutGrid],

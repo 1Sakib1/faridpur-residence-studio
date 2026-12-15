@@ -123,6 +123,39 @@ export function makeTerracottaJaliTexture(): THREE.CanvasTexture {
   return tex;
 }
 
+/** Handcrafted Bangladeshi warm red-earth exposed architectural brickwork */
+export function makeExposedBrickTexture(): THREE.CanvasTexture {
+  const [c, ctx] = makeCanvas(512, 512);
+  ctx.fillStyle = '#c8bfb2'; // subtle recessed warm mortar joints
+  ctx.fillRect(0, 0, 512, 512);
+
+  const rows = 20;
+  const cols = 7;
+  const rh = 512 / rows;
+  const cw = 512 / cols;
+
+  for (let r = 0; r < rows; r++) {
+    const off = (r % 2) * (cw * 0.5);
+    for (let col = -1; col <= cols; col++) {
+      const x = col * cw + off;
+      const y = r * rh;
+      const d = ((r * 29 + col * 17) % 26) - 13;
+      ctx.fillStyle = `rgb(${172 + d}, ${82 + Math.round(d * 0.45)}, ${58 + Math.round(d * 0.35)})`;
+      ctx.fillRect(x + 2.5, y + 2.5, cw - 5, rh - 4.5);
+      // Subtle kiln clay texture variation
+      ctx.fillStyle = 'rgba(48, 20, 12, 0.14)';
+      ctx.fillRect(x + 4, y + rh - 5, cw - 8, 2);
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2.2, 2.2);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
 /** Honed charcoal-travertine large-format architectural stone pavers */
 export function makeStonePaverTexture(): THREE.CanvasTexture {
   const [c, ctx] = makeCanvas(512, 512);

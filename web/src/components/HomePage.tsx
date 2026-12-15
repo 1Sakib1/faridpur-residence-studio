@@ -5,6 +5,7 @@ import {
   Box,
   CheckCircle2,
   Compass,
+  Droplets,
   Image as ImageIcon,
   LayoutGrid,
   ShieldCheck,
@@ -37,41 +38,41 @@ export const HomePage: React.FC<HomePageProps> = ({
   const floorWalkthrough = [
     {
       level: 'Ground Floor · +3\'-0" Flood Plinth',
-      title: 'Gatehouse, 2-Car Teak Gallery, Dry Zen Court & Parents Suite',
+      title: '4-Leaf Sequential Bi-Fold Gate, 2-Car Gallery, Dry Zen Court & Bed 1',
       bullets: [
-        '18\'-6" matte-charcoal & Burma teak sliding vehicle gate + 3\'-6" keypad wicket gate',
-        `1:8 honed stone flood ramp (+${atlas.geotechnical.ramp_clearance_margin_mm}mm Corolla Cross clearance) over 12,000L rainwater cistern`,
-        `0 center pillars across parking bay (${vehicles.center_door_gap_in}" gap) + Bedroom 1 Parents Suite opening onto SE garden`,
+        '4-Leaf Sequential Bi-Fold Gate (2 West + 2 East) folds 4\'-4" INSIDE your own boundary — 0.0" neighbor trespass + 17\'-4" clear entry',
+        `1:8 honed stone ramp (+${atlas.geotechnical.ramp_clearance_margin_mm}mm Corolla Cross clearance) over 12,000L rainwater cistern`,
+        `0 center pillars across parking bay (${vehicles.center_door_gap_in}" gap) + Parents Bedroom 1 opening onto SE shaded garden`,
       ],
       accent: 'border-amber-500/40',
     },
     {
       level: 'First Floor · +13\'-6" Social Heart',
-      title: 'Carved 21\' Double-Height Teak Loggia & 10-ft Open Kitchen',
+      title: 'Double-Height Red-Brick & Teak Veranda + 10-ft Open Kitchen',
       bullets: [
-        'Dramatic 21-ft open-air NE corner loggia with soaring Burma teak ceiling & linear chandelier',
-        'True open-concept 10-ft waterfall kitchen island + concealed heavy-spice scullery vented West',
-        'Dry Zen light-court with 5-second sealable AC sliders + East breakfast balcony + Bedroom 2',
+        '74% solid insulated cream lime-plaster & handcrafted red-brick walls with deeply hooded recessed residential windows',
+        'True open-concept 10-ft quartz waterfall island + fluted-glass enclosed heavy-spice Bangladeshi scullery vented West',
+        'Bone-dry white-pebble Zen light-court (4 ceramic pots, zero standing water) with 5-second sealable AC sliders + Bed 2',
       ],
       accent: 'border-cyan-500/40',
     },
     {
       level: 'Second Floor · +24\'-0" Private Suites',
-      title: 'Grand Master Suite + 2 Breeze Bedrooms & Sliding Teak Louvers',
+      title: 'Grand Master Suite + 2 Private Breeze Suites & Solid Planter Balconies',
       bullets: [
-        'Grand Master Suite (Bed 3) with private louver-screened sky terrace overlooking the 21\' loggia',
-        'Bedrooms 4 & 5 each paired with private attached baths and 3\'-6" cantilevered monsoon-dry balconies',
-        'Double-skin perforated terracotta jali + 8" AAC West wall cuts interior heat by -10.7°C',
+        'Warm brick & teak Master Suite with single recessed balcony slider & movable teak louver shutters (zero fishbowl glare!)',
+        'Solid 2\'-0" masonry planter troughs overflowing with bougainvillea & ferns topped by slim dark steel rails for full family privacy',
+        'Double-skin perforated red-brick West jali + 8" AAC inner core cuts afternoon wall heat by -10.7°C & hides AC condensers',
       ],
       accent: 'border-emerald-500/40',
     },
     {
-      level: 'Roof Sky-Resort · +34\'-6"',
-      title: '6-Col Glass-Edge Infinity Pool, Bed 6 & 6.38 kW Solar-Wing',
+      level: 'Roof Sky-Resort · +34\'-6" & +44\'-6" OHT',
+      title: 'Integrated 4,500L Water Tank Tower, 6-Col Pool, Bed 6 & Solar-Wing',
       bullets: [
-        `16'×8'×4' laminated acrylic infinity pool on 6-col Bay D–E (${structural.pool_deflection_ratio} crack-proof stiffness)`,
-        'Bedroom 6 Sky-Pavilion with glowing clerestory ribbon windows + dual operable monsoon roof skylights',
-        `Cyclone-bolted 23.5° Bifacial Solar-Wing (${solar.annual_pv_kwh.toLocaleString()} kWh/yr · ~75–85% WZPDCL bill cut)`,
+        'Integrated 4,500L Dual-Chamber Overhead Water Tank (3,000L filtered + 1,500L rainwater) inside a cool louvered penthouse above West stairs',
+        `16'×8'×4' laminated acrylic infinity pool on 6-col Bay D–E (${structural.pool_deflection_ratio} crack-proof stiffness) + composite teak loungers`,
+        `Dual monsoon-hooded skylights + Bed 6 pavilion under cyclone-bolted 23.5° Solar-Wing (${solar.annual_pv_kwh.toLocaleString()} kWh/yr)`,
       ],
       accent: 'border-sky-500/40',
     },
@@ -79,35 +80,33 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* FULL-BLEED EXECUTIVE ARCHITECTURAL HERO */}
+      {/* FULL-BLEED HYPER-REALISTIC ARCHITECTURAL HERO */}
       <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-[#0c121c] shadow-2xl">
         <div className="grid lg:grid-cols-12">
-          {/* Left: High-Res Golden-Hour Architectural Studio Render of The Pavilion House v4.0 */}
-          <div className="relative min-h-[340px] lg:col-span-7 lg:min-h-[500px] overflow-hidden bg-slate-950">
+          <div className="relative min-h-[380px] lg:col-span-7 lg:min-h-[540px] overflow-hidden bg-slate-950">
             <img
-              src="./renders/v4_01_hero_street.png"
-              alt="The Pavilion House Faridpur v4.0 Hero Architectural View"
+              src="./photos/v5_01_hero_street.jpg"
+              alt="Terracotta Courtyard Villa Faridpur v5.0 Hero Architectural Photograph"
               className="h-full w-full object-cover object-center transition duration-700 hover:scale-[1.02]"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c121c] via-transparent to-[#0c121c]/30 lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#0c121c]" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c121c] via-transparent to-[#0c121c]/25 lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#0c121c]" />
             <div className="absolute left-4 top-4 flex flex-wrap gap-2">
               <span className="rounded-lg bg-amber-500 px-2.5 py-1 font-mono text-[11px] font-extrabold text-slate-950 shadow">
-                v4.0 · COMPLETE REDESIGN
+                v5.0 · REALISTIC FROM-SCRATCH REDESIGN
               </span>
               <span className="rounded-lg border border-white/15 bg-slate-950/75 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-100 backdrop-blur-md">
-                Geometry-Locked ArchViz Render
+                74% Solid Masonry · 26% Recessed Glazing
               </span>
             </div>
             <button
               onClick={() => onNavigate('gallery')}
-              className="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-950/80 px-3.5 py-2 text-xs font-bold text-white backdrop-blur-md hover:border-amber-400 hover:text-amber-200 transition"
+              className="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-950/85 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md hover:border-amber-400 hover:text-amber-200 transition"
             >
-              <ImageIcon className="h-3.5 w-3.5 text-amber-400" />
-              Open Full 6-View Render &amp; Material Gallery
+              <ImageIcon className="h-4 w-4 text-amber-400" />
+              Browse All 8 Photorealistic Reference Views
             </button>
           </div>
 
-          {/* Right: Editorial Manifesto & Instant Actions */}
           <div className="flex flex-col justify-between p-6 lg:col-span-5 lg:p-8">
             <div>
               <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-amber-400">
@@ -115,25 +114,24 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Chunaghata, Faridpur · 3.01 Decimals · 23.62°N
               </div>
               <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl leading-tight">
-                The Pavilion House
+                Terracotta Courtyard Villa
               </h2>
               <p className="mt-1 text-sm font-medium text-amber-200/90">
-                Practical Tropical Luxury — Zero Boxy Walls, Zero Impractical Gimmicks
+                Realistic, Private, Achievable Bangladeshi Tropical Modernism
               </p>
               <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                Redesigned completely from scratch in <strong className="text-white">v4.0</strong>. Every interior bedroom, bathroom, open kitchen, and two-car bay is <strong className="text-emerald-300">100% orthogonal and furniture-ready</strong>, while the exterior shatters the typical Bangladeshi concrete box through a <strong className="text-white">21-ft carved double-height Burma teak living loggia</strong>, slim knife-edge cantilevered overhangs, movable timber louver shutters, and a perforated terracotta West solar shield.
+                Rebuilt completely from scratch in <strong className="text-white">v5.0</strong> directly from your practical feedback. No all-glass fishbowl: <strong className="text-emerald-300">74% warm cream lime-plaster &amp; handcrafted red-earth brick</strong> paired with <strong className="text-white">26% deeply recessed windows</strong>, a <strong className="text-amber-300">4-leaf sequential bi-fold gate</strong> that stays 100% inside your plot, a <strong className="text-sky-300">4,500L integrated overhead water tank tower</strong>, and the full <strong className="text-white">connecting West Main Road</strong> modeled in 3D.
               </p>
 
-              {/* Quick Key Program Badges */}
               <div className="mt-4 flex flex-wrap gap-1.5 font-mono text-[10.5px]">
                 {[
-                  '6 Bedrooms + 5 Baths',
-                  '2 Cars (Corolla Cross + Sedan)',
-                  '10-ft Open Kitchen + Scullery',
-                  '8 Monsoon-Dry Balconies',
+                  '74% Solid Insulated Masonry',
+                  '4-Leaf Sequential Bi-Fold Gate',
+                  '4,500L Integrated Roof OHT',
+                  'Connecting Main Road in 3D',
+                  '6 Beds + 10-ft Open Kitchen',
+                  'Corolla Cross + Sedan',
                   '16\'×8\' Glass-Edge Roof Pool',
-                  '6.38 kW Solar-Wing',
-                  '13-Col BNBC Zone 2 Frame',
                 ].map((tag) => (
                   <span key={tag} className="rounded-md border border-slate-700/80 bg-slate-900/90 px-2.5 py-1 text-slate-200">
                     {tag}
@@ -142,22 +140,21 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {/* Primary Navigation CTAs */}
             <div className="mt-6 space-y-2.5">
               <div className="grid grid-cols-2 gap-2.5">
                 <button
-                  onClick={() => onNavigate('3d', 'hero')}
+                  onClick={() => onNavigate('gallery')}
                   className="flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3 text-xs font-extrabold text-slate-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 transition"
                 >
-                  <Box className="h-4 w-4" />
-                  Launch 3D Studio
+                  <ImageIcon className="h-4 w-4" />
+                  8 Photo References
                 </button>
                 <button
-                  onClick={() => onNavigate('gallery')}
+                  onClick={() => onNavigate('3d', 'mainroad')}
                   className="flex items-center justify-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-200 hover:bg-amber-500/20 transition"
                 >
-                  <ImageIcon className="h-4 w-4" />
-                  Photo Gallery
+                  <Box className="h-4 w-4" />
+                  3D + Main Road
                 </button>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
@@ -181,16 +178,16 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* LIVE CALCULATED ENGINEERING SCOREBOARD (RESPONDS TO POURASHAVA / BNBC & PILING TOGGLES) */}
+      {/* LIVE CALCULATED ENGINEERING SCOREBOARD */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
         {[
           { lbl: 'Science Score', val: `${state.score.overall}/100`, sub: state.setback_id === 'pourashava' ? 'Pourashava' : 'Strict BNBC', tone: 'text-amber-300' },
-          { lbl: 'Enclosed / Deck', val: `${state.geometry.areas.total_enclosed_sqft}`, sub: `+${state.geometry.areas.total_balcony_sqft} sf balconies`, tone: 'text-white' },
-          { lbl: 'West Sun Cut', val: `-${solar.west_heat_reduction_pct}%`, sub: '-10.7°C inner wall', tone: 'text-orange-300' },
-          { lbl: 'AC Load Cut', val: `-${thermal.cooling_reduction_pct}%`, sub: `${thermal.ac_tonnage_tr} TR peak`, tone: 'text-rose-300' },
+          { lbl: 'Solid / Glass', val: '74% / 26%', sub: 'Private & storm-safe', tone: 'text-emerald-400' },
+          { lbl: 'Peak AC Load', val: `${thermal.ac_tonnage_tr} TR`, sub: `-${thermal.cooling_reduction_pct}% vs brick box`, tone: 'text-rose-300' },
           { lbl: 'Airflow (Mesh)', val: `${ventilation.ach_total} ACH`, sub: 'vs 2.3 ACH box', tone: 'text-cyan-300' },
-          { lbl: 'Pool Safety', val: structural.pool_deflection_ratio, sub: '6-Col Bay (≤L/480)', tone: 'text-emerald-400' },
-          { lbl: '2-Car Gap', val: `${vehicles.center_door_gap_in}"`, sub: `${vehicles.status} · 0 mid cols`, tone: vehicles.status === 'PASS' ? 'text-emerald-400' : 'text-amber-300' },
+          { lbl: 'Roof Water Tank', val: '4,500 L', sub: '+44\'-6" shaded tower', tone: 'text-sky-300' },
+          { lbl: 'Bi-Fold Gate', val: '17\'-4"', sub: '0.0" neighbor overlap', tone: 'text-amber-300' },
+          { lbl: 'Pool / Car Gap', val: structural.pool_deflection_ratio, sub: `${vehicles.center_door_gap_in}" (${vehicles.status})`, tone: 'text-emerald-400' },
           { lbl: 'Phase 1 Est.', val: `৳${p1Cost}L`, sub: `Total ৳${totCost}L`, tone: 'text-white' },
         ].map((kpi) => (
           <div key={kpi.lbl} className="rounded-2xl border border-slate-800 bg-[#0d131d] p-3.5">
@@ -201,32 +198,32 @@ export const HomePage: React.FC<HomePageProps> = ({
         ))}
       </section>
 
-      {/* VISUAL GALLERY PREVIEW STRIP (4 INSTANT VIEWS) */}
+      {/* HYPER-REALISTIC PHOTO REFERENCE PREVIEW STRIP */}
       <section className="rounded-2xl border border-slate-800 bg-[#0d131d] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="flex items-center gap-2 text-base font-bold text-white">
               <Sparkles className="h-4 w-4 text-amber-400" />
-              Visual Reference Previews · The Pavilion House (v4.0)
+              Hyper-Realistic Architectural Reference Photography (8 Cohesive Views)
             </h3>
             <p className="text-xs text-slate-400">
-              Every perspective is rendered directly from the synchronized PBR 3D architecture — zero mismatched old designs.
+              Magazine-grade photography showing realistic brick, cream lime-plaster, Burma teak, bi-fold gate, interiors &amp; Main Road neighborhood context.
             </p>
           </div>
           <button
             onClick={() => onNavigate('gallery')}
             className="flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/20"
           >
-            View All 6 Shots &amp; Material Palette <ArrowRight className="h-3.5 w-3.5" />
+            Open Full 8-Photo Gallery <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { img: './renders/v4_02_street_gate.png', title: '8\'-0" Lane & Gatehouse', cap: 'Sliding teak gate + +3\' flood plinth ramp', cam: 'street' as CameraPreset },
-            { img: './renders/v4_03_loggia_closeup.png', title: '21\' Double-Height Loggia', cap: 'Soaring Burma teak ceiling + 4-panel glass', cam: 'loggia' as CameraPreset },
-            { img: './renders/v4_05_west_jali.png', title: 'West Terracotta Jali Veil', cap: '295.4° sunset shield + AAC thermal wall', cam: 'west' as CameraPreset },
-            { img: './renders/v4_06_rooftop_pool.png', title: 'Rooftop Pool & Solar-Wing', cap: '6-col glass-edge pool + 6.38 kW solar', cam: 'roof' as CameraPreset },
+            { img: './photos/v5_02_aerial_main_road.jpg', title: 'Connecting Main Road & Aerial', cap: 'Treed corner -> 8\' lane -> plot + rooftop' },
+            { img: './photos/v5_03_bifold_gate_arrival.jpg', title: '4-Leaf Sequential Bi-Fold Gate', cap: 'Folds 100% inside piers + Corolla Cross & Sedan' },
+            { img: './photos/v5_05_open_kitchen_zen.jpg', title: '10-ft Open Kitchen & Dry Zen Court', cap: 'Fluted-glass scullery + bone-dry pebbles + skylight' },
+            { img: './photos/v5_07_rooftop_pool_oht.jpg', title: 'Rooftop Pool & 4,500L Water Tank', cap: 'Integrated louvered OHT tower + glass-edge pool' },
           ].map((card) => (
             <div
               key={card.title}
@@ -249,13 +246,13 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* FLOOR-BY-FLOOR PRACTICAL ARCHITECTURE WALKTHROUGH */}
+      {/* 4-STORY PRACTICAL LIVING PROGRAM */}
       <section className="rounded-2xl border border-slate-800 bg-[#0d131d] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-base font-bold text-white">4-Story Practical Living Program (100% Buildable Orthogonal Core)</h3>
+            <h3 className="text-base font-bold text-white">4-Story Realistic Living Program (Achievable by Faridpur Masons)</h3>
             <p className="text-xs text-slate-400">
-              Clean rectangular interior rooms paired with dramatic cantilevered outdoor living decks on every level.
+              Clean rectangular interior rooms, real solid brick &amp; plaster privacy walls, and integrated rooftop water supply.
             </p>
           </div>
           <button
@@ -284,12 +281,12 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* WHY v4.0 WINS SCIENTIFICALLY + DIRECT BRIDGE TO RESEARCH ATLAS */}
+      {/* SCIENTIFIC PROOF & RESEARCH ATLAS BRIDGE */}
       <section className="grid gap-4 lg:grid-cols-12">
         <div className="lg:col-span-7 rounded-2xl border border-emerald-500/25 bg-emerald-950/12 p-5">
           <div className="flex items-center gap-2 text-sm font-bold text-emerald-300">
             <ShieldCheck className="h-4 w-4" />
-            Why The Pavilion House (v4.0) Is Radically Better Than Both Local Boxes &amp; v3.0
+            Every Practical Fix Engineered into v5.0 (Measured Impact)
           </div>
           <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-200">
             {morphology.strengths.map((s, idx) => (
@@ -308,7 +305,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               Backed by the Faridpur Site Research Atlas
             </div>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
-              Every dimension of this house responds to verified data for <strong className="text-white">23.618°N, 89.842°E</strong>: BNBC 2020 <strong className="text-amber-200">202 km/h</strong> wind uplift, <strong className="text-cyan-300">50.6°</strong> driving monsoon rain, <strong className="text-rose-300">30.1°C</strong> wet-bulb heat stress, Padma–Kumar 25m SPT soil liquefaction risk, and <strong className="text-emerald-300">162,269 L/yr</strong> rainwater harvesting.
+              Engineered from verified Faridpur physics (<strong className="text-white">23.618°N, 89.842°E</strong>): BNBC 2020 <strong className="text-amber-200">202 km/h</strong> wind uplift, <strong className="text-cyan-300">50.6°</strong> driving monsoon rain, <strong className="text-rose-300">30.1°C</strong> wet-bulb heat stress, Padma–Kumar 25m SPT soil strata, and <strong className="text-emerald-300">{atlas.hydrology.annual_harvest_l.toLocaleString()} L/yr</strong> rainwater harvesting feeding your 4,500L roof water tank.
             </p>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -322,7 +319,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => onNavigate('science')}
               className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400 transition"
             >
-              <Wind className="h-3.5 w-3.5 text-cyan-400" /> Audit Formulas &amp; BOQ
+              <Droplets className="h-3.5 w-3.5 text-sky-400" /> Audit Formulas &amp; BOQ
+            </button>
+            <button
+              onClick={() => onNavigate('3d', 'mainroad')}
+              className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-amber-400 transition"
+            >
+              <Wind className="h-3.5 w-3.5 text-amber-400" /> 3D Main Road View
             </button>
           </div>
         </div>

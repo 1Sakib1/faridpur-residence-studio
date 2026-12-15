@@ -275,14 +275,14 @@ def generate_structural_and_spatial_model(
         {"id": "f2_sbalc", "label": "SE Sun-Shaded Balcony", "x": x_w + 1.8, "y": y_e, "w": core_w - 1.8, "h": 3.5, "kind": "balcony"},
     ]
 
-    # Roof Level (Bed 6 Sky Pavilion + Clerestory Roof Windows + Dual Skylights + 6-Col Glass-Edge Pool + 6.38kW Solar-Wing)
+    # Roof Level (Bed 6 Sky Pavilion + Integrated 4,500L OHT Stair Tower + Dual Skylights + 6-Col Pool + Solar-Wing)
     pool_w = min(morph["pool_size_ft"][0], round(core_w - 2.2, 1))
     pool_l = min(morph["pool_size_ft"][1], round(y_e - y_d - 1.4, 1))
     roof_rooms = [
-        {"id": "rf_terrace", "label": "North Star-Gazing Sky Terrace", "x": x_w, "y": y_a - 2.6, "w": core_w, "h": 5.2, "kind": "balcony"},
-        {"id": "rf_bed6", "label": "Bedroom 6 (Sky Pavilion + Clerestory Roof Windows)", "x": x_w, "y": y_a + 2.6, "w": core_w, "h": 14.0, "kind": "bedroom"},
-        {"id": "rf_skylight1", "label": "Operable Monsoon Skylight #1 (Stair · 18\" Hood)", "x": x_w + 0.5, "y": y_c, "w": west_w - 1.0, "h": 6.5, "kind": "skylight"},
-        {"id": "rf_skylight2", "label": "Operable Louvered Roof Skylight #2 (Zen Well)", "x": c_mid_x + 0.5, "y": y_c, "w": east_w - 1.2, "h": (y_d - y_c) * 0.72, "kind": "skylight"},
+        {"id": "rf_terrace", "label": "North Star-Gazing Terrace (Solid Planter Parapet)", "x": x_w, "y": y_a - 2.6, "w": core_w, "h": 5.2, "kind": "balcony"},
+        {"id": "rf_bed6", "label": "Bedroom 6 (Masonry Sky Pavilion + Clerestory Ribbon)", "x": x_w, "y": y_a + 2.6, "w": core_w, "h": 14.0, "kind": "bedroom"},
+        {"id": "rf_oht", "label": "4,500L Integrated Overhead Water Tank Tower (+44'-6\")", "x": x_w, "y": y_c, "w": west_w, "h": y_d - y_c, "kind": "service"},
+        {"id": "rf_skylight2", "label": "Operable Monsoon Skylight #2 (Zen Well · 18\" Hood)", "x": c_mid_x + 0.5, "y": y_c, "w": east_w - 1.2, "h": (y_d - y_c) * 0.72, "kind": "skylight"},
         {"id": "rf_pool_deck", "label": "Composite Teak Pool Lounge & BBQ Deck", "x": x_w, "y": y_d - 2.2, "w": core_w, "h": 3.4, "kind": "balcony"},
         {"id": "rf_pool", "label": f"Glass-Edge Rooftop Infinity Pool ({pool_w}'×{pool_l}'×4' · 6-Col Bay)", "x": x_e - pool_w - 0.6, "y": y_d + 1.2, "w": pool_w, "h": pool_l, "kind": "pool"},
     ]
@@ -519,7 +519,8 @@ def compute_structural_bnbc2020(
     pool_water_tons = round((pool_area_m2 * sc["pool_water_kn_m2"]) / 9.81, 1)
     pool_total_kn = pool_area_m2 * (sc["pool_water_kn_m2"] + sc["pool_shell_dl_kn_m2"])
 
-    w_building_kn = (geom["areas"]["total_builtup_sqft"] * SQFT_TO_M2) * (w_dl_per_m2 + w_ll_seismic) + pool_total_kn
+    oht_kn = sc.get("oht_weight_kn", 58.0)
+    w_building_kn = (geom["areas"]["total_builtup_sqft"] * SQFT_TO_M2) * (w_dl_per_m2 + w_ll_seismic) + pool_total_kn + oht_kn
 
     # 2. BNBC 2020 Seismic Zone 2 Equivalent Static Base Shear V = Cs * W
     h_m = (10.5 * 3 + 10.0) * FT_TO_M  # 12.65 m
@@ -626,8 +627,8 @@ def compute_vehicle_kinematics(spec: Dict[str, Any], geom: Dict[str, Any], setba
 
     clear_w_ft = env["parking_clear_width_ft"]
     clear_l_ft = round(env["y_grid_c_ft"] - env["y_north_grid_a_ft"], 2)
-    # Front sliding gate clear opening (Plot 24'-4" minus 3'-6" wicket gate minus 2'-4" piers)
-    sliding_gate_clear_ft = 18.5
+    # 4-Leaf Sequential Bi-Fold Gate (2 West + 2 East paired leaves = 17'-4" clear, folds 4'-4" INSIDE own plot — 0" neighbor trespass!)
+    sliding_gate_clear_ft = 17.33
     wicket_gate_ft = 3.5
 
     # Two cars parked side-by-side: total car body width = 5.99 + 5.84 = 11.83 ft
@@ -715,10 +716,11 @@ def compute_parametric_boq(
         1,
     )
 
-    # Phase 3: Rooftop 6-Col Glass-Edge Pool + Bed 6 Sky Pavilion + Operable Roof Skylights + 6.38kW Solar Wing
+    # Phase 3: Rooftop 6-Col Glass-Edge Pool + Integrated 4,500L OHT Penthouse + Bed 6 + Skylights + 6.38kW Solar-Wing
     p3_lakh = round(
         (areas["roof_enclosed_sqft"] * (rates["concrete_per_sqft_structure"] * prem + rates["finish_standard_per_sqft"])) / 100000.0
         + rates["rooftop_pool_lump_lakh"]
+        + rates.get("oht_tower_lump_lakh", 2.4)
         + spec["solar_system"]["system_cost_lakh"]
         + rates["dry_zen_skylight_lump_lakh"],
         1,
@@ -1138,23 +1140,31 @@ def run_engine() -> None:
         "comparison_matrix": summary_matrix,
         "changelog": [
             {
-                "version": "v4.0",
+                "version": "v5.0",
                 "date": spec["meta"]["updated_iso"],
-                "gate": "Gate 2 · Complete From-Scratch Redesign: The Pavilion House",
+                "gate": "Gate 3 · Realistic Low-Glass Masonry Redesign + 8 Photorealistic Renders",
                 "notes": [
-                    "Scrapped all v3.0 impractical curved/split shapes and redesigned from scratch into The Pavilion House — authentic Singapore/SAOTA-grade contemporary tropical luxury architecture.",
-                    "Engineered 100% buildable orthogonal interior rooms + 21-ft carved NE double-height Burma teak living loggia + knife-edge 3'-6\" to 4'-0\" cantilevered terraces + movable bi-fold timber louvers + double-skin terracotta West sun-shield.",
-                    "Rebuilt 3D WebGL engine with real procedural PBR textures (board-formed concrete, Burma teak wood grain, terracotta jali, stone pavers, HDRI sky reflections, architectural window mullions, glowing furnished interiors, realistic palms).",
-                    "Upgraded Home Page into an executive architectural showcase and added dedicated Architectural Render & Material Gallery page."
+                    "Scrapped all-glass v4.0 facade and redesigned from scratch into the realistic Terracotta Courtyard Villa: 74% solid insulated 8\" AAC masonry/lime-plaster/red-brick + 26% deeply recessed residential windows (cutting AC load -67% & saving ~৳4.2L in glazing).",
+                    "Replaced overhanging sliding gate with a 4-Leaf Sequential Bi-Fold Gate (2 West + 2 East leaves) folding 4'-4\" cleanly INSIDE your 24'-4\" plot boundary — 0.0\" encroachment into neighbor land while giving a 17'-4\" wide car entry.",
+                    "Engineered an integrated 4,500L Dual-Chamber Overhead Water Tank Penthouse (3,000L filtered domestic + 1,500L rainwater flush) above the West stair core (+44'-6\" gravity head), included in BNBC Zone 2 seismic weight.",
+                    "Added full Faridpur neighborhood context to the 3D Studio: Connecting North-South Main Road on West, treed corner junction, 8'-0\" access lane, open West land & existing neighbor house.",
+                    "Generated 8 cohesive, magazine-grade hyper-realistic architectural reference photographs (exterior, aerial with Main Road, bi-fold gatehouse, East balconies, open kitchen & Dry Zen court, Master Suite, rooftop pool/OHT twilight, and West brick jali sunset)."
+                ]
+            },
+            {
+                "version": "v4.0",
+                "date": "2026-12-15",
+                "gate": "Gate 2 · PBR 3D Studio & Executive Home Page",
+                "notes": [
+                    "Established Executive Home Page, Render Gallery & procedural PBR 3D studio engine."
                 ]
             },
             {
                 "version": "v3.1",
-                "date": spec["meta"]["updated_iso"],
+                "date": "2026-12-15",
                 "gate": "Gate 1+ · Faridpur Bioclimatic & Site Research Atlas",
                 "notes": [
-                    "Added dedicated Faridpur Site Research Atlas page with interactive Polar Solar & Wind/Kalbaishakhi Rose, 12-Month Climate + Wet-Bulb/Dew-Point Chart, and Givoni Comfort Strategy.",
-                    "Integrated verified BNBC 2020 Faridpur extreme wind speed (202 km/h), wind-driven rain angles, Padma-Kumar 25m SPT soil/liquefaction profile, and Corolla Cross 1:8 flood-plinth ramp clearance math."
+                    "Added dedicated 8-module Faridpur Site Research Atlas (Solar/Kalbaishakhi Rose, Wet-Bulb, 202 km/h Wind, 25m SPT Soil, Rainwater Harvest, Wall Lag & 12 Science Rules)."
                 ]
             }
         ],

@@ -103,7 +103,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                 8&apos;-0&quot; NORTH ACCESS LANE (ENTRY FROM WEST MAIN ROAD)
               </text>
               <text x={px(12.16)} y={py(-2.1)} textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono">
-                Frontage: 24&apos;-4&quot; · Telescopic Sliding Gate 18&apos;-6&quot; + Wicket Gate 3&apos;-6&quot;
+                Frontage: 24&apos;-4&quot; · 4-Leaf Sequential Bi-Fold Gate (17&apos;-4&quot;, 0&quot; Trespass) + 3&apos;-6&quot; Wicket
               </text>
 
               {/* Exact Trapezoidal Property Line (24'-4" N x 52'-0" W / 55'-8" E) */}
@@ -185,15 +185,18 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                 );
               })}
 
-              {/* Front Gates on Ground Floor */}
+              {/* Front 4-Leaf Sequential Bi-Fold Gate on Ground Floor (100% INSIDE plot boundary!) */}
               {view === 'gf' && (
                 <g>
-                  <line x1={px(1.2)} y1={py(0.3)} x2={px(19.7)} y2={py(0.3)} stroke="#f59e0b" strokeWidth="4.5" />
-                  <line x1={px(20.2)} y1={py(0.3)} x2={px(23.7)} y2={py(0.3)} stroke="#10b981" strokeWidth="4.5" />
-                  <text x={px(10.5)} y={py(1.55)} textAnchor="middle" fill="#fbbf24" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono">
-                    18&apos;-6&quot; TELESCOPIC SLIDING GATE (SLIDES WEST)
+                  <line x1={px(1.5)} y1={py(0.4)} x2={px(18.8)} y2={py(0.4)} stroke="#f59e0b" strokeWidth="4.5" />
+                  {/* Inward-folded sequential accordion pockets strictly inside West & East piers */}
+                  <polyline points={`${px(1.5)},${py(0.4)} ${px(2.4)},${py(4.6)} ${px(3.2)},${py(0.8)}`} fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 2" />
+                  <polyline points={`${px(18.8)},${py(0.4)} ${px(17.9)},${py(4.6)} ${px(17.1)},${py(0.8)}`} fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 2" />
+                  <line x1={px(19.8)} y1={py(0.4)} x2={px(23.5)} y2={py(0.4)} stroke="#10b981" strokeWidth="4.5" />
+                  <text x={px(10.1)} y={py(1.65)} textAnchor="middle" fill="#fbbf24" fontSize="8.3" fontWeight="700" fontFamily="JetBrains Mono">
+                    4-LEAF BI-FOLD GATE (FOLDS 4&apos;-4&quot; INSIDE PLOT)
                   </text>
-                  <text x={px(21.9)} y={py(1.55)} textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="700" fontFamily="JetBrains Mono">
+                  <text x={px(21.7)} y={py(1.65)} textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="700" fontFamily="JetBrains Mono">
                     WICKET
                   </text>
                 </g>
@@ -409,10 +412,20 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                 DRY ZEN LIGHT-WELL
               </text>
 
+              {/* Integrated 4,500L Overhead Water Tank Penthouse Tower above West Stair Core */}
+              <rect x="336" y="48" width="66" height="78" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" />
+              <rect x="344" y="58" width="50" height="32" fill="#0284c7" fillOpacity="0.55" stroke="#7dd3fc" strokeWidth="1.5" />
+              <text x="369" y="77" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="800" fontFamily="JetBrains Mono">
+                4,500L OHT
+              </text>
+              <text x="369" y="42" textAnchor="middle" fill="#38bdf8" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono">
+                OVERHEAD TANK (+44&apos;-6&quot;)
+              </text>
+
               {/* Operable Roof Skylight Monitor */}
-              <polygon points="348,126 392,98 446,126" fill="#0284c7" fillOpacity="0.35" stroke="#38bdf8" strokeWidth="2" />
-              <text x="398" y="92" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono">
-                OPERABLE MONSOON ROOF SKYLIGHT (STACK EXHAUST ↑)
+              <polygon points="406,126 442,98 476,126" fill="#0284c7" fillOpacity="0.35" stroke="#38bdf8" strokeWidth="2" />
+              <text x="444" y="92" textAnchor="middle" fill="#7dd3fc" fontSize="8.5" fontWeight="700" fontFamily="JetBrains Mono">
+                MONSOON SKYLIGHT ↑
               </text>
 
               {/* 6-Col Rooftop Pool Basin at Bay D-E */}
@@ -499,8 +512,8 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
               </div>
             </div>
             <div className="rounded-lg bg-slate-900/90 p-2.5">
-              <div className="text-[10px] text-slate-400">Sliding Gate</div>
-              <div className="mt-0.5 font-bold text-amber-300">{veh.sliding_gate_ft}&apos; + {veh.wicket_gate_ft}&apos; Wicket</div>
+              <div className="text-[10px] text-slate-400">4-Leaf Bi-Fold Gate</div>
+              <div className="mt-0.5 font-bold text-amber-300">17.3&apos; (0&quot; Trespass)</div>
             </div>
             <div className="rounded-lg bg-slate-900/90 p-2.5">
               <div className="text-[10px] text-slate-400">Entry Throat</div>

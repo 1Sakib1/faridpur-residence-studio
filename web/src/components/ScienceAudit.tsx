@@ -74,7 +74,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-white">
-              Setback Baseline Comparison · The Pavilion House (v4.0: Pourashava vs. Strict BNBC 2020)
+              Setback Baseline Comparison · Terracotta Courtyard Villa (v5.0: Pourashava vs. Strict BNBC 2020)
             </h2>
             <p className="text-xs text-slate-400">
               Click any row to load that exact calculated model into the 3D &amp; 2D Studio. All values computed live by{' '}
