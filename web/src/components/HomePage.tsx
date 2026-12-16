@@ -128,7 +128,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c121c] via-transparent to-[#0c121c]/20 lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#0c121c]" />
             <div className="absolute left-3 top-3 sm:left-4 sm:top-4 flex flex-wrap gap-1.5 sm:gap-2">
               <span className="rounded-lg bg-amber-500 px-2.5 py-1 font-mono text-[10px] sm:text-[11px] font-extrabold text-slate-950 shadow">
-                v11.0 · COMPLETE RE-ARCHITECTURE
+                v12.0 · 1:1 P1 LOCKED IN 3D &amp; CAD
               </span>
               <span className="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] sm:text-[11px] font-semibold text-amber-300 backdrop-blur-md">
                 Photoreal + White CAD + Full MEP
@@ -163,7 +163,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Raised 11&apos;–12&apos; Ceilings · 23.5&apos; Open Lounge · West Road Balconies · Full Septic/UGR MEP
               </p>
               <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                Completely re-engineered from the ground up in <strong className="text-white">v11.0</strong>: real <strong className="text-amber-300">6,880 L Septic Tank, Soak Pit &amp; 10,160 L UGR</strong>, unobstructed <strong className="text-emerald-300">RHD 2-car door clearance</strong> (removed blocking wooden slats!), <strong className="text-sky-300">practical 102 sf × 23&apos;-6&quot; double-height living atrium</strong>, <strong className="text-orange-300">West Main-Road sculptural curved balconies</strong> facing passersby, dedicated <strong className="text-violet-300">GF Laundry</strong>, 6 accurate 3-zone baths, <strong className="text-white">White-default CAD blueprints</strong>, and <strong className="text-amber-200">6 hyper-realistic architectural photos</strong>.
+                Locked 1:1 to your approved <strong className="text-amber-300">P1 Hero architecture</strong> across <strong className="text-white">Live 3D WebGL &amp; White CAD Blueprints (including Sheet A-05 Front Elevation!)</strong>: board-formed concrete twin-legged carport arch (with unobstructed <strong className="text-emerald-300">RHD 2-car door clearance</strong> behind!), continuous S-curve red terracotta brick jali ribbon, arched East portals, projecting 3F West crescent, <strong className="text-sky-300">102 sf × 23&apos;-6&quot; open lounge</strong>, dedicated <strong className="text-violet-300">GF Laundry</strong> &amp; full <strong className="text-cyan-300">6,880L Septic / Soak Pit / 10,160L UGR</strong>.
               </p>
 
               <div className="mt-3.5 flex flex-wrap gap-1.5 font-mono text-[10px]">

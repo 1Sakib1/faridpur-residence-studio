@@ -19,14 +19,14 @@ interface Plans2DProps {
   onToggleUnit: (u: UnitSystem) => void;
 }
 
-type PlanView = 'gf' | 'f1' | 'f2' | 'roof' | 'section';
+type PlanView = 'gf' | 'f1' | 'f2' | 'roof' | 'elevation' | 'section';
 type ZoomLevel = 'fit' | '115' | '140';
 
 export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onToggleUnit }) => {
   const [view, setView] = useState<PlanView>(() => {
     try {
       const p = new URLSearchParams(window.location.search).get('floor') as PlanView | null;
-      if (p && (['gf', 'f1', 'f2', 'roof', 'section'] as const).includes(p)) return p;
+      if (p && (['gf', 'f1', 'f2', 'roof', 'elevation', 'section'] as const).includes(p)) return p;
     } catch {
       // ignore
     }
@@ -161,7 +161,8 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
             ? state.geometry.floors.roof
             : [];
 
-  const openings = view !== 'section' && cad ? cad.openings[view] : { doors: [], windows: [] };
+  const isFloorPlan = view !== 'section' && view !== 'elevation';
+  const openings = isFloorPlan && cad ? cad.openings[view] : { doors: [], windows: [] };
   const plotPoly = `${px(0)},${py(0)} ${px(24.333)},${py(0)} ${px(24.333)},${py(55.667)} ${px(0)},${py(52.0)}`;
 
   const toSvgPoints = (pts: [number, number][]) => pts.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ');
@@ -353,6 +354,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
                 ['f1', '1F · 12\' Lounge & Bed 2'],
                 ['f2', '2F · 23.5\' Atrium & Beds 3–5'],
                 ['roof', '3F · Penthouse & Pool'],
+                ['elevation', 'Front Elevation (P1)'],
                 ['section', 'Section & Heights'],
               ] as [PlanView, string][]
             ).map(([k, lbl]) => (
@@ -384,7 +386,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
               ))}
             </div>
 
-            {view !== 'section' && (
+            {isFloorPlan && (
               <button
                 onClick={() => setShowFurniture((v) => !v)}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
@@ -429,7 +431,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
               {printMode ? 'White CAD' : 'Dark CAD'}
             </button>
 
-            {view !== 'section' && (
+            {isFloorPlan && (
               <div className="flex items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-[11px] font-mono">
                 <ZoomIn className="ml-1.5 mr-1 h-3 w-3 text-slate-400" />
                 {(['fit', '115', '140'] as ZoomLevel[]).map((z) => (
@@ -448,7 +450,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
           </div>
         </div>
 
-        {view !== 'section' ? (
+        {isFloorPlan ? (
           <div className={`overflow-auto rounded-xl border p-2 ${printMode ? 'border-slate-300 bg-white shadow-inner' : 'border-slate-800/80 bg-[#090e16]'}`}>
             <svg viewBox="0 0 564 930" className={svgWidthClass}>
               <defs>
@@ -579,8 +581,13 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
                     <rect x={px(xE) - 5} y={py(yC)} width={10} height={(yE - yC) * S} fill={pal.wallExt} />
                     <rect x={px(xW) - 5} y={py(yC) - 5} width={(xE - xW) * S + 10} height={10} fill={pal.wallExt} />
                     <rect x={px(xW) - 5} y={py(yE) - 5} width={(xE - xW) * S + 10} height={10} fill={pal.wallExt} />
-                    {/* Curved Monolithic Carport West Arch Wall (tucked cleanly at x = 0.67 -> 1.67 leaving 28" West SUV RHD driver gap!) */}
-                    <rect x={px((env.carport_west_inner_ft ?? 1.67) - 0.95)} y={py(yA)} width={0.95 * S} height={(yC - yA) * S} fill={pal.wallExt} rx="2" />
+                    {/* P1 Twin-Legged Curved Concrete Carport Arch: Full West Leg + Short Front East Arch Pier (Open behind y=7' for 64" RHD Sedan Swing!) */}
+                    <rect x={px((env.carport_west_inner_ft ?? 1.67) - 1.0)} y={py(yA - 3.6)} width={1.0 * S} height={(yC - (yA - 3.6)) * S} fill={pal.wallExt} rx="2" />
+                    <rect x={px(Math.min(xE - 3.5, walkX - 0.85))} y={py(yA - 3.6)} width={0.95 * S} height={4.6 * S} fill={pal.wallExt} rx="2" />
+                    <line x1={px((env.carport_west_inner_ft ?? 1.67) - 1.0)} y1={py(yA - 3.6)} x2={px(Math.min(xE - 2.55, walkX + 0.1))} y2={py(yA - 3.6)} stroke={pal.wallExt} strokeWidth="2.2" strokeDasharray="6 3" />
+                    <text x={px((xW + walkX) * 0.5)} y={py(yA - 3.9)} textAnchor="middle" fill={pal.doorStroke} fontSize="6.4" fontWeight="800" fontFamily="JetBrains Mono">
+                      P1 CARPORT ARCH PORTAL (OPEN EAST BEHIND {fmtLen(7.0, unit)} FOR RHD)
+                    </text>
                   </>
                 ) : (
                   <>
@@ -588,6 +595,16 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
                     <rect x={px(xE) - 5} y={py(yA)} width={10} height={(view === 'roof' ? yD - yA : yE - yA) * S} fill={pal.wallExt} />
                     <rect x={px(xW) - 5} y={py(yA) - 5} width={(xE - xW) * S + 10} height={10} fill={pal.wallExt} />
                     <rect x={px(xW) - 5} y={py(view === 'roof' ? yD : yE) - 5} width={(xE - xW) * S + 10} height={10} fill={pal.wallExt} />
+                    {/* P1 S-Curve Perforated Red Terracotta Brick Jali Ribbon Front Projection Line */}
+                    {view === 'f1' && (
+                      <line x1={px(xW - 1.2)} y1={py(yA - 3.6)} x2={px((xW + xE) * 0.52)} y2={py(yA - 3.6)} stroke="#c2410c" strokeWidth="4.2" strokeDasharray="6 2" />
+                    )}
+                    {view === 'f2' && (
+                      <line x1={px((xW + xE) * 0.44)} y1={py(yA - 3.5)} x2={px((xW + xE) * 0.66)} y2={py(yA - 3.5)} stroke="#c2410c" strokeWidth="4.2" strokeDasharray="6 2" />
+                    )}
+                    {view === 'roof' && (
+                      <line x1={px((xW + xE) * 0.50)} y1={py(yA - 2.4)} x2={px(xE + 0.3)} y2={py(yA - 2.4)} stroke="#c2410c" strokeWidth="4.2" strokeDasharray="6 2" />
+                    )}
                   </>
                 )}
               </g>
@@ -968,10 +985,127 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
                   <text x={(unit === 'imperial' ? 10 : 9.8425) * S} y="15" textAnchor="middle" fill={pal.textSub} fontSize="7" fontFamily="JetBrains Mono">{unit === 'imperial' ? "10'" : '3.0 m'}</text>
                 </g>
                 <text x="172" y="18" fill={pal.textMain} fontSize="8.6" fontWeight="800" fontFamily="JetBrains Mono">
-                  THE MONSOON WAVE RESIDENCE · FARIDPUR (v11.0)
+                  THE MONSOON WAVE RESIDENCE · FARIDPUR (v12.0 · P1 LOCKED)
                 </text>
                 <text x="172" y="31" fill={pal.textSub} fontSize="7.3" fontFamily="JetBrains Mono">
                   SHEET A-0{view === 'gf' ? 1 : view === 'f1' ? 2 : view === 'f2' ? 3 : 4} · {view.toUpperCase()} PLAN ({view === 'gf' ? fmtLen(heights.gf, unit) : view === 'f1' ? fmtLen(heights.f1, unit) : view === 'f2' ? fmtLen(heights.f2, unit) : fmtLen(heights.roof_pavilion, unit)} CLG) · {unit === 'imperial' ? 'IMPERIAL' : 'METRIC'}
+                </text>
+              </g>
+            </svg>
+          </div>
+        ) : view === 'elevation' ? (
+          /* SHEET A-05: 1:1 P1-MATCHED ARCHITECTURAL NORTH FRONT ELEVATION (LIVE IMPERIAL <-> METRIC DATUMS!) */
+          <div className={`overflow-auto rounded-xl border p-4 ${printMode ? 'border-slate-300 bg-white shadow-inner' : 'border-slate-800/80 bg-[#090e16]'}`}>
+            <svg viewBox="0 0 700 620" className="mx-auto w-full max-w-[700px]">
+              <defs>
+                <pattern id="brickJaliHatch" width="8" height="6" patternUnits="userSpaceOnUse">
+                  <rect width="8" height="6" fill="#c2410c" fillOpacity="0.16" />
+                  <rect x="0.5" y="0.5" width="5" height="2.2" fill="#b91c1c" fillOpacity="0.72" />
+                  <rect x="4.5" y="3.3" width="3.5" height="2.2" fill="#991b1b" fillOpacity="0.72" />
+                  <rect x="0" y="3.3" width="2" height="2.2" fill="#991b1b" fillOpacity="0.72" />
+                </pattern>
+              </defs>
+              <rect width="700" height="620" fill={pal.bg} />
+
+              {/* Horizontal Architectural Datum Lines (Exact Raised Story Heights: +3', +14', +26', +37.5', +48.5'!) */}
+              {[
+                { y: 540, lbl: `±${fmtLen(0, unit)} LANE` },
+                { y: 516, lbl: `+${fmtLen(3.0, unit)} PLINTH` },
+                { y: 428, lbl: `+${fmtLen(14.0, unit)} 1F (${fmtLen(heights.gf, unit)})` },
+                { y: 332, lbl: `+${fmtLen(26.0, unit)} 2F (${fmtLen(heights.f1, unit)})` },
+                { y: 240, lbl: `+${fmtLen(37.5, unit)} 3F (${fmtLen(heights.f2, unit)})` },
+                { y: 152, lbl: `+${fmtLen(48.5, unit)} ROOF (${fmtLen(heights.roof_pavilion, unit)})` },
+              ].map((d) => (
+                <g key={d.lbl}>
+                  <line x1="88" y1={d.y} x2="555" y2={d.y} stroke={pal.dimLine} strokeWidth="0.7" strokeDasharray="5 3" opacity="0.55" />
+                  <text x="562" y={d.y + 3} fill={pal.textMain} fontSize="8" fontWeight="700" fontFamily="JetBrains Mono">{d.lbl}</text>
+                </g>
+              ))}
+
+              {/* Road / Ground Datum Line */}
+              <line x1="60" y1="540" x2="650" y2="540" stroke={pal.wallExt} strokeWidth="2.4" />
+              <text x="158" y="42" textAnchor="middle" fill={pal.textSub} fontSize="8.5" fontWeight="800" fontFamily="JetBrains Mono">◀ EAST (LEFT IN P1)</text>
+              <text x="488" y="42" textAnchor="middle" fill={pal.doorStroke} fontSize="8.5" fontWeight="800" fontFamily="JetBrains Mono">WEST MAIN-ROAD SIDE (RIGHT IN P1) ▶</text>
+
+              {/* 1. 20° TRUE-SOUTH SOLAR ARRAY + SLEEK CANTILEVERED FLOATING DARK-FASCIA & BURMA-TEAK ROOF CANOPY */}
+              <polygon points="180,108 498,108 486,126 192,126" fill="#0f2c59" fillOpacity="0.88" stroke={pal.wallExt} strokeWidth="1.5" />
+              <text x="339" y="101" textAnchor="middle" fill="#0284c7" fontSize="8" fontWeight="800" fontFamily="JetBrains Mono">20° TRUE-SOUTH 6.38 kW SOLAR ARRAY (9,826 kWh/yr · OHT CONCEALED REAR)</text>
+              <rect x="166" y="132" width="352" height="14" fill="#1e293b" stroke={pal.wallExt} strokeWidth="1.4" />
+              <rect x="174" y="146" width="336" height="8" fill="#b45309" fillOpacity="0.65" />
+
+              {/* 2. 3F SKY PENTHOUSE GLAZING + RIGHT (WEST) PROJECTING SMOOTH CURVED CONCRETE CRESCENT BALCONY */}
+              <rect x="190" y="154" width="308" height="86" fill={pal.voidFill} fillOpacity="0.6" stroke={pal.wallExt} strokeWidth="1.6" />
+              {[255, 320, 385, 445].map((mx) => (
+                <line key={mx} x1={mx} y1="154" x2={mx} y2="240" stroke={pal.wallExt} strokeWidth="1.4" />
+              ))}
+              {/* 3F Right (West) Curved Concrete Crescent Bowl */}
+              <path d="M 358,240 Q 438,254 514,240 L 514,226 Q 438,236 358,226 Z" fill={pal.gridBubble} stroke={pal.wallExt} strokeWidth="1.8" />
+              <path d="M 366,226 Q 438,234 508,226 L 508,200 Q 438,206 366,200 Z" fill={pal.voidFill} fillOpacity="0.45" stroke={pal.winStroke} strokeWidth="1.2" />
+
+              {/* 3. BOARD-FORMED CONCRETE MAIN ENVELOPE (1F & 2F) + EAST ARCHED PORTALS & WEST 2F COVE */}
+              <rect x="150" y="240" width="354" height="188" fill={pal.gridBubble} stroke={pal.wallExt} strokeWidth="1.8" />
+
+              {/* 2F East (Left) Deep Arched-Concrete Portal Balcony */}
+              <path d="M 162,332 L 162,252 L 292,252 Q 332,252 332,292 L 332,332 Z" fill={pal.voidFill} fillOpacity="0.6" stroke={pal.wallExt} strokeWidth="2.2" />
+              {[216, 272].map((mx) => (
+                <line key={`m2-${mx}`} x1={mx} y1="252" x2={mx} y2="332" stroke={pal.wallExt} strokeWidth="1.4" />
+              ))}
+              <rect x="162" y="302" width="170" height="22" fill={pal.voidFill} fillOpacity="0.4" stroke={pal.winStroke} strokeWidth="1.2" />
+
+              {/* 1F East (Left) Deep Arched-Concrete Portal Balcony */}
+              <path d="M 162,428 L 162,344 L 292,344 Q 332,344 332,384 L 332,428 Z" fill={pal.voidFill} fillOpacity="0.6" stroke={pal.wallExt} strokeWidth="2.2" />
+              {[216, 272].map((mx) => (
+                <line key={`m1-${mx}`} x1={mx} y1="344" x2={mx} y2="428" stroke={pal.wallExt} strokeWidth="1.4" />
+              ))}
+              <rect x="162" y="398" width="170" height="22" fill={pal.voidFill} fillOpacity="0.4" stroke={pal.winStroke} strokeWidth="1.2" />
+
+              {/* 2F West (Right) Nested Curved-Cove Balcony */}
+              <rect x="378" y="256" width="114" height="76" fill={pal.voidFill} fillOpacity="0.55" stroke={pal.wallExt} strokeWidth="1.5" />
+              <rect x="378" y="304" width="114" height="24" fill={pal.voidFill} fillOpacity="0.4" stroke={pal.winStroke} strokeWidth="1.2" />
+
+              {/* 4. P1-EXACT CONTINUOUS S-CURVE PERFORATED RED TERRACOTTA BRICK JALI RIBBON!! */}
+              <path
+                d="M 150,210 L 328,210 C 378,210 388,288 410,334 C 428,370 462,388 532,388 L 532,428 L 352,428 C 316,428 310,350 288,302 C 266,254 228,244 150,244 Z"
+                fill="url(#brickJaliHatch)"
+                stroke="#9a3412"
+                strokeWidth="2.2"
+              />
+              <text x="236" y="231" textAnchor="middle" fill="#9a3412" fontSize="7.4" fontWeight="800" fontFamily="JetBrains Mono">3F BRICK CREST</text>
+              <text x="444" y="412" textAnchor="middle" fill="#9a3412" fontSize="7.6" fontWeight="800" fontFamily="JetBrains Mono">1F CARPORT-TOP BRICK PARAPET</text>
+
+              {/* 5. GROUND FLOOR: P1 TWIN-LEGGED MONOLITHIC CURVED CONCRETE CARPORT ARCH + OPEN EAST WALKWAY! */}
+              {/* Glazed Teak Reception Entry Portal on Left/East */}
+              <rect x="150" y="428" width="102" height="88" fill={pal.septicFill} fillOpacity="0.4" stroke={pal.doorStroke} strokeWidth="1.6" />
+              <text x="201" y="468" textAnchor="middle" fill={pal.doorStroke} fontSize="7.5" fontWeight="800" fontFamily="JetBrains Mono">GLAZED FOYER</text>
+              <text x="201" y="480" textAnchor="middle" fill="#047857" fontSize="6.8" fontWeight="700" fontFamily="JetBrains Mono">OPEN WALKWAY</text>
+              <text x="201" y="492" textAnchor="middle" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="JetBrains Mono">(0 BLOCKING SLATS)</text>
+
+              {/* Twin-Legged Curved Concrete Carport U-Arch (Right/West-Center) */}
+              <path
+                d="M 252,516 L 252,462 Q 252,428 286,428 L 498,428 Q 532,428 532,462 L 532,516 L 512,516 L 512,468 Q 512,444 486,444 L 298,444 Q 272,444 272,468 L 272,516 Z"
+                fill={pal.gridBubble}
+                stroke={pal.wallExt}
+                strokeWidth="2.2"
+              />
+              {/* Parked RHD Family Sedan (Left) & Toyota Corolla Cross (Right) Front Silhouettes */}
+              <rect x="292" y="476" width="82" height="38" rx="8" fill={pal.carFill2} stroke={pal.carStroke2} strokeWidth="1.5" />
+              <text x="333" y="499" textAnchor="middle" fill={pal.carText} fontSize="7.4" fontWeight="800" fontFamily="JetBrains Mono">SEDAN (RHD)</text>
+              <rect x="404" y="468" width="86" height="46" rx="9" fill={pal.carFill1} stroke={pal.carStroke1} strokeWidth="1.5" />
+              <text x="447" y="495" textAnchor="middle" fill={pal.carText} fontSize="7.4" fontWeight="800" fontFamily="JetBrains Mono">COROLLA CROSS</text>
+
+              {/* Folded Bi-Fold Gate Leaves (Open Inside Piers — Zero Overhead Bar!) */}
+              <rect x="522" y="472" width="38" height="68" fill="#92400e" fillOpacity="0.72" stroke={pal.wallExt} strokeWidth="1.5" />
+              <rect x="108" y="472" width="38" height="68" fill="#92400e" fillOpacity="0.72" stroke={pal.wallExt} strokeWidth="1.5" />
+              <text x="541" y="466" textAnchor="middle" fill={pal.textSub} fontSize="6.8" fontWeight="700" fontFamily="JetBrains Mono">BI-FOLD GATE</text>
+
+              {/* Title Block */}
+              <g transform="translate(88, 566)">
+                <rect x="0" y="0" width="524" height="40" rx="6" fill={pal.gridBubble} stroke={pal.dimLine} strokeWidth="1.1" />
+                <text x="16" y="17" fill={pal.textMain} fontSize="8.8" fontWeight="800" fontFamily="JetBrains Mono">
+                  SHEET A-05 · NORTH FRONT ARCHITECTURAL ELEVATION (1:1 MATCH TO APPROVED P1 HERO)
+                </text>
+                <text x="16" y="31" fill={pal.textSub} fontSize="7.5" fontFamily="JetBrains Mono">
+                  THE MONSOON WAVE RESIDENCE · FARIDPUR (v12.0) · RAISED 11&apos;/12&apos;/11.5&apos;/11&apos; · BOARD-FORMED CONCRETE &amp; TERRACOTTA JALI
                 </text>
               </g>
             </svg>

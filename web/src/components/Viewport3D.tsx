@@ -442,12 +442,12 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         <div className="pointer-events-none hidden lg:block absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/80 bg-slate-950/85 px-4 py-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-orange-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
-              v11.0 · RAISED 11&apos;–12&apos; · WEST BALCS · FULL MEP
+              v12.0 · 1:1 P1 HERO LOCKED · FULL MEP
             </span>
             <h2 className="text-sm font-bold text-white">{morphology.name}</h2>
           </div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-            Sculptural <strong className="text-emerald-300">curved front &amp; West Main-Road balconies</strong> · practical <strong className="text-amber-300">102 sf × 23&apos;-6&quot; open-ceiling lounge</strong> · unobstructed <strong className="text-sky-300">RHD 2-car carport</strong> (0 slats!) · toggle <strong className="text-cyan-300">X-Ray</strong> to see 11 cols + Septic/Soak/UGR!
+            Exact <strong className="text-amber-300">P1 twin-legged concrete carport arch &amp; continuous S-curve brick ribbon</strong> · arched East portals &amp; projecting 3F West crescent · practical <strong className="text-emerald-300">102 sf × 23&apos;-6&quot; open lounge</strong> · toggle <strong className="text-cyan-300">X-Ray</strong> for 11 cols + Septic/UGR!
           </p>
         </div>
 

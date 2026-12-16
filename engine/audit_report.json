@@ -2,8 +2,8 @@
   "comparison_matrix": [
     {
       "key": "monsoon_wave__pourashava",
-      "code": "V11",
-      "name": "The Monsoon Wave Residence (v11.0)",
+      "code": "V12",
+      "name": "The Monsoon Wave Residence (v12.0)",
       "setback": "Pourashava",
       "enclosed_sqft": 2872,
       "balcony_sqft": 828,
@@ -19,8 +19,8 @@
     },
     {
       "key": "monsoon_wave__bnbc",
-      "code": "V11",
-      "name": "The Monsoon Wave Residence (v11.0)",
+      "code": "V12",
+      "name": "The Monsoon Wave Residence (v12.0)",
       "setback": "Strict BNBC",
       "enclosed_sqft": 2465,
       "balcony_sqft": 700,

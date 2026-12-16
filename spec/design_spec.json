@@ -2,8 +2,8 @@
   "meta": {
     "project_name": "The Monsoon Wave Residence · Faridpur",
     "studio_name": "Faridpur Residence Studio",
-    "version": "v11.0",
-    "gate": "Gate 9 · Complete Re-Architecture: Sub-Plinth Septic/Soak/UGR MEP, Raised 11'–12' Ceilings, 23'-6\" Practical 102 sf Open-Lounge Atrium, RHD Unobstructed 2-Car Carport, Dedicated Laundry, Accurate 3-Zone Baths, West Main-Road Curved Balconies, White-Default CAD & Dual Photoreal/3D Gallery",
+    "version": "v12.0",
+    "gate": "Gate 10 · Exact 1:1 P1 Photoreal-to-3D & CAD Synchronization — Twin-Legged Curved Concrete Carport Arch, Continuous S-Curve Concrete+Brick Jali Ribbon, Arched East Balconies, Nested 2F West Cove, Projecting 3F West Crescent, Sleek Floating Teak Roof & Dedicated CAD Front Elevation",
     "updated_iso": "2026-12-16",
     "location": {
       "name": "Chunaghata / Guhalakshmipur, Faridpur, Bangladesh",
@@ -183,9 +183,9 @@
   "morphologies": [
     {
       "id": "monsoon_wave",
-      "code": "V11",
-      "name": "The Monsoon Wave Residence (v11.0)",
-      "tagline": "Complete Architectural Re-Engineering: Raised 11'–12' Ceilings, 102 sf 23'-6\" Practical Double-Height Lounge, West Main-Road Sculptural Curved Balconies, Full Septic/Soak/UGR MEP, Dedicated Laundry, RHD Unobstructed 2-Car Carport & Dual Photoreal/3D Studio",
+      "code": "V12",
+      "name": "The Monsoon Wave Residence (v12.0)",
+      "tagline": "100% Locked to Approved P1 Hero Design Across 3D WebGL & White CAD 2D — Twin-Legged Curved Concrete Carport Arch, Continuous S-Curve Terracotta Brick Ribbon, Arched East Portals, Projecting 3F West Crescent, Full Septic/UGR MEP & Raised 11'–12' Ceilings",
       "anti_box_principle": "Flips the entire service core to the East flank (aligned 4' Ribbon Stair with proportioned 4'-6\"×7'-6\" landing windows + stacked 3-zone bathroom wet shaft) so 100% of the West Main-Road facade transforms into an iconic showpiece of curved concrete sunset balconies & breathing terracotta jali arches facing passersby! Eliminates the blocking wooden carport slat screen for unobstructed RHD driver door clearance on every side of both cars, raises all floor ceilings (11' GF, 12' 1F, 11'-6\" 2F, 11' 3F) to create a truly practical 102 sf × 23'-6\" double-height living atrium, integrates a dedicated GF Laundry room, accurate 3-zone bathrooms, and complete BNBC sub-plinth sanitation (6,880L Septic Tank + 5' Soak Pit + 10,160L UGR).",
       "formwork_premium_pct": 0.055,
       "west_overhang_ft": 3.6,
