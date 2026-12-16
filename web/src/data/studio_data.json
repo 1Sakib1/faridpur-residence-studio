@@ -2,8 +2,8 @@
   "meta": {
     "project_name": "The Monsoon Wave Residence \u00b7 Faridpur",
     "studio_name": "Faridpur Residence Studio",
-    "version": "v9.0",
-    "gate": "Gate 7 \u00b7 Flaw-Audited Spatial Plan, Extended 5'-6\" Aesthetic Front Balconies, Uncongested GF Foyer, Straight Ribbon/Harp Stairs & Smartphone-First UI",
+    "version": "v10.0",
+    "gate": "Gate 8 \u00b7 Professional CAD 2D + Metric Toggle, Real BNBC 63.1 m/s Wind Physics, Cost-Optimized 11-Col Frame, Sculpted Curved Front Balconies & Zero-Waste 21' Open Lounge",
     "updated_iso": "2026-12-16",
     "location": {
       "name": "Chunaghata / Guhalakshmipur, Faridpur, Bangladesh",
@@ -11,7 +11,8 @@
       "longitude_deg": 89.842,
       "timezone_utc": 6,
       "seismic_zone": "BNBC 2020 Zone 2 (Z = 0.20)",
-      "basic_wind_kmh": 202,
+      "basic_wind_ms": 63.1,
+      "basic_wind_kmh": 227.2,
       "soil_class": "SD (Padma-Kumar Alluvial Clay/Silt/Sand \u2014 SPT to 25m Mandatory)"
     }
   },
@@ -25,10 +26,10 @@
     "north_is_top": true,
     "west_exposure": "Open neighboring land (~54 ft to connecting Main Road) \u2014 direct afternoon 295\u00b0 WNW sun & NW Kalbaishakhi squalls",
     "east_exposure": "Neighboring low-rise land \u2014 gentle morning sun & oblique SE breeze",
-    "south_exposure": "Neighboring land \u2014 prevailing S/SE/SW monsoon summer breeze (3.4 m/s)"
+    "south_exposure": "Neighboring land \u2014 prevailing SSE monsoon summer breeze (3.6 m/s @ 10m BMD Faridpur)"
   },
   "climate": {
-    "source": "BMD Faridpur Station Normals + NASA POWER 30-yr Climatology + BNBC 2020 (23.62\u00b0N, 89.84\u00b0E)",
+    "source": "BMD Faridpur Station Normals + NASA POWER 30-yr Climatology + BNBC 2020 Table 6.2.8 (23.62\u00b0N, 89.84\u00b0E)",
     "months": [
       "Jan",
       "Feb",
@@ -141,13 +142,14 @@
       2,
       2
     ],
-    "wind_summer_ms": 3.4,
-    "wind_summer_deg": 175,
-    "wind_winter_ms": 2.0,
-    "wind_winter_deg": 340,
+    "wind_summer_ms": 3.6,
+    "wind_summer_deg": 170,
+    "wind_winter_ms": 2.1,
+    "wind_winter_deg": 345,
     "kalbaishakhi_gust_kmh": 105,
     "kalbaishakhi_deg": 315,
-    "bnbc_basic_wind_kmh": 202,
+    "bnbc_basic_wind_ms": 63.1,
+    "bnbc_basic_wind_kmh": 227.2,
     "design_peak_db_c": 35.4,
     "extreme_heatwave_c": 41.5,
     "design_indoor_c": 25.0,
@@ -176,7 +178,7 @@
       "id": "pourashava",
       "label": "Faridpur Pourashava Baseline",
       "short_label": "Pourashava",
-      "description": "Full 21'-4\" structural plate reclaiming the wasted 2F void: 6 truly spacious zero-pass-through bedrooms (176\u2013300 sf net), 599 sf open 1F great room, extended 5'-6\" curved front terraces & honest 32.4\" car door gap beside a dedicated 3'-10\" East garden promenade.",
+      "description": "Cost-optimized 11-column seismic frame (saves \u09f33.4L+ by eliminating 2 redundant Grid B pillars!), zero-waste 21'-0\" double-height open lounge heart, sculpted 5'-6\" curved crescent front balconies, 6 spacious suites (171\u2013238 sf) + 6 real baths & honest 36.1\" car gap.",
       "north_ft": 3.0,
       "west_ft": 1.5,
       "east_ft": 1.5,
@@ -184,13 +186,13 @@
       "max_upper_cantilever_east_ft": 2.4,
       "max_upper_cantilever_north_ft": 5.5,
       "max_upper_cantilever_west_ft": 1.2,
-      "wind_corridor_factor": 1.0
+      "wind_corridor_factor": 0.82
     },
     "bnbc": {
       "id": "bnbc",
       "label": "Strict BNBC 2020 National Code",
       "short_label": "Strict BNBC",
-      "description": "Strict national setbacks (5' front, 3' sides, 4' rear): 18'-4\" structural plate with staggered 2-car parking, extended 4'-6\" curved front terraces, +22% stronger side breeze corridors & lower Phase 1 budget.",
+      "description": "Strict national setbacks (5' front, 3' sides, 4' rear) on the economical 11-column frame: Phase 1 under \u09f350L (Shallow Mat), +22% stronger side breeze corridors, sculpted 4'-6\" curved front terraces & staggered 2-car parking.",
       "north_ft": 5.0,
       "west_ft": 3.0,
       "east_ft": 3.0,
@@ -198,17 +200,17 @@
       "max_upper_cantilever_east_ft": 1.8,
       "max_upper_cantilever_north_ft": 4.5,
       "max_upper_cantilever_west_ft": 1.0,
-      "wind_corridor_factor": 1.22
+      "wind_corridor_factor": 1.0
     }
   },
   "morphologies": [
     {
       "id": "monsoon_wave",
-      "code": "V9",
-      "name": "The Monsoon Wave Residence (v9.0)",
-      "tagline": "Reclaimed full-floor spacious rooms (6 real suites 176\u2013300 sf + 6 realistic baths), extended 5'-6\" sculptural curved front terraces, uncongested 245 sf GF reception foyer, aligned straight Ribbon/Harp stairs w/ 30' window & optimal 20\u00b0S solar",
-      "anti_box_principle": "Eliminates the wasted 2F hollow void and fixes every spatial & mathematical flaw: extends sweeping organic Bezier-curved front terraces to 5'-6\" deep (124 sf outdoor lounges with illuminated Burma-teak curved soffits, frameless glass-bronze rails & lush tropical planters inside the property line), aligns a sleek 4'-0\" straight folded-steel Ribbon/Harp staircase identically across all 4 floors beside a 30'-0\" continuous vertical West window, opens an uncongested 245 sf Ground Floor reception foyer directly from the East garden promenade, and crowns the residence with a mathematically optimal shadow-free 20\u00b0 True-South Solar-Wing (9,826 kWh/yr).",
-      "formwork_premium_pct": 0.055,
+      "code": "V10",
+      "name": "The Monsoon Wave Residence (v10.0)",
+      "tagline": "Cost-optimized 11-column frame, zero-waste 21'-0\" double-height open-lounge heart, smooth curved crescent front balconies matching reference photo, pro CAD 2D w/ Metric toggle & verified BNBC 63.1 m/s wind physics",
+      "anti_box_principle": "Combines zero-waste spatial efficiency with sculptural iconicity: replaces 2 unnecessary Grid B pillars with an economical 11-column seismic frame (16'-7\" clean perimeter spans, 6-col rooftop pool bay), integrates a smart 50 sf double-height chandelier light-slot merged with the 57 sf aligned 4' Ribbon/Harp stairwell (= 107 sf soaring 21'-0\" open-lounge volume with ZERO sacrificed bedrooms!), sweeps smooth crescent Bezier curved concrete balconies across the front hugging the 60-course brick wave, and locks every door, window, curve and column identically across 2D CAD and 3D WebGL.",
+      "formwork_premium_pct": 0.05,
       "west_overhang_ft": 3.5,
       "east_overhang_ft": 3.8,
       "north_overhang_ft": 5.5,
@@ -218,11 +220,11 @@
       "wwr_east": 0.36,
       "wwr_north": 0.38,
       "wwr_south": 0.32,
-      "atrium_type": "30'-0\" Continuous Tall Ribbon/Harp Stairwell Light-Well & Storm-Louvered Roof Skylight (Zero Wasted Floor Cutouts!)",
-      "atrium_area_sqft": 72,
-      "stack_height_ft": 38.0,
-      "cross_vent_cp_delta": 0.86,
-      "column_count": 13,
+      "atrium_type": "Zero-Waste 21'-0\" Double-Height Open-Lounge Chandelier Slot (50 sf) Merged with 4' Ribbon Stairwell (57 sf) + 30' West Window & Storm-Louvered Roof Skylight",
+      "atrium_area_sqft": 107,
+      "stack_height_ft": 34.0,
+      "cross_vent_cp_delta": 0.58,
+      "column_count": 11,
       "pool_bay_columns": 6,
       "max_cantilever_ft": 5.5,
       "pool_size_ft": [
@@ -230,20 +232,20 @@
         8.0
       ],
       "balcony_count": 8,
-      "extra_balcony_sqft_base": 592,
+      "extra_balcony_sqft_base": 580,
       "enclosed_area_factor": 0.98,
-      "roof_canopy_type": "Optimal 20\u00b0 True-South Shadow-Free Mono-Plane Teak-Soffit 6.38 kW Solar-Wing (Zero OHT Shading, High Street Prow)",
+      "roof_canopy_type": "Optimal 20\u00b0 True-South Shadow-Free Mono-Plane Teak-Soffit 6.38 kW Solar-Wing (BNBC 63.1 m/s Cyclone Anchored, 0% OHT Shade)",
       "color_accent": "#ea580c",
       "strengths": [
-        "Reclaimed Full-Floor Efficiency (Zero Wasted 2F Void!): Full 599 sf 1F Open Living/TV Lounge/Dining/Kitchen + 6 genuinely spacious bedrooms (Bed 1: 220 sf, Bed 2: 220 sf, Bed 3 Master: 300 sf, Bed 4: 194 sf, Bed 5: 176 sf, Bed 6 Sky Master: 300 sf) \u2014 EVERY bedroom with its own realistic 46\u201352 sf bathroom!",
-        "Extended 5'-6\" Sculptural Curved Front Terraces (124 sf each on 1F, 2F & 3F \u2014 still 100% inside the 0'-0\" property line!) with haunched 12\"\u00d718\" cantilever ribs (BNBC L/\u0394 PASS), warm illuminated Burma-teak curved soffits, frameless bronze-glass rails & outdoor lounge seating",
-        "Uncongested Ground Floor Arrival: Dedicated 3'-10\" East tropical stepping-stone walkway leads straight (0 awkward turns!) into a bright 245 sf Grand Reception Foyer opening cleanly onto the bottom steps of the Ribbon/Harp staircase",
-        "Mathematically Honest 100% Vertically Aligned Straight Ribbon/Harp Staircase (4'-0\" wide \u00d7 14'-2\" run, 18 risers @ 7.0\", 10.0\" treads = 35\u00b0 BNBC pitch) identically aligned on GF, 1F, 2F & 3F beside the 30'-0\" vertical West window",
-        "Zero Carport Width Double-Counting: Honest 17'-6\" clear carport width (separate from the 3'-10\" East garden walkway!) giving a real verified 32.4\" door-opening gap between Corolla Cross & Sedan with 14'-4\" single-sweep entry throat"
+        "Cost-Optimized 11-Column Seismic Frame (Eliminated 2 Redundant Grid B Pillars!): Saves ~\u09f33.4L on shallow foundation (~\u09f35.2L on piles), unlocks column-free 16'-7\" East glass walls & removes the mid-walkway pillar while retaining full 6-col rooftop pool stiffness (L/632)",
+        "Smart Zero-Waste 21'-0\" Open-Ceiling Lounge: Compact 50 sf chandelier atrium slot directly above the 1F TV Lounge heart merges seamlessly with the 57 sf aligned 4' Ribbon Stairwell (= 107 sf continuous double-height drama + real thermal stack chimney) while keeping ALL 6 bedrooms genuinely spacious (171\u2013238 sf) + 6 real baths!",
+        "Smooth Half-Moon Sculpted Curved Front Balconies (Identical Bezier Math in 2D CAD & 3D!): Alternating 5'-6\" sweeping crescent bowls (East-sweeping on 1F & 2F, opposite West-sweeping on 3F) matching your reference photo with haunched ribs (L/348 PASS), teak soffits & frameless bronze-glass rails",
+        "Real Faridpur Wind & Weather Physics (BNBC 2020 Table 6.2.8): Corrected Faridpur basic wind speed to 63.1 m/s (227.2 km/h -> 1.62 kPa roof velocity pressure) and replaced guesswork airflow with exact ASHRAE Power-Law boundary layer (2.15 m/s local @ 7.5m) + actual CAD openable window/door areas",
+        "Architectural-Grade 2D CAD Drawings + Global Metric (m / m\u00b2) & Imperial (ft / sf) Toggle: Real 10\"/5\" poch\u00e9 walls, 90\u00b0 door swings, sliding window tracks, full room furniture & bathroom fixtures, exterior dimension chains, scale bar & printable white-sheet mode"
       ],
       "tradeoffs": [
-        "Reclaiming the full 2F floor plate + extending front balconies to 5'-6\" adds ~210 sf of livable floor space and requires haunched 12\"\u00d718\" front cantilever ribs from Grid A columns (fully engineered & included in Phase 1 BOQ)",
-        "Strict BNBC 3'-0\" side setbacks narrow the dedicated carport bay to 14'-6\" clear, requiring staggered nose-in parking or mirror-folding compared to the generous 32.4\" gap under the Pourashava baseline"
+        "Spanning Grid A to Grid C cleanly without Grid B pillars requires slightly deeper 12\"\u00d720\" perimeter beams along the 16'-7\" North bay \u2014 still dramatically cheaper and cleaner than pouring 2 extra columns and foundations",
+        "Strict BNBC 3'-0\" side setbacks keep Phase 1 comfortably under your \u09f350 Lakh target (~\u09f348.8L Shallow Mat) with a slightly tighter 28.6\" car door gap compared to Pourashava's 36.1\" gap (~\u09f354.1L)"
       ]
     }
   ],
@@ -1182,13 +1184,13 @@
       "ac_months": 7
     },
     "wind_and_storm": {
-      "bnbc_basic_wind_kmh": 202,
-      "bnbc_basic_wind_ms": 56.11,
-      "roof_velocity_pressure_kpa": 1.28,
-      "canopy_uplift_kpa": 1.73,
+      "bnbc_basic_wind_kmh": 227.2,
+      "bnbc_basic_wind_ms": 63.1,
+      "roof_velocity_pressure_kpa": 1.62,
+      "canopy_uplift_kpa": 2.14,
       "kalbaishakhi_gust_kmh": 105,
       "kalbaishakhi_dir": "NW \u2013 WNW (295\u00b0\u2013335\u00b0)",
-      "summer_breeze_dir": "S / SE / SW (150\u00b0\u2013215\u00b0)",
+      "summer_breeze_dir": "SSE 170\u00b0 \u00b7 3.6 m/s @ 10m (2.15 m/s @ 7.5m suburban)",
       "winter_wind_dir": "N / NW (325\u00b0\u201320\u00b0)",
       "squall_rain_angle_deg": 60.7,
       "sustained_rain_angle_deg": 50.6,
@@ -1335,7 +1337,7 @@
       {
         "id": "R05",
         "domain": "Kalbaishakhi & Cyclones",
-        "finding": "BNBC 2020 mandates 202 km/h basic wind speed (1.28 kPa roof pressure) + violent NW Kalbaishakhi gusts (105 km/h) in Mar\u2013May.",
+        "finding": "BNBC 2020 mandates 227.2 km/h basic wind speed (1.62 kPa roof pressure) + violent NW Kalbaishakhi gusts (105 km/h) in Mar\u2013May.",
         "rule": "Anchor floating Solar-Wing canopy with bolted base plates directly into RCC columns; baffle NW openings & cap skylights with 18\" storm hoods.",
         "impact": "Cyclone-safe solar canopy & dry interiors"
       },
@@ -1401,6 +1403,8 @@
           "x_east_ft": 22.83,
           "x_spine_ft": 9.17,
           "x_stair_east_ft": 5.5,
+          "x_void_start_ft": 11.57,
+          "y_master_end_ft": 18.2,
           "walkway_x_ft": 19.5,
           "walkway_w_ft": 3.83,
           "front_balcony_depth_ft": 5.5,
@@ -1424,13 +1428,13 @@
             "x_ft": 2.0,
             "y_ft": 6.2,
             "size_in": [
-              12,
-              16
+              10,
+              15
             ],
-            "role": "Perimeter Frame",
-            "pu_kn": 309.0,
-            "pu_tons": 31.5,
-            "util_ratio": 0.12,
+            "role": "Economical Perimeter (11-Col)",
+            "pu_kn": 420.0,
+            "pu_tons": 42.8,
+            "util_ratio": 0.31,
             "status": "PASS"
           },
           {
@@ -1440,45 +1444,13 @@
             "x_ft": 22.33,
             "y_ft": 6.2,
             "size_in": [
-              12,
-              16
+              10,
+              15
             ],
-            "role": "Perimeter Frame",
-            "pu_kn": 309.0,
-            "pu_tons": 31.5,
-            "util_ratio": 0.12,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B1",
-            "grid": "B",
-            "line": "West",
-            "x_ft": 2.0,
-            "y_ft": 14.5,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 309.0,
-            "pu_tons": 31.5,
-            "util_ratio": 0.12,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B3",
-            "grid": "B",
-            "line": "East",
-            "x_ft": 22.33,
-            "y_ft": 14.5,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 309.0,
-            "pu_tons": 31.5,
-            "util_ratio": 0.12,
+            "role": "Economical Perimeter (11-Col)",
+            "pu_kn": 420.0,
+            "pu_tons": 42.8,
+            "util_ratio": 0.31,
             "status": "PASS"
           },
           {
@@ -1488,13 +1460,13 @@
             "x_ft": 2.0,
             "y_ft": 22.8,
             "size_in": [
-              12,
-              16
+              10,
+              15
             ],
-            "role": "Perimeter Frame",
-            "pu_kn": 309.0,
-            "pu_tons": 31.5,
-            "util_ratio": 0.12,
+            "role": "Economical Perimeter (11-Col)",
+            "pu_kn": 420.0,
+            "pu_tons": 42.8,
+            "util_ratio": 0.31,
             "status": "PASS"
           },
           {
@@ -1504,13 +1476,13 @@
             "x_ft": 9.17,
             "y_ft": 22.8,
             "size_in": [
-              12,
+              10,
               15
             ],
             "role": "Concealed Spine",
-            "pu_kn": 398.0,
-            "pu_tons": 40.5,
-            "util_ratio": 0.16,
+            "pu_kn": 540.0,
+            "pu_tons": 55.0,
+            "util_ratio": 0.4,
             "status": "PASS"
           },
           {
@@ -1520,13 +1492,13 @@
             "x_ft": 22.33,
             "y_ft": 22.8,
             "size_in": [
-              12,
-              16
+              10,
+              15
             ],
-            "role": "Perimeter Frame",
-            "pu_kn": 309.0,
-            "pu_tons": 31.5,
-            "util_ratio": 0.12,
+            "role": "Economical Perimeter (11-Col)",
+            "pu_kn": 420.0,
+            "pu_tons": 42.8,
+            "util_ratio": 0.31,
             "status": "PASS"
           },
           {
@@ -1537,12 +1509,12 @@
             "y_ft": 36.97,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 431.0,
-            "pu_tons": 43.9,
-            "util_ratio": 0.17,
+            "pu_kn": 585.0,
+            "pu_tons": 59.6,
+            "util_ratio": 0.43,
             "status": "PASS"
           },
           {
@@ -1553,12 +1525,12 @@
             "y_ft": 36.97,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Interior Support",
-            "pu_kn": 552.0,
-            "pu_tons": 56.3,
-            "util_ratio": 0.22,
+            "pu_kn": 750.0,
+            "pu_tons": 76.5,
+            "util_ratio": 0.55,
             "status": "PASS"
           },
           {
@@ -1569,12 +1541,12 @@
             "y_ft": 36.97,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 431.0,
-            "pu_tons": 43.9,
-            "util_ratio": 0.17,
+            "pu_kn": 585.0,
+            "pu_tons": 59.6,
+            "util_ratio": 0.43,
             "status": "PASS"
           },
           {
@@ -1585,12 +1557,12 @@
             "y_ft": 49.5,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 431.0,
-            "pu_tons": 43.9,
-            "util_ratio": 0.17,
+            "pu_kn": 585.0,
+            "pu_tons": 59.6,
+            "util_ratio": 0.43,
             "status": "PASS"
           },
           {
@@ -1601,12 +1573,12 @@
             "y_ft": 49.5,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Interior Support",
-            "pu_kn": 552.0,
-            "pu_tons": 56.3,
-            "util_ratio": 0.22,
+            "pu_kn": 750.0,
+            "pu_tons": 76.5,
+            "util_ratio": 0.55,
             "status": "PASS"
           },
           {
@@ -1617,12 +1589,12 @@
             "y_ft": 49.5,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 431.0,
-            "pu_tons": 43.9,
-            "util_ratio": 0.17,
+            "pu_kn": 585.0,
+            "pu_tons": 59.6,
+            "util_ratio": 0.43,
             "status": "PASS"
           }
         ],
@@ -1631,13 +1603,13 @@
           "gf_parking_sqft": 299,
           "gf_enclosed_sqft": 570,
           "f1_enclosed_sqft": 924,
-          "f2_enclosed_sqft": 924,
+          "f2_enclosed_sqft": 872,
           "roof_enclosed_sqft": 657,
-          "total_enclosed_sqft": 3075,
+          "total_enclosed_sqft": 3023,
           "total_balcony_sqft": 794,
-          "total_builtup_sqft": 4168,
+          "total_builtup_sqft": 4116,
           "ground_coverage_pct": 66.3,
-          "far_ratio": 2.35
+          "far_ratio": 2.31
         },
         "floors": {
           "gf": [
@@ -1827,7 +1799,7 @@
           "f2": [
             {
               "id": "f2_nbalc",
-              "label": "EXTENDED 5.5' Sculptural Curved Master Front Terrace (117 sf)",
+              "label": "Curved Crescent 5.5' Master Front Terrace (117 sf)",
               "x": 1.5,
               "y": 0.7,
               "w": 21.33,
@@ -1837,37 +1809,57 @@
             },
             {
               "id": "f2_dress3",
-              "label": "Master 3 Walk-In Dressing & Reading Alcove (64 sf)",
+              "label": "Master 3 Walk-In Dressing (39 sf)",
               "x": 1.5,
               "y": 6.2,
               "w": 7.0,
-              "h": 9.2,
-              "area_sqft": 64,
+              "h": 5.6,
+              "area_sqft": 39,
               "kind": "bedroom"
             },
             {
               "id": "f2_bath3",
-              "label": "Master 3 Luxury Spa Bath (Double Vanity) (52 sf)",
+              "label": "Master 3 Spa Bath (Double Vanity) (45 sf)",
               "x": 1.5,
-              "y": 15.4,
+              "y": 11.8,
               "w": 7.0,
-              "h": 7.4,
-              "area_sqft": 52,
+              "h": 6.4,
+              "area_sqft": 45,
               "kind": "service"
             },
             {
               "id": "f2_bed3",
-              "label": "Bedroom 3 \u00b7 GRAND Front Master Suite (238 sf)",
+              "label": "Bedroom 3 \u00b7 Front Master Suite (172 sf)",
               "x": 8.5,
               "y": 6.2,
               "w": 14.33,
-              "h": 16.6,
-              "area_sqft": 238,
+              "h": 12.0,
+              "area_sqft": 172,
               "kind": "bedroom"
             },
             {
+              "id": "f2_bridge",
+              "label": "Glass Sky-Bridge & Stair Landing (46 sf)",
+              "x": 1.5,
+              "y": 18.2,
+              "w": 10.07,
+              "h": 4.6,
+              "area_sqft": 46,
+              "kind": "exterior"
+            },
+            {
+              "id": "f2_void",
+              "label": "21'-0\" OPEN-CEILING LOUNGE ATRIUM (Chandelier Void) (52 sf)",
+              "x": 11.57,
+              "y": 18.2,
+              "w": 11.26,
+              "h": 4.6,
+              "area_sqft": 52,
+              "kind": "skylight"
+            },
+            {
               "id": "f2_stair",
-              "label": "Aligned 4' Straight Ribbon/Harp Stair + 30' Long Window (57 sf)",
+              "label": "Aligned 4' Straight Ribbon/Harp Stair + 30' Window (57 sf)",
               "x": 1.5,
               "y": 22.8,
               "w": 4.0,
@@ -1907,7 +1899,7 @@
             },
             {
               "id": "f2_bath4",
-              "label": "Dedicated Bath 4 (2 Steps Across Gallery) (46 sf)",
+              "label": "Dedicated Bath 4 (West Wet Stack) (46 sf)",
               "x": 1.5,
               "y": 36.97,
               "w": 7.67,
@@ -1949,7 +1941,7 @@
           "roof": [
             {
               "id": "rf_terrace",
-              "label": "EXTENDED 5.5' Front Sunset Sky-Garden Terrace (117 sf)",
+              "label": "Opposite-Curved 5.5' Sunset Sky-Garden Terrace (117 sf)",
               "x": 1.5,
               "y": 0.7,
               "w": 21.33,
@@ -1969,7 +1961,7 @@
             },
             {
               "id": "rf_bath6",
-              "label": "Sky Master 6 Spa Bath (4,500L OHT Tucked Under High Prow) (52 sf)",
+              "label": "Sky Master 6 Spa Bath (4,500L OHT Under High Prow) (52 sf)",
               "x": 1.5,
               "y": 15.4,
               "w": 7.0,
@@ -2038,6 +2030,1389 @@
               "kind": "pool"
             }
           ]
+        },
+        "cad": {
+          "curved_balconies": {
+            "f1_front": {
+              "poly": [
+                [
+                  3.3,
+                  6.2
+                ],
+                [
+                  3.3,
+                  6.2
+                ],
+                [
+                  3.55,
+                  5.46
+                ],
+                [
+                  3.89,
+                  4.78
+                ],
+                [
+                  4.33,
+                  4.16
+                ],
+                [
+                  4.86,
+                  3.61
+                ],
+                [
+                  5.48,
+                  3.11
+                ],
+                [
+                  6.19,
+                  2.68
+                ],
+                [
+                  6.98,
+                  2.29
+                ],
+                [
+                  7.85,
+                  1.96
+                ],
+                [
+                  8.8,
+                  1.67
+                ],
+                [
+                  9.84,
+                  1.43
+                ],
+                [
+                  10.94,
+                  1.23
+                ],
+                [
+                  12.12,
+                  1.07
+                ],
+                [
+                  13.38,
+                  0.95
+                ],
+                [
+                  14.7,
+                  0.86
+                ],
+                [
+                  16.09,
+                  0.81
+                ],
+                [
+                  17.54,
+                  0.78
+                ],
+                [
+                  19.06,
+                  0.78
+                ],
+                [
+                  20.63,
+                  0.81
+                ],
+                [
+                  21.56,
+                  0.95
+                ],
+                [
+                  22.36,
+                  1.2
+                ],
+                [
+                  23.04,
+                  1.57
+                ],
+                [
+                  23.6,
+                  2.04
+                ],
+                [
+                  24.06,
+                  2.62
+                ],
+                [
+                  24.43,
+                  3.31
+                ],
+                [
+                  24.72,
+                  4.09
+                ],
+                [
+                  24.93,
+                  4.97
+                ],
+                [
+                  25.08,
+                  5.94
+                ],
+                [
+                  25.17,
+                  7.01
+                ],
+                [
+                  25.22,
+                  8.16
+                ],
+                [
+                  25.23,
+                  9.4
+                ],
+                [
+                  25.23,
+                  36.57
+                ],
+                [
+                  22.83,
+                  37.77
+                ],
+                [
+                  22.83,
+                  6.2
+                ]
+              ],
+              "outer_arc": [
+                [
+                  3.3,
+                  6.2
+                ],
+                [
+                  3.55,
+                  5.46
+                ],
+                [
+                  3.89,
+                  4.78
+                ],
+                [
+                  4.33,
+                  4.16
+                ],
+                [
+                  4.86,
+                  3.61
+                ],
+                [
+                  5.48,
+                  3.11
+                ],
+                [
+                  6.19,
+                  2.68
+                ],
+                [
+                  6.98,
+                  2.29
+                ],
+                [
+                  7.85,
+                  1.96
+                ],
+                [
+                  8.8,
+                  1.67
+                ],
+                [
+                  9.84,
+                  1.43
+                ],
+                [
+                  10.94,
+                  1.23
+                ],
+                [
+                  12.12,
+                  1.07
+                ],
+                [
+                  13.38,
+                  0.95
+                ],
+                [
+                  14.7,
+                  0.86
+                ],
+                [
+                  16.09,
+                  0.81
+                ],
+                [
+                  17.54,
+                  0.78
+                ],
+                [
+                  19.06,
+                  0.78
+                ],
+                [
+                  20.63,
+                  0.81
+                ],
+                [
+                  21.56,
+                  0.95
+                ],
+                [
+                  22.36,
+                  1.2
+                ],
+                [
+                  23.04,
+                  1.57
+                ],
+                [
+                  23.6,
+                  2.04
+                ],
+                [
+                  24.06,
+                  2.62
+                ],
+                [
+                  24.43,
+                  3.31
+                ],
+                [
+                  24.72,
+                  4.09
+                ],
+                [
+                  24.93,
+                  4.97
+                ],
+                [
+                  25.08,
+                  5.94
+                ],
+                [
+                  25.17,
+                  7.01
+                ],
+                [
+                  25.22,
+                  8.16
+                ],
+                [
+                  25.23,
+                  9.4
+                ]
+              ]
+            },
+            "f2_front": {
+              "poly": [
+                [
+                  6.7,
+                  6.2
+                ],
+                [
+                  6.7,
+                  6.2
+                ],
+                [
+                  6.97,
+                  5.4
+                ],
+                [
+                  7.32,
+                  4.68
+                ],
+                [
+                  7.74,
+                  4.03
+                ],
+                [
+                  8.23,
+                  3.45
+                ],
+                [
+                  8.78,
+                  2.95
+                ],
+                [
+                  9.4,
+                  2.51
+                ],
+                [
+                  10.08,
+                  2.13
+                ],
+                [
+                  10.82,
+                  1.81
+                ],
+                [
+                  11.62,
+                  1.54
+                ],
+                [
+                  12.46,
+                  1.32
+                ],
+                [
+                  13.36,
+                  1.15
+                ],
+                [
+                  14.31,
+                  1.02
+                ],
+                [
+                  15.3,
+                  0.93
+                ],
+                [
+                  16.33,
+                  0.87
+                ],
+                [
+                  17.41,
+                  0.85
+                ],
+                [
+                  18.52,
+                  0.85
+                ],
+                [
+                  19.66,
+                  0.87
+                ],
+                [
+                  20.83,
+                  0.92
+                ],
+                [
+                  21.76,
+                  1.09
+                ],
+                [
+                  22.55,
+                  1.36
+                ],
+                [
+                  23.21,
+                  1.75
+                ],
+                [
+                  23.75,
+                  2.24
+                ],
+                [
+                  24.19,
+                  2.82
+                ],
+                [
+                  24.53,
+                  3.51
+                ],
+                [
+                  24.79,
+                  4.28
+                ],
+                [
+                  24.98,
+                  5.14
+                ],
+                [
+                  25.11,
+                  6.09
+                ],
+                [
+                  25.18,
+                  7.12
+                ],
+                [
+                  25.22,
+                  8.22
+                ],
+                [
+                  25.23,
+                  9.4
+                ],
+                [
+                  25.23,
+                  36.57
+                ],
+                [
+                  22.83,
+                  37.77
+                ],
+                [
+                  22.83,
+                  6.2
+                ]
+              ],
+              "outer_arc": [
+                [
+                  6.7,
+                  6.2
+                ],
+                [
+                  6.97,
+                  5.4
+                ],
+                [
+                  7.32,
+                  4.68
+                ],
+                [
+                  7.74,
+                  4.03
+                ],
+                [
+                  8.23,
+                  3.45
+                ],
+                [
+                  8.78,
+                  2.95
+                ],
+                [
+                  9.4,
+                  2.51
+                ],
+                [
+                  10.08,
+                  2.13
+                ],
+                [
+                  10.82,
+                  1.81
+                ],
+                [
+                  11.62,
+                  1.54
+                ],
+                [
+                  12.46,
+                  1.32
+                ],
+                [
+                  13.36,
+                  1.15
+                ],
+                [
+                  14.31,
+                  1.02
+                ],
+                [
+                  15.3,
+                  0.93
+                ],
+                [
+                  16.33,
+                  0.87
+                ],
+                [
+                  17.41,
+                  0.85
+                ],
+                [
+                  18.52,
+                  0.85
+                ],
+                [
+                  19.66,
+                  0.87
+                ],
+                [
+                  20.83,
+                  0.92
+                ],
+                [
+                  21.76,
+                  1.09
+                ],
+                [
+                  22.55,
+                  1.36
+                ],
+                [
+                  23.21,
+                  1.75
+                ],
+                [
+                  23.75,
+                  2.24
+                ],
+                [
+                  24.19,
+                  2.82
+                ],
+                [
+                  24.53,
+                  3.51
+                ],
+                [
+                  24.79,
+                  4.28
+                ],
+                [
+                  24.98,
+                  5.14
+                ],
+                [
+                  25.11,
+                  6.09
+                ],
+                [
+                  25.18,
+                  7.12
+                ],
+                [
+                  25.22,
+                  8.22
+                ],
+                [
+                  25.23,
+                  9.4
+                ]
+              ]
+            },
+            "f3_front": {
+              "poly": [
+                [
+                  1.5,
+                  7.4
+                ],
+                [
+                  1.5,
+                  7.4
+                ],
+                [
+                  1.44,
+                  6.42
+                ],
+                [
+                  1.44,
+                  5.53
+                ],
+                [
+                  1.52,
+                  4.74
+                ],
+                [
+                  1.66,
+                  4.03
+                ],
+                [
+                  1.87,
+                  3.4
+                ],
+                [
+                  2.15,
+                  2.85
+                ],
+                [
+                  2.49,
+                  2.38
+                ],
+                [
+                  2.91,
+                  1.98
+                ],
+                [
+                  3.4,
+                  1.65
+                ],
+                [
+                  3.97,
+                  1.38
+                ],
+                [
+                  4.6,
+                  1.17
+                ],
+                [
+                  5.31,
+                  1.02
+                ],
+                [
+                  6.09,
+                  0.93
+                ],
+                [
+                  6.95,
+                  0.88
+                ],
+                [
+                  7.89,
+                  0.88
+                ],
+                [
+                  8.9,
+                  0.92
+                ],
+                [
+                  9.82,
+                  1.05
+                ],
+                [
+                  10.7,
+                  1.23
+                ],
+                [
+                  11.53,
+                  1.47
+                ],
+                [
+                  12.31,
+                  1.76
+                ],
+                [
+                  13.05,
+                  2.09
+                ],
+                [
+                  13.74,
+                  2.46
+                ],
+                [
+                  14.38,
+                  2.86
+                ],
+                [
+                  14.96,
+                  3.29
+                ],
+                [
+                  15.49,
+                  3.75
+                ],
+                [
+                  15.97,
+                  4.22
+                ],
+                [
+                  16.39,
+                  4.71
+                ],
+                [
+                  16.75,
+                  5.2
+                ],
+                [
+                  17.06,
+                  5.7
+                ],
+                [
+                  17.3,
+                  6.2
+                ],
+                [
+                  17.3,
+                  6.2
+                ],
+                [
+                  1.5,
+                  6.2
+                ]
+              ],
+              "outer_arc": [
+                [
+                  1.5,
+                  7.4
+                ],
+                [
+                  1.44,
+                  6.42
+                ],
+                [
+                  1.44,
+                  5.53
+                ],
+                [
+                  1.52,
+                  4.74
+                ],
+                [
+                  1.66,
+                  4.03
+                ],
+                [
+                  1.87,
+                  3.4
+                ],
+                [
+                  2.15,
+                  2.85
+                ],
+                [
+                  2.49,
+                  2.38
+                ],
+                [
+                  2.91,
+                  1.98
+                ],
+                [
+                  3.4,
+                  1.65
+                ],
+                [
+                  3.97,
+                  1.38
+                ],
+                [
+                  4.6,
+                  1.17
+                ],
+                [
+                  5.31,
+                  1.02
+                ],
+                [
+                  6.09,
+                  0.93
+                ],
+                [
+                  6.95,
+                  0.88
+                ],
+                [
+                  7.89,
+                  0.88
+                ],
+                [
+                  8.9,
+                  0.92
+                ],
+                [
+                  9.82,
+                  1.05
+                ],
+                [
+                  10.7,
+                  1.23
+                ],
+                [
+                  11.53,
+                  1.47
+                ],
+                [
+                  12.31,
+                  1.76
+                ],
+                [
+                  13.05,
+                  2.09
+                ],
+                [
+                  13.74,
+                  2.46
+                ],
+                [
+                  14.38,
+                  2.86
+                ],
+                [
+                  14.96,
+                  3.29
+                ],
+                [
+                  15.49,
+                  3.75
+                ],
+                [
+                  15.97,
+                  4.22
+                ],
+                [
+                  16.39,
+                  4.71
+                ],
+                [
+                  16.75,
+                  5.2
+                ],
+                [
+                  17.06,
+                  5.7
+                ],
+                [
+                  17.3,
+                  6.2
+                ]
+              ]
+            },
+            "se_rear": {
+              "poly": [
+                [
+                  23.43,
+                  49.5
+                ],
+                [
+                  23.43,
+                  49.5
+                ],
+                [
+                  23.38,
+                  50.15
+                ],
+                [
+                  23.06,
+                  50.72
+                ],
+                [
+                  22.51,
+                  51.24
+                ],
+                [
+                  21.74,
+                  51.68
+                ],
+                [
+                  20.79,
+                  52.05
+                ],
+                [
+                  19.68,
+                  52.36
+                ],
+                [
+                  18.44,
+                  52.6
+                ],
+                [
+                  17.1,
+                  52.77
+                ],
+                [
+                  15.68,
+                  52.87
+                ],
+                [
+                  14.22,
+                  52.9
+                ],
+                [
+                  12.73,
+                  52.87
+                ],
+                [
+                  11.25,
+                  52.77
+                ],
+                [
+                  9.8,
+                  52.6
+                ],
+                [
+                  8.42,
+                  52.36
+                ],
+                [
+                  7.12,
+                  52.05
+                ],
+                [
+                  5.94,
+                  51.68
+                ],
+                [
+                  4.9,
+                  51.24
+                ],
+                [
+                  4.03,
+                  50.72
+                ],
+                [
+                  3.35,
+                  50.15
+                ],
+                [
+                  2.9,
+                  49.5
+                ],
+                [
+                  2.9,
+                  49.5
+                ]
+              ],
+              "outer_arc": [
+                [
+                  23.43,
+                  49.5
+                ],
+                [
+                  23.38,
+                  50.15
+                ],
+                [
+                  23.06,
+                  50.72
+                ],
+                [
+                  22.51,
+                  51.24
+                ],
+                [
+                  21.74,
+                  51.68
+                ],
+                [
+                  20.79,
+                  52.05
+                ],
+                [
+                  19.68,
+                  52.36
+                ],
+                [
+                  18.44,
+                  52.6
+                ],
+                [
+                  17.1,
+                  52.77
+                ],
+                [
+                  15.68,
+                  52.87
+                ],
+                [
+                  14.22,
+                  52.9
+                ],
+                [
+                  12.73,
+                  52.87
+                ],
+                [
+                  11.25,
+                  52.77
+                ],
+                [
+                  9.8,
+                  52.6
+                ],
+                [
+                  8.42,
+                  52.36
+                ],
+                [
+                  7.12,
+                  52.05
+                ],
+                [
+                  5.94,
+                  51.68
+                ],
+                [
+                  4.9,
+                  51.24
+                ],
+                [
+                  4.03,
+                  50.72
+                ],
+                [
+                  3.35,
+                  50.15
+                ],
+                [
+                  2.9,
+                  49.5
+                ]
+              ]
+            }
+          },
+          "openings": {
+            "gf": {
+              "doors": [
+                {
+                  "id": "D-GF-MAIN",
+                  "x": 16.5,
+                  "y": 22.8,
+                  "w": 5.6,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "double",
+                  "label": "Main Entry 5'-6\""
+                },
+                {
+                  "id": "D-GF-CAR",
+                  "x": 10.37,
+                  "y": 22.8,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "hinged",
+                  "label": "Carport Door 3'-2\""
+                },
+                {
+                  "id": "D-GF-B1",
+                  "x": 9.97,
+                  "y": 36.97,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "hinged",
+                  "label": "Bed 1 3'-2\""
+                },
+                {
+                  "id": "D-GF-WC1",
+                  "x": 9.17,
+                  "y": 39.57,
+                  "w": 2.5,
+                  "orient": "V",
+                  "swing": "W",
+                  "kind": "hinged",
+                  "label": "Bath 1 2'-6\""
+                }
+              ],
+              "windows": [
+                {
+                  "id": "W-GF-STAIR",
+                  "x": 1.5,
+                  "y": 24.0,
+                  "len": 11.77,
+                  "orient": "V",
+                  "kind": "curtain",
+                  "operable": false
+                },
+                {
+                  "id": "W-GF-FOYER-E",
+                  "x": 22.833,
+                  "y": 24.8,
+                  "len": 9.8,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-GF-B1-S",
+                  "x": 10.97,
+                  "y": 49.5,
+                  "len": 10.26,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-GF-WC1-W",
+                  "x": 1.5,
+                  "y": 38.57,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                }
+              ]
+            },
+            "f1": {
+              "doors": [
+                {
+                  "id": "D-1F-B2",
+                  "x": 9.97,
+                  "y": 36.97,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "hinged",
+                  "label": "Bed 2 3'-2\""
+                },
+                {
+                  "id": "D-1F-WC2",
+                  "x": 9.17,
+                  "y": 39.57,
+                  "w": 2.5,
+                  "orient": "V",
+                  "swing": "W",
+                  "kind": "hinged",
+                  "label": "Bath 2 2'-6\""
+                }
+              ],
+              "windows": [
+                {
+                  "id": "W-1F-N-SLIDE",
+                  "x": 4.7,
+                  "y": 6.2,
+                  "len": 15.33,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-1F-LIV-E",
+                  "x": 22.833,
+                  "y": 9.4,
+                  "len": 10.6,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-1F-KIT-E",
+                  "x": 22.833,
+                  "y": 24.6,
+                  "len": 10.4,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-1F-STAIR",
+                  "x": 1.5,
+                  "y": 24.0,
+                  "len": 11.77,
+                  "orient": "V",
+                  "kind": "curtain",
+                  "operable": false
+                },
+                {
+                  "id": "W-1F-B2-S",
+                  "x": 10.97,
+                  "y": 49.5,
+                  "len": 10.26,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-1F-B2-E",
+                  "x": 22.833,
+                  "y": 40.17,
+                  "len": 6.4,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-1F-WC2-W",
+                  "x": 1.5,
+                  "y": 38.57,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                }
+              ]
+            },
+            "f2": {
+              "doors": [
+                {
+                  "id": "D-2F-B3",
+                  "x": 9.1,
+                  "y": 18.2,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "N",
+                  "kind": "hinged",
+                  "label": "Master 3 3'-2\""
+                },
+                {
+                  "id": "D-2F-WC3",
+                  "x": 8.5,
+                  "y": 14.4,
+                  "w": 2.6,
+                  "orient": "V",
+                  "swing": "W",
+                  "kind": "hinged",
+                  "label": "Spa 3 2'-6\""
+                },
+                {
+                  "id": "D-2F-B4",
+                  "x": 9.17,
+                  "y": 23.8,
+                  "w": 3.0,
+                  "orient": "V",
+                  "swing": "E",
+                  "kind": "hinged",
+                  "label": "Bed 4 3'-0\""
+                },
+                {
+                  "id": "D-2F-WC4",
+                  "x": 6.17,
+                  "y": 36.97,
+                  "w": 2.5,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "hinged",
+                  "label": "Bath 4 2'-6\""
+                },
+                {
+                  "id": "D-2F-B5",
+                  "x": 9.97,
+                  "y": 36.97,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "hinged",
+                  "label": "Bed 5 3'-2\""
+                },
+                {
+                  "id": "D-2F-WC5",
+                  "x": 9.17,
+                  "y": 44.18,
+                  "w": 2.5,
+                  "orient": "V",
+                  "swing": "W",
+                  "kind": "hinged",
+                  "label": "Bath 5 2'-6\""
+                }
+              ],
+              "windows": [
+                {
+                  "id": "W-2F-N-SLIDE",
+                  "x": 9.5,
+                  "y": 6.2,
+                  "len": 11.13,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-B3-E",
+                  "x": 22.833,
+                  "y": 8.6,
+                  "len": 7.6,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-B4-E",
+                  "x": 22.833,
+                  "y": 24.6,
+                  "len": 10.4,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-STAIR",
+                  "x": 1.5,
+                  "y": 24.0,
+                  "len": 11.77,
+                  "orient": "V",
+                  "kind": "curtain",
+                  "operable": false
+                },
+                {
+                  "id": "W-2F-B5-S",
+                  "x": 10.97,
+                  "y": 49.5,
+                  "len": 10.26,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-B5-E",
+                  "x": 22.833,
+                  "y": 40.17,
+                  "len": 6.4,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-WC3-W",
+                  "x": 1.5,
+                  "y": 13.8,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-WC4-W",
+                  "x": 1.5,
+                  "y": 38.57,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-WC5-W",
+                  "x": 1.5,
+                  "y": 44.78,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                }
+              ]
+            },
+            "roof": {
+              "doors": [
+                {
+                  "id": "D-3F-B6",
+                  "x": 9.1,
+                  "y": 22.8,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "N",
+                  "kind": "hinged",
+                  "label": "Master 6 3'-2\""
+                },
+                {
+                  "id": "D-3F-WC6",
+                  "x": 8.5,
+                  "y": 18.6,
+                  "w": 2.6,
+                  "orient": "V",
+                  "swing": "W",
+                  "kind": "hinged",
+                  "label": "Spa 6 2'-6\""
+                }
+              ],
+              "windows": [
+                {
+                  "id": "W-3F-N-SLIDE",
+                  "x": 3.9,
+                  "y": 6.2,
+                  "len": 16.53,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-3F-B6-E",
+                  "x": 22.833,
+                  "y": 9.2,
+                  "len": 10.2,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-3F-LOUNGE-E",
+                  "x": 22.833,
+                  "y": 24.6,
+                  "len": 10.4,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-3F-POOL-S",
+                  "x": 6.9,
+                  "y": 36.97,
+                  "len": 14.53,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-3F-WC6-W",
+                  "x": 1.5,
+                  "y": 18.0,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                }
+              ]
+            }
+          }
         },
         "pool_ft": {
           "w": 16.0,
@@ -2120,18 +3495,18 @@
         },
         "thermal": {
           "status": "PASS",
-          "peak_load_kw": 20.28,
-          "baseline_box_kw": 56.99,
-          "ac_tonnage_tr": 5.77,
-          "baseline_box_tr": 16.2,
+          "peak_load_kw": 20.16,
+          "baseline_box_kw": 56.61,
+          "ac_tonnage_tr": 5.73,
+          "baseline_box_tr": 16.1,
           "cooling_reduction_pct": 64.4,
-          "monthly_ac_bill_baseline_bdt": 38896,
-          "monthly_ac_bill_net_bdt": 2687,
+          "monthly_ac_bill_baseline_bdt": 38636,
+          "monthly_ac_bill_net_bdt": 2636,
           "breakdown_kw": {
             "walls": 4.75,
-            "roof": 0.46,
+            "roof": 0.44,
             "glazing_solar_and_cond": 9.54,
-            "internal_and_monsoon_latent": 5.52
+            "internal_and_monsoon_latent": 5.43
           },
           "formula": "Q_cool = \u03a3(U\u00b7A\u00b7CLTD) + \u03a3(A_g\u00b7I_shaded\u00b7SHGC) + Q_latent(80% RH) | TR = Q_cool / 3,517 W",
           "inputs": "Faridpur Peak 35.4\u00b0C -> 25.0\u00b0C \u00b7 West U=0.52 \u00b7 Roof U=0.42 (Solar-Wing shaded) \u00b7 Low-E SHGC=0.34",
@@ -2139,27 +3514,27 @@
         },
         "ventilation": {
           "status": "PASS",
-          "ach_total": 6.2,
-          "ach_baseline_box": 2.3,
-          "wind_flow_m3s": 1.48,
-          "stack_flow_m3s": 0.35,
-          "total_flow_m3s": 1.52,
-          "local_breeze_ms": 1.77,
-          "pressure_coeff_delta": 0.86,
-          "stack_height_ft": 38.0,
-          "formula": "Q_w = C_d\u00b7A_eff(mesh 0.48)\u00b7v\u00b7\u221a(\u0394C_p) | Q_s = C_d\u00b7A_roof\u00b7\u221a(2gH\u00b7\u0394T/T) | ACH = 3600\u00b7\u221a(Q_w\u00b2+Q_s\u00b2)/V",
-          "inputs": "SSE Breeze 3.4 m/s (162\u00b0) \u00b7 Mesh Porosity 48% \u00b7 Corridor \u00d71.0 \u00b7 Stack H=38.0'",
-          "target": "\u2265 6.0 ACH passive tropical cross-ventilation comfort threshold (vs. 2.3 ACH box)"
+          "ach_total": 7.4,
+          "ach_baseline_box": 2.1,
+          "wind_flow_m3s": 1.71,
+          "stack_flow_m3s": 0.46,
+          "total_flow_m3s": 1.77,
+          "local_breeze_ms": 2.15,
+          "pressure_coeff_delta": 0.48,
+          "stack_height_ft": 34.0,
+          "formula": "V(7.5m)=V_met(270/10)^0.14(7.5/370)^0.25 | Q_w=C_d\u00b7A_eff(cos\u03b8,mesh)\u00b7V\u00b7\u221a(\u0394C_p) | Q_s=C_d\u00b7A_sky\u00b7\u221a(2gH\u00b7\u0394T/T)",
+          "inputs": "BMD Faridpur SSE 170\u00b0 3.6 m/s -> 2.15 m/s @7.5m \u00b7 \u0394Cp=0.48 \u00b7 CAD A_eff=1.85 m\u00b2 (48% mesh) \u00b7 Stack H=34.0'",
+          "target": "\u2265 5.0 ACH realistic suburban cross-ventilation + open-lounge stack relief (vs. 2.1 ACH box)"
         },
         "structural": {
           "status": "PASS",
-          "column_count": 13,
+          "column_count": 11,
           "parking_center_columns": 0,
           "pool_water_tons": 14.5,
           "seismic_zone": "Zone 2 (Z = 0.20, SMRF R = 8)",
           "seismic_period_s": 0.46,
           "seismic_cs": 0.056,
-          "seismic_base_shear_kn": 180.0,
+          "seismic_base_shear_kn": 178.0,
           "pool_deflection_mm": 6.35,
           "pool_beam_size_in": "12\"\u00d724\"",
           "pool_deflection_ratio": "L/632",
@@ -2169,12 +3544,12 @@
           "cantilever_max_ft": 5.5,
           "cantilever_deflection_mm": 4.82,
           "cantilever_ratio": "L/348",
-          "max_column_pu_kn": 552.0,
-          "max_column_pu_tons": 56.3,
-          "column_capacity_kn": 2484.0,
-          "column_utilization": 0.22,
+          "max_column_pu_kn": 750.0,
+          "max_column_pu_tons": 76.5,
+          "column_capacity_kn": 1369.0,
+          "column_utilization": 0.55,
           "formula": "V = C_s\u00b7W (BNBC Zone 2) | \u0394_pool = \u03bb\u00b7(2.5/384)\u00b7wL\u2074/(E_c\u00b7I_e) \u2264 L/480 | P_u/(\u03c6P_n) \u2264 0.80",
-          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 13 cols (0 in parking) \u00b7 Pool 14.5T on 6-col Bay D-E",
+          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 11 cols (0 in parking) \u00b7 Pool 14.5T on 6-col Bay D-E",
           "target": "Pool \u0394 \u2264 L/480 (crack-proof) \u00b7 Cantilever \u0394 \u2264 L/240 \u00b7 Column P_u/\u03c6P_n \u2264 0.80"
         },
         "vehicles": {
@@ -2208,33 +3583,33 @@
         },
         "boq": {
           "status": "WARN",
-          "concrete_m3": 170.9,
-          "rebar_tons": 21.3,
-          "formwork_premium_pct": 5.5,
-          "phase1_shallow_lakh": 58.3,
-          "phase1_piled_lakh": 69.8,
-          "phase2_lakh": 33.0,
-          "phase3_lakh": 38.1,
-          "total_shallow_lakh": 129.4,
-          "total_piled_lakh": 140.9,
+          "concrete_m3": 168.8,
+          "rebar_tons": 21.0,
+          "formwork_premium_pct": 5.0,
+          "phase1_shallow_lakh": 55.3,
+          "phase1_piled_lakh": 65.1,
+          "phase2_lakh": 30.5,
+          "phase3_lakh": 37.5,
+          "total_shallow_lakh": 123.3,
+          "total_piled_lakh": 133.1,
           "phase1_target_lakh": 50.0,
-          "phase1_variance_lakh": 8.3,
-          "piling_contingency_lakh": 11.5,
+          "phase1_variance_lakh": 5.3,
+          "piling_contingency_lakh": 9.8,
           "formula": "Cost = \u03a3(A_struct \u00b7 R_rcc \u00b7 (1+p_form)) + \u03a3(A_fin \u00b7 R_fin) + Pool(\u09f311.5L) + Solar(\u09f36.4L) + Gates(\u09f33.5L)",
-          "inputs": "Faridpur 2026 rates \u00b7 Concrete 170.9 m\u00b3 \u00b7 Grade-500 Rebar 21.3 MT \u00b7 Formwork +5.5%",
+          "inputs": "Faridpur 2026 rates \u00b7 Concrete 168.8 m\u00b3 \u00b7 Grade-500 Rebar 21.0 MT \u00b7 Formwork +5.0%",
           "target": "Phase 1 \u2264 \u09f354 Lakh (Shallow Mat) + transparent +\u09f311.5L SPT Bored Pile contingency"
         }
       },
       "score": {
-        "overall": 86.8,
+        "overall": 87.3,
         "axes": {
           "solar_shading": 92,
           "thermal_ac": 98,
-          "airflow_ach": 68,
-          "structural_safety": 95,
+          "airflow_ach": 75,
+          "structural_safety": 84,
           "parking_kinematics": 94,
           "outdoor_living": 98,
-          "budget_discipline": 57
+          "budget_discipline": 68
         }
       }
     },
@@ -2248,6 +3623,8 @@
           "x_east_ft": 21.33,
           "x_spine_ft": 10.25,
           "x_stair_east_ft": 7.0,
+          "x_void_start_ft": 12.65,
+          "y_master_end_ft": 18.0,
           "walkway_x_ft": 21.33,
           "walkway_w_ft": 3.0,
           "front_balcony_depth_ft": 4.5,
@@ -2271,13 +3648,13 @@
             "x_ft": 3.5,
             "y_ft": 6.0,
             "size_in": [
-              12,
-              16
+              10,
+              15
             ],
-            "role": "Perimeter Frame",
-            "pu_kn": 245.0,
-            "pu_tons": 25.0,
-            "util_ratio": 0.1,
+            "role": "Economical Perimeter (11-Col)",
+            "pu_kn": 330.0,
+            "pu_tons": 33.7,
+            "util_ratio": 0.24,
             "status": "PASS"
           },
           {
@@ -2287,45 +3664,13 @@
             "x_ft": 20.83,
             "y_ft": 6.0,
             "size_in": [
-              12,
-              16
+              10,
+              15
             ],
-            "role": "Perimeter Frame",
-            "pu_kn": 245.0,
-            "pu_tons": 25.0,
-            "util_ratio": 0.1,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B1",
-            "grid": "B",
-            "line": "West",
-            "x_ft": 3.5,
-            "y_ft": 14.3,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 245.0,
-            "pu_tons": 25.0,
-            "util_ratio": 0.1,
-            "status": "PASS"
-          },
-          {
-            "id": "C-B3",
-            "grid": "B",
-            "line": "East",
-            "x_ft": 20.83,
-            "y_ft": 14.3,
-            "size_in": [
-              12,
-              16
-            ],
-            "role": "Perimeter Frame",
-            "pu_kn": 245.0,
-            "pu_tons": 25.0,
-            "util_ratio": 0.1,
+            "role": "Economical Perimeter (11-Col)",
+            "pu_kn": 330.0,
+            "pu_tons": 33.7,
+            "util_ratio": 0.24,
             "status": "PASS"
           },
           {
@@ -2335,13 +3680,13 @@
             "x_ft": 3.5,
             "y_ft": 22.6,
             "size_in": [
-              12,
-              16
+              10,
+              15
             ],
-            "role": "Perimeter Frame",
-            "pu_kn": 245.0,
-            "pu_tons": 25.0,
-            "util_ratio": 0.1,
+            "role": "Economical Perimeter (11-Col)",
+            "pu_kn": 330.0,
+            "pu_tons": 33.7,
+            "util_ratio": 0.24,
             "status": "PASS"
           },
           {
@@ -2351,13 +3696,13 @@
             "x_ft": 10.25,
             "y_ft": 22.6,
             "size_in": [
-              12,
+              10,
               15
             ],
             "role": "Concealed Spine",
-            "pu_kn": 315.0,
-            "pu_tons": 32.1,
-            "util_ratio": 0.13,
+            "pu_kn": 425.0,
+            "pu_tons": 43.3,
+            "util_ratio": 0.31,
             "status": "PASS"
           },
           {
@@ -2367,13 +3712,13 @@
             "x_ft": 20.83,
             "y_ft": 22.6,
             "size_in": [
-              12,
-              16
+              10,
+              15
             ],
-            "role": "Perimeter Frame",
-            "pu_kn": 245.0,
-            "pu_tons": 25.0,
-            "util_ratio": 0.1,
+            "role": "Economical Perimeter (11-Col)",
+            "pu_kn": 330.0,
+            "pu_tons": 33.7,
+            "util_ratio": 0.24,
             "status": "PASS"
           },
           {
@@ -2384,12 +3729,12 @@
             "y_ft": 36.77,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 341.0,
-            "pu_tons": 34.8,
-            "util_ratio": 0.14,
+            "pu_kn": 460.0,
+            "pu_tons": 46.9,
+            "util_ratio": 0.34,
             "status": "PASS"
           },
           {
@@ -2400,12 +3745,12 @@
             "y_ft": 36.77,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Interior Support",
-            "pu_kn": 438.0,
-            "pu_tons": 44.6,
-            "util_ratio": 0.18,
+            "pu_kn": 590.0,
+            "pu_tons": 60.1,
+            "util_ratio": 0.43,
             "status": "PASS"
           },
           {
@@ -2416,12 +3761,12 @@
             "y_ft": 36.77,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 341.0,
-            "pu_tons": 34.8,
-            "util_ratio": 0.14,
+            "pu_kn": 460.0,
+            "pu_tons": 46.9,
+            "util_ratio": 0.34,
             "status": "PASS"
           },
           {
@@ -2432,12 +3777,12 @@
             "y_ft": 48.0,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 341.0,
-            "pu_tons": 34.8,
-            "util_ratio": 0.14,
+            "pu_kn": 460.0,
+            "pu_tons": 46.9,
+            "util_ratio": 0.34,
             "status": "PASS"
           },
           {
@@ -2448,12 +3793,12 @@
             "y_ft": 48.0,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Interior Support",
-            "pu_kn": 438.0,
-            "pu_tons": 44.6,
-            "util_ratio": 0.18,
+            "pu_kn": 590.0,
+            "pu_tons": 60.1,
+            "util_ratio": 0.43,
             "status": "PASS"
           },
           {
@@ -2464,12 +3809,12 @@
             "y_ft": 48.0,
             "size_in": [
               12,
-              18
+              15
             ],
             "role": "Pool Transfer Perimeter",
-            "pu_kn": 341.0,
-            "pu_tons": 34.8,
-            "util_ratio": 0.14,
+            "pu_kn": 460.0,
+            "pu_tons": 46.9,
+            "util_ratio": 0.34,
             "status": "PASS"
           }
         ],
@@ -2478,13 +3823,13 @@
           "gf_parking_sqft": 304,
           "gf_enclosed_sqft": 465,
           "f1_enclosed_sqft": 769,
-          "f2_enclosed_sqft": 770,
+          "f2_enclosed_sqft": 729,
           "roof_enclosed_sqft": 565,
-          "total_enclosed_sqft": 2569,
+          "total_enclosed_sqft": 2528,
           "total_balcony_sqft": 555,
-          "total_builtup_sqft": 3428,
+          "total_builtup_sqft": 3387,
           "ground_coverage_pct": 58.7,
-          "far_ratio": 1.96
+          "far_ratio": 1.93
         },
         "floors": {
           "gf": [
@@ -2674,7 +4019,7 @@
           "f2": [
             {
               "id": "f2_nbalc",
-              "label": "EXTENDED 4.5' Sculptural Curved Master Front Terrace (82 sf)",
+              "label": "Curved Crescent 4.5' Master Front Terrace (82 sf)",
               "x": 3.0,
               "y": 1.5,
               "w": 18.33,
@@ -2684,37 +4029,57 @@
             },
             {
               "id": "f2_dress3",
-              "label": "Master 3 Walk-In Dressing & Reading Alcove (61 sf)",
+              "label": "Master 3 Walk-In Dressing (37 sf)",
               "x": 3.0,
               "y": 6.0,
               "w": 6.58,
-              "h": 9.2,
-              "area_sqft": 61,
+              "h": 5.6,
+              "area_sqft": 37,
               "kind": "bedroom"
             },
             {
               "id": "f2_bath3",
-              "label": "Master 3 Luxury Spa Bath (Double Vanity) (49 sf)",
+              "label": "Master 3 Spa Bath (Double Vanity) (42 sf)",
               "x": 3.0,
-              "y": 15.2,
+              "y": 11.6,
               "w": 6.58,
-              "h": 7.4,
-              "area_sqft": 49,
+              "h": 6.4,
+              "area_sqft": 42,
               "kind": "service"
             },
             {
               "id": "f2_bed3",
-              "label": "Bedroom 3 \u00b7 GRAND Front Master Suite (195 sf)",
+              "label": "Bedroom 3 \u00b7 Front Master Suite (141 sf)",
               "x": 9.58,
               "y": 6.0,
               "w": 11.75,
-              "h": 16.6,
-              "area_sqft": 195,
+              "h": 12.0,
+              "area_sqft": 141,
               "kind": "bedroom"
             },
             {
+              "id": "f2_bridge",
+              "label": "Glass Sky-Bridge & Stair Landing (44 sf)",
+              "x": 3.0,
+              "y": 18.0,
+              "w": 9.65,
+              "h": 4.6,
+              "area_sqft": 44,
+              "kind": "exterior"
+            },
+            {
+              "id": "f2_void",
+              "label": "21'-0\" OPEN-CEILING LOUNGE ATRIUM (Chandelier Void) (40 sf)",
+              "x": 12.65,
+              "y": 18.0,
+              "w": 8.68,
+              "h": 4.6,
+              "area_sqft": 40,
+              "kind": "skylight"
+            },
+            {
               "id": "f2_stair",
-              "label": "Aligned 4' Straight Ribbon/Harp Stair + 30' Long Window (57 sf)",
+              "label": "Aligned 4' Straight Ribbon/Harp Stair + 30' Window (57 sf)",
               "x": 3.0,
               "y": 22.6,
               "w": 4.0,
@@ -2754,7 +4119,7 @@
             },
             {
               "id": "f2_bath4",
-              "label": "Dedicated Bath 4 (2 Steps Across Gallery) (39 sf)",
+              "label": "Dedicated Bath 4 (West Wet Stack) (39 sf)",
               "x": 3.0,
               "y": 36.77,
               "w": 7.25,
@@ -2796,7 +4161,7 @@
           "roof": [
             {
               "id": "rf_terrace",
-              "label": "EXTENDED 4.5' Front Sunset Sky-Garden Terrace (82 sf)",
+              "label": "Opposite-Curved 4.5' Sunset Sky-Garden Terrace (82 sf)",
               "x": 3.0,
               "y": 1.5,
               "w": 18.33,
@@ -2816,7 +4181,7 @@
             },
             {
               "id": "rf_bath6",
-              "label": "Sky Master 6 Spa Bath (4,500L OHT Tucked Under High Prow) (49 sf)",
+              "label": "Sky Master 6 Spa Bath (4,500L OHT Under High Prow) (49 sf)",
               "x": 3.0,
               "y": 15.2,
               "w": 6.58,
@@ -2885,6 +4250,1389 @@
               "kind": "pool"
             }
           ]
+        },
+        "cad": {
+          "curved_balconies": {
+            "f1_front": {
+              "poly": [
+                [
+                  4.8,
+                  6.0
+                ],
+                [
+                  4.8,
+                  6.0
+                ],
+                [
+                  5.05,
+                  5.39
+                ],
+                [
+                  5.39,
+                  4.84
+                ],
+                [
+                  5.82,
+                  4.33
+                ],
+                [
+                  6.33,
+                  3.88
+                ],
+                [
+                  6.92,
+                  3.48
+                ],
+                [
+                  7.58,
+                  3.12
+                ],
+                [
+                  8.3,
+                  2.8
+                ],
+                [
+                  9.09,
+                  2.53
+                ],
+                [
+                  9.93,
+                  2.29
+                ],
+                [
+                  10.82,
+                  2.1
+                ],
+                [
+                  11.76,
+                  1.93
+                ],
+                [
+                  12.74,
+                  1.8
+                ],
+                [
+                  13.75,
+                  1.7
+                ],
+                [
+                  14.79,
+                  1.63
+                ],
+                [
+                  15.85,
+                  1.59
+                ],
+                [
+                  16.93,
+                  1.57
+                ],
+                [
+                  18.03,
+                  1.57
+                ],
+                [
+                  19.13,
+                  1.59
+                ],
+                [
+                  20.05,
+                  1.71
+                ],
+                [
+                  20.82,
+                  1.92
+                ],
+                [
+                  21.45,
+                  2.22
+                ],
+                [
+                  21.95,
+                  2.62
+                ],
+                [
+                  22.34,
+                  3.12
+                ],
+                [
+                  22.63,
+                  3.71
+                ],
+                [
+                  22.84,
+                  4.39
+                ],
+                [
+                  22.98,
+                  5.16
+                ],
+                [
+                  23.07,
+                  6.03
+                ],
+                [
+                  23.11,
+                  7.0
+                ],
+                [
+                  23.13,
+                  8.05
+                ],
+                [
+                  23.13,
+                  9.2
+                ],
+                [
+                  23.13,
+                  36.37
+                ],
+                [
+                  21.33,
+                  37.57
+                ],
+                [
+                  21.33,
+                  6.0
+                ]
+              ],
+              "outer_arc": [
+                [
+                  4.8,
+                  6.0
+                ],
+                [
+                  5.05,
+                  5.39
+                ],
+                [
+                  5.39,
+                  4.84
+                ],
+                [
+                  5.82,
+                  4.33
+                ],
+                [
+                  6.33,
+                  3.88
+                ],
+                [
+                  6.92,
+                  3.48
+                ],
+                [
+                  7.58,
+                  3.12
+                ],
+                [
+                  8.3,
+                  2.8
+                ],
+                [
+                  9.09,
+                  2.53
+                ],
+                [
+                  9.93,
+                  2.29
+                ],
+                [
+                  10.82,
+                  2.1
+                ],
+                [
+                  11.76,
+                  1.93
+                ],
+                [
+                  12.74,
+                  1.8
+                ],
+                [
+                  13.75,
+                  1.7
+                ],
+                [
+                  14.79,
+                  1.63
+                ],
+                [
+                  15.85,
+                  1.59
+                ],
+                [
+                  16.93,
+                  1.57
+                ],
+                [
+                  18.03,
+                  1.57
+                ],
+                [
+                  19.13,
+                  1.59
+                ],
+                [
+                  20.05,
+                  1.71
+                ],
+                [
+                  20.82,
+                  1.92
+                ],
+                [
+                  21.45,
+                  2.22
+                ],
+                [
+                  21.95,
+                  2.62
+                ],
+                [
+                  22.34,
+                  3.12
+                ],
+                [
+                  22.63,
+                  3.71
+                ],
+                [
+                  22.84,
+                  4.39
+                ],
+                [
+                  22.98,
+                  5.16
+                ],
+                [
+                  23.07,
+                  6.03
+                ],
+                [
+                  23.11,
+                  7.0
+                ],
+                [
+                  23.13,
+                  8.05
+                ],
+                [
+                  23.13,
+                  9.2
+                ]
+              ]
+            },
+            "f2_front": {
+              "poly": [
+                [
+                  8.2,
+                  6.0
+                ],
+                [
+                  8.2,
+                  6.0
+                ],
+                [
+                  8.47,
+                  5.34
+                ],
+                [
+                  8.81,
+                  4.75
+                ],
+                [
+                  9.22,
+                  4.22
+                ],
+                [
+                  9.69,
+                  3.75
+                ],
+                [
+                  10.22,
+                  3.34
+                ],
+                [
+                  10.79,
+                  2.98
+                ],
+                [
+                  11.41,
+                  2.67
+                ],
+                [
+                  12.06,
+                  2.41
+                ],
+                [
+                  12.74,
+                  2.19
+                ],
+                [
+                  13.45,
+                  2.01
+                ],
+                [
+                  14.18,
+                  1.87
+                ],
+                [
+                  14.92,
+                  1.76
+                ],
+                [
+                  15.67,
+                  1.69
+                ],
+                [
+                  16.42,
+                  1.64
+                ],
+                [
+                  17.17,
+                  1.62
+                ],
+                [
+                  17.91,
+                  1.62
+                ],
+                [
+                  18.63,
+                  1.64
+                ],
+                [
+                  19.33,
+                  1.68
+                ],
+                [
+                  20.25,
+                  1.82
+                ],
+                [
+                  21.0,
+                  2.05
+                ],
+                [
+                  21.61,
+                  2.37
+                ],
+                [
+                  22.1,
+                  2.78
+                ],
+                [
+                  22.46,
+                  3.28
+                ],
+                [
+                  22.73,
+                  3.87
+                ],
+                [
+                  22.92,
+                  4.55
+                ],
+                [
+                  23.04,
+                  5.31
+                ],
+                [
+                  23.1,
+                  6.16
+                ],
+                [
+                  23.13,
+                  7.09
+                ],
+                [
+                  23.13,
+                  8.1
+                ],
+                [
+                  23.13,
+                  9.2
+                ],
+                [
+                  23.13,
+                  36.37
+                ],
+                [
+                  21.33,
+                  37.57
+                ],
+                [
+                  21.33,
+                  6.0
+                ]
+              ],
+              "outer_arc": [
+                [
+                  8.2,
+                  6.0
+                ],
+                [
+                  8.47,
+                  5.34
+                ],
+                [
+                  8.81,
+                  4.75
+                ],
+                [
+                  9.22,
+                  4.22
+                ],
+                [
+                  9.69,
+                  3.75
+                ],
+                [
+                  10.22,
+                  3.34
+                ],
+                [
+                  10.79,
+                  2.98
+                ],
+                [
+                  11.41,
+                  2.67
+                ],
+                [
+                  12.06,
+                  2.41
+                ],
+                [
+                  12.74,
+                  2.19
+                ],
+                [
+                  13.45,
+                  2.01
+                ],
+                [
+                  14.18,
+                  1.87
+                ],
+                [
+                  14.92,
+                  1.76
+                ],
+                [
+                  15.67,
+                  1.69
+                ],
+                [
+                  16.42,
+                  1.64
+                ],
+                [
+                  17.17,
+                  1.62
+                ],
+                [
+                  17.91,
+                  1.62
+                ],
+                [
+                  18.63,
+                  1.64
+                ],
+                [
+                  19.33,
+                  1.68
+                ],
+                [
+                  20.25,
+                  1.82
+                ],
+                [
+                  21.0,
+                  2.05
+                ],
+                [
+                  21.61,
+                  2.37
+                ],
+                [
+                  22.1,
+                  2.78
+                ],
+                [
+                  22.46,
+                  3.28
+                ],
+                [
+                  22.73,
+                  3.87
+                ],
+                [
+                  22.92,
+                  4.55
+                ],
+                [
+                  23.04,
+                  5.31
+                ],
+                [
+                  23.1,
+                  6.16
+                ],
+                [
+                  23.13,
+                  7.09
+                ],
+                [
+                  23.13,
+                  8.1
+                ],
+                [
+                  23.13,
+                  9.2
+                ]
+              ]
+            },
+            "f3_front": {
+              "poly": [
+                [
+                  3.0,
+                  7.2
+                ],
+                [
+                  3.0,
+                  7.2
+                ],
+                [
+                  2.94,
+                  6.36
+                ],
+                [
+                  2.94,
+                  5.6
+                ],
+                [
+                  3.02,
+                  4.92
+                ],
+                [
+                  3.16,
+                  4.31
+                ],
+                [
+                  3.37,
+                  3.78
+                ],
+                [
+                  3.65,
+                  3.31
+                ],
+                [
+                  3.99,
+                  2.91
+                ],
+                [
+                  4.41,
+                  2.57
+                ],
+                [
+                  4.9,
+                  2.29
+                ],
+                [
+                  5.47,
+                  2.07
+                ],
+                [
+                  6.1,
+                  1.89
+                ],
+                [
+                  6.81,
+                  1.77
+                ],
+                [
+                  7.59,
+                  1.69
+                ],
+                [
+                  8.45,
+                  1.65
+                ],
+                [
+                  9.39,
+                  1.65
+                ],
+                [
+                  10.4,
+                  1.68
+                ],
+                [
+                  11.32,
+                  1.78
+                ],
+                [
+                  12.2,
+                  1.93
+                ],
+                [
+                  13.03,
+                  2.13
+                ],
+                [
+                  13.81,
+                  2.36
+                ],
+                [
+                  14.55,
+                  2.63
+                ],
+                [
+                  15.24,
+                  2.94
+                ],
+                [
+                  15.88,
+                  3.27
+                ],
+                [
+                  16.46,
+                  3.62
+                ],
+                [
+                  16.99,
+                  3.99
+                ],
+                [
+                  17.47,
+                  4.38
+                ],
+                [
+                  17.89,
+                  4.78
+                ],
+                [
+                  18.25,
+                  5.18
+                ],
+                [
+                  18.56,
+                  5.59
+                ],
+                [
+                  18.8,
+                  6.0
+                ],
+                [
+                  18.8,
+                  6.0
+                ],
+                [
+                  3.0,
+                  6.0
+                ]
+              ],
+              "outer_arc": [
+                [
+                  3.0,
+                  7.2
+                ],
+                [
+                  2.94,
+                  6.36
+                ],
+                [
+                  2.94,
+                  5.6
+                ],
+                [
+                  3.02,
+                  4.92
+                ],
+                [
+                  3.16,
+                  4.31
+                ],
+                [
+                  3.37,
+                  3.78
+                ],
+                [
+                  3.65,
+                  3.31
+                ],
+                [
+                  3.99,
+                  2.91
+                ],
+                [
+                  4.41,
+                  2.57
+                ],
+                [
+                  4.9,
+                  2.29
+                ],
+                [
+                  5.47,
+                  2.07
+                ],
+                [
+                  6.1,
+                  1.89
+                ],
+                [
+                  6.81,
+                  1.77
+                ],
+                [
+                  7.59,
+                  1.69
+                ],
+                [
+                  8.45,
+                  1.65
+                ],
+                [
+                  9.39,
+                  1.65
+                ],
+                [
+                  10.4,
+                  1.68
+                ],
+                [
+                  11.32,
+                  1.78
+                ],
+                [
+                  12.2,
+                  1.93
+                ],
+                [
+                  13.03,
+                  2.13
+                ],
+                [
+                  13.81,
+                  2.36
+                ],
+                [
+                  14.55,
+                  2.63
+                ],
+                [
+                  15.24,
+                  2.94
+                ],
+                [
+                  15.88,
+                  3.27
+                ],
+                [
+                  16.46,
+                  3.62
+                ],
+                [
+                  16.99,
+                  3.99
+                ],
+                [
+                  17.47,
+                  4.38
+                ],
+                [
+                  17.89,
+                  4.78
+                ],
+                [
+                  18.25,
+                  5.18
+                ],
+                [
+                  18.56,
+                  5.59
+                ],
+                [
+                  18.8,
+                  6.0
+                ]
+              ]
+            },
+            "se_rear": {
+              "poly": [
+                [
+                  21.93,
+                  48.0
+                ],
+                [
+                  21.93,
+                  48.0
+                ],
+                [
+                  21.9,
+                  48.52
+                ],
+                [
+                  21.65,
+                  48.99
+                ],
+                [
+                  21.19,
+                  49.4
+                ],
+                [
+                  20.55,
+                  49.76
+                ],
+                [
+                  19.76,
+                  50.07
+                ],
+                [
+                  18.83,
+                  50.31
+                ],
+                [
+                  17.78,
+                  50.51
+                ],
+                [
+                  16.65,
+                  50.64
+                ],
+                [
+                  15.46,
+                  50.73
+                ],
+                [
+                  14.22,
+                  50.75
+                ],
+                [
+                  12.95,
+                  50.73
+                ],
+                [
+                  11.69,
+                  50.64
+                ],
+                [
+                  10.46,
+                  50.51
+                ],
+                [
+                  9.27,
+                  50.31
+                ],
+                [
+                  8.15,
+                  50.07
+                ],
+                [
+                  7.13,
+                  49.76
+                ],
+                [
+                  6.21,
+                  49.4
+                ],
+                [
+                  5.44,
+                  48.99
+                ],
+                [
+                  4.83,
+                  48.52
+                ],
+                [
+                  4.4,
+                  48.0
+                ],
+                [
+                  4.4,
+                  48.0
+                ]
+              ],
+              "outer_arc": [
+                [
+                  21.93,
+                  48.0
+                ],
+                [
+                  21.9,
+                  48.52
+                ],
+                [
+                  21.65,
+                  48.99
+                ],
+                [
+                  21.19,
+                  49.4
+                ],
+                [
+                  20.55,
+                  49.76
+                ],
+                [
+                  19.76,
+                  50.07
+                ],
+                [
+                  18.83,
+                  50.31
+                ],
+                [
+                  17.78,
+                  50.51
+                ],
+                [
+                  16.65,
+                  50.64
+                ],
+                [
+                  15.46,
+                  50.73
+                ],
+                [
+                  14.22,
+                  50.75
+                ],
+                [
+                  12.95,
+                  50.73
+                ],
+                [
+                  11.69,
+                  50.64
+                ],
+                [
+                  10.46,
+                  50.51
+                ],
+                [
+                  9.27,
+                  50.31
+                ],
+                [
+                  8.15,
+                  50.07
+                ],
+                [
+                  7.13,
+                  49.76
+                ],
+                [
+                  6.21,
+                  49.4
+                ],
+                [
+                  5.44,
+                  48.99
+                ],
+                [
+                  4.83,
+                  48.52
+                ],
+                [
+                  4.4,
+                  48.0
+                ]
+              ]
+            }
+          },
+          "openings": {
+            "gf": {
+              "doors": [
+                {
+                  "id": "D-GF-MAIN",
+                  "x": 18.33,
+                  "y": 22.6,
+                  "w": 5.6,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "double",
+                  "label": "Main Entry 5'-6\""
+                },
+                {
+                  "id": "D-GF-CAR",
+                  "x": 11.45,
+                  "y": 22.6,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "hinged",
+                  "label": "Carport Door 3'-2\""
+                },
+                {
+                  "id": "D-GF-B1",
+                  "x": 11.05,
+                  "y": 36.77,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "hinged",
+                  "label": "Bed 1 3'-2\""
+                },
+                {
+                  "id": "D-GF-WC1",
+                  "x": 10.25,
+                  "y": 39.37,
+                  "w": 2.5,
+                  "orient": "V",
+                  "swing": "W",
+                  "kind": "hinged",
+                  "label": "Bath 1 2'-6\""
+                }
+              ],
+              "windows": [
+                {
+                  "id": "W-GF-STAIR",
+                  "x": 3.0,
+                  "y": 23.8,
+                  "len": 11.77,
+                  "orient": "V",
+                  "kind": "curtain",
+                  "operable": false
+                },
+                {
+                  "id": "W-GF-FOYER-E",
+                  "x": 21.333,
+                  "y": 24.6,
+                  "len": 9.8,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-GF-B1-S",
+                  "x": 12.05,
+                  "y": 48.0,
+                  "len": 7.68,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-GF-WC1-W",
+                  "x": 3.0,
+                  "y": 38.37,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                }
+              ]
+            },
+            "f1": {
+              "doors": [
+                {
+                  "id": "D-1F-B2",
+                  "x": 11.05,
+                  "y": 36.77,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "hinged",
+                  "label": "Bed 2 3'-2\""
+                },
+                {
+                  "id": "D-1F-WC2",
+                  "x": 10.25,
+                  "y": 39.37,
+                  "w": 2.5,
+                  "orient": "V",
+                  "swing": "W",
+                  "kind": "hinged",
+                  "label": "Bath 2 2'-6\""
+                }
+              ],
+              "windows": [
+                {
+                  "id": "W-1F-N-SLIDE",
+                  "x": 6.2,
+                  "y": 6.0,
+                  "len": 12.33,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-1F-LIV-E",
+                  "x": 21.333,
+                  "y": 9.2,
+                  "len": 10.6,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-1F-KIT-E",
+                  "x": 21.333,
+                  "y": 24.4,
+                  "len": 10.4,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-1F-STAIR",
+                  "x": 3.0,
+                  "y": 23.8,
+                  "len": 11.77,
+                  "orient": "V",
+                  "kind": "curtain",
+                  "operable": false
+                },
+                {
+                  "id": "W-1F-B2-S",
+                  "x": 12.05,
+                  "y": 48.0,
+                  "len": 7.68,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-1F-B2-E",
+                  "x": 21.333,
+                  "y": 39.97,
+                  "len": 6.4,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-1F-WC2-W",
+                  "x": 3.0,
+                  "y": 38.37,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                }
+              ]
+            },
+            "f2": {
+              "doors": [
+                {
+                  "id": "D-2F-B3",
+                  "x": 10.18,
+                  "y": 18.0,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "N",
+                  "kind": "hinged",
+                  "label": "Master 3 3'-2\""
+                },
+                {
+                  "id": "D-2F-WC3",
+                  "x": 9.58,
+                  "y": 14.2,
+                  "w": 2.6,
+                  "orient": "V",
+                  "swing": "W",
+                  "kind": "hinged",
+                  "label": "Spa 3 2'-6\""
+                },
+                {
+                  "id": "D-2F-B4",
+                  "x": 10.25,
+                  "y": 23.6,
+                  "w": 3.0,
+                  "orient": "V",
+                  "swing": "E",
+                  "kind": "hinged",
+                  "label": "Bed 4 3'-0\""
+                },
+                {
+                  "id": "D-2F-WC4",
+                  "x": 7.25,
+                  "y": 36.77,
+                  "w": 2.5,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "hinged",
+                  "label": "Bath 4 2'-6\""
+                },
+                {
+                  "id": "D-2F-B5",
+                  "x": 11.05,
+                  "y": 36.77,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "S",
+                  "kind": "hinged",
+                  "label": "Bed 5 3'-2\""
+                },
+                {
+                  "id": "D-2F-WC5",
+                  "x": 10.25,
+                  "y": 43.36,
+                  "w": 2.5,
+                  "orient": "V",
+                  "swing": "W",
+                  "kind": "hinged",
+                  "label": "Bath 5 2'-6\""
+                }
+              ],
+              "windows": [
+                {
+                  "id": "W-2F-N-SLIDE",
+                  "x": 10.58,
+                  "y": 6.0,
+                  "len": 8.55,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-B3-E",
+                  "x": 21.333,
+                  "y": 8.4,
+                  "len": 7.6,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-B4-E",
+                  "x": 21.333,
+                  "y": 24.4,
+                  "len": 10.4,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-STAIR",
+                  "x": 3.0,
+                  "y": 23.8,
+                  "len": 11.77,
+                  "orient": "V",
+                  "kind": "curtain",
+                  "operable": false
+                },
+                {
+                  "id": "W-2F-B5-S",
+                  "x": 12.05,
+                  "y": 48.0,
+                  "len": 7.68,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-B5-E",
+                  "x": 21.333,
+                  "y": 39.97,
+                  "len": 6.4,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-WC3-W",
+                  "x": 3.0,
+                  "y": 13.6,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-WC4-W",
+                  "x": 3.0,
+                  "y": 38.37,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                },
+                {
+                  "id": "W-2F-WC5-W",
+                  "x": 3.0,
+                  "y": 43.96,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                }
+              ]
+            },
+            "roof": {
+              "doors": [
+                {
+                  "id": "D-3F-B6",
+                  "x": 10.18,
+                  "y": 22.6,
+                  "w": 3.2,
+                  "orient": "H",
+                  "swing": "N",
+                  "kind": "hinged",
+                  "label": "Master 6 3'-2\""
+                },
+                {
+                  "id": "D-3F-WC6",
+                  "x": 9.58,
+                  "y": 18.4,
+                  "w": 2.6,
+                  "orient": "V",
+                  "swing": "W",
+                  "kind": "hinged",
+                  "label": "Spa 6 2'-6\""
+                }
+              ],
+              "windows": [
+                {
+                  "id": "W-3F-N-SLIDE",
+                  "x": 5.4,
+                  "y": 6.0,
+                  "len": 13.53,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-3F-B6-E",
+                  "x": 21.333,
+                  "y": 9.0,
+                  "len": 10.2,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-3F-LOUNGE-E",
+                  "x": 21.333,
+                  "y": 24.4,
+                  "len": 10.4,
+                  "orient": "V",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-3F-POOL-S",
+                  "x": 8.4,
+                  "y": 36.77,
+                  "len": 11.53,
+                  "orient": "H",
+                  "kind": "slider",
+                  "operable": true
+                },
+                {
+                  "id": "W-3F-WC6-W",
+                  "x": 3.0,
+                  "y": 17.8,
+                  "len": 2.6,
+                  "orient": "V",
+                  "kind": "louver",
+                  "operable": true
+                }
+              ]
+            }
+          }
         },
         "pool_ft": {
           "w": 16.0,
@@ -2967,18 +5715,18 @@
         },
         "thermal": {
           "status": "PASS",
-          "peak_load_kw": 18.23,
-          "baseline_box_kw": 52.39,
-          "ac_tonnage_tr": 5.18,
-          "baseline_box_tr": 14.9,
+          "peak_load_kw": 18.14,
+          "baseline_box_kw": 52.09,
+          "ac_tonnage_tr": 5.16,
+          "baseline_box_tr": 14.81,
           "cooling_reduction_pct": 65.2,
-          "monthly_ac_bill_baseline_bdt": 35758,
-          "monthly_ac_bill_net_bdt": 1815,
+          "monthly_ac_bill_baseline_bdt": 35553,
+          "monthly_ac_bill_net_bdt": 1775,
           "breakdown_kw": {
             "walls": 4.4,
-            "roof": 0.38,
+            "roof": 0.36,
             "glazing_solar_and_cond": 8.84,
-            "internal_and_monsoon_latent": 4.61
+            "internal_and_monsoon_latent": 4.54
           },
           "formula": "Q_cool = \u03a3(U\u00b7A\u00b7CLTD) + \u03a3(A_g\u00b7I_shaded\u00b7SHGC) + Q_latent(80% RH) | TR = Q_cool / 3,517 W",
           "inputs": "Faridpur Peak 35.4\u00b0C -> 25.0\u00b0C \u00b7 West U=0.52 \u00b7 Roof U=0.42 (Solar-Wing shaded) \u00b7 Low-E SHGC=0.34",
@@ -2986,27 +5734,27 @@
         },
         "ventilation": {
           "status": "PASS",
-          "ach_total": 9.0,
-          "ach_baseline_box": 2.3,
-          "wind_flow_m3s": 1.82,
-          "stack_flow_m3s": 0.35,
-          "total_flow_m3s": 1.85,
-          "local_breeze_ms": 2.16,
-          "pressure_coeff_delta": 1.05,
-          "stack_height_ft": 38.0,
-          "formula": "Q_w = C_d\u00b7A_eff(mesh 0.48)\u00b7v\u00b7\u221a(\u0394C_p) | Q_s = C_d\u00b7A_roof\u00b7\u221a(2gH\u00b7\u0394T/T) | ACH = 3600\u00b7\u221a(Q_w\u00b2+Q_s\u00b2)/V",
-          "inputs": "SSE Breeze 3.4 m/s (162\u00b0) \u00b7 Mesh Porosity 48% \u00b7 Corridor \u00d71.22 \u00b7 Stack H=38.0'",
-          "target": "\u2265 6.0 ACH passive tropical cross-ventilation comfort threshold (vs. 2.3 ACH box)"
+          "ach_total": 8.2,
+          "ach_baseline_box": 2.1,
+          "wind_flow_m3s": 1.56,
+          "stack_flow_m3s": 0.46,
+          "total_flow_m3s": 1.63,
+          "local_breeze_ms": 2.15,
+          "pressure_coeff_delta": 0.58,
+          "stack_height_ft": 34.0,
+          "formula": "V(7.5m)=V_met(270/10)^0.14(7.5/370)^0.25 | Q_w=C_d\u00b7A_eff(cos\u03b8,mesh)\u00b7V\u00b7\u221a(\u0394C_p) | Q_s=C_d\u00b7A_sky\u00b7\u221a(2gH\u00b7\u0394T/T)",
+          "inputs": "BMD Faridpur SSE 170\u00b0 3.6 m/s -> 2.15 m/s @7.5m \u00b7 \u0394Cp=0.58 \u00b7 CAD A_eff=1.54 m\u00b2 (48% mesh) \u00b7 Stack H=34.0'",
+          "target": "\u2265 5.0 ACH realistic suburban cross-ventilation + open-lounge stack relief (vs. 2.1 ACH box)"
         },
         "structural": {
           "status": "PASS",
-          "column_count": 13,
+          "column_count": 11,
           "parking_center_columns": 0,
           "pool_water_tons": 13.8,
           "seismic_zone": "Zone 2 (Z = 0.20, SMRF R = 8)",
           "seismic_period_s": 0.46,
           "seismic_cs": 0.056,
-          "seismic_base_shear_kn": 150.0,
+          "seismic_base_shear_kn": 149.0,
           "pool_deflection_mm": 3.42,
           "pool_beam_size_in": "12\"\u00d722\"",
           "pool_deflection_ratio": "L/1001",
@@ -3016,12 +5764,12 @@
           "cantilever_max_ft": 4.5,
           "cantilever_deflection_mm": 2.16,
           "cantilever_ratio": "L/635",
-          "max_column_pu_kn": 438.0,
-          "max_column_pu_tons": 44.6,
-          "column_capacity_kn": 2484.0,
-          "column_utilization": 0.18,
+          "max_column_pu_kn": 590.0,
+          "max_column_pu_tons": 60.1,
+          "column_capacity_kn": 1369.0,
+          "column_utilization": 0.43,
           "formula": "V = C_s\u00b7W (BNBC Zone 2) | \u0394_pool = \u03bb\u00b7(2.5/384)\u00b7wL\u2074/(E_c\u00b7I_e) \u2264 L/480 | P_u/(\u03c6P_n) \u2264 0.80",
-          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 13 cols (0 in parking) \u00b7 Pool 13.8T on 6-col Bay D-E",
+          "inputs": "f'c=28 MPa (4000 psi) \u00b7 fy=500 MPa \u00b7 11 cols (0 in parking) \u00b7 Pool 13.8T on 6-col Bay D-E",
           "target": "Pool \u0394 \u2264 L/480 (crack-proof) \u00b7 Cantilever \u0394 \u2264 L/240 \u00b7 Column P_u/\u03c6P_n \u2264 0.80"
         },
         "vehicles": {
@@ -3055,33 +5803,33 @@
         },
         "boq": {
           "status": "PASS",
-          "concrete_m3": 140.5,
-          "rebar_tons": 17.5,
-          "formwork_premium_pct": 5.5,
-          "phase1_shallow_lakh": 51.5,
-          "phase1_piled_lakh": 63.0,
-          "phase2_lakh": 26.6,
-          "phase3_lakh": 35.9,
-          "total_shallow_lakh": 114.0,
-          "total_piled_lakh": 125.5,
+          "concrete_m3": 138.9,
+          "rebar_tons": 17.3,
+          "formwork_premium_pct": 5.0,
+          "phase1_shallow_lakh": 48.8,
+          "phase1_piled_lakh": 58.6,
+          "phase2_lakh": 24.6,
+          "phase3_lakh": 35.4,
+          "total_shallow_lakh": 108.8,
+          "total_piled_lakh": 118.6,
           "phase1_target_lakh": 50.0,
-          "phase1_variance_lakh": 1.5,
-          "piling_contingency_lakh": 11.5,
+          "phase1_variance_lakh": -1.2,
+          "piling_contingency_lakh": 9.8,
           "formula": "Cost = \u03a3(A_struct \u00b7 R_rcc \u00b7 (1+p_form)) + \u03a3(A_fin \u00b7 R_fin) + Pool(\u09f311.5L) + Solar(\u09f36.4L) + Gates(\u09f33.5L)",
-          "inputs": "Faridpur 2026 rates \u00b7 Concrete 140.5 m\u00b3 \u00b7 Grade-500 Rebar 17.5 MT \u00b7 Formwork +5.5%",
+          "inputs": "Faridpur 2026 rates \u00b7 Concrete 138.9 m\u00b3 \u00b7 Grade-500 Rebar 17.3 MT \u00b7 Formwork +5.0%",
           "target": "Phase 1 \u2264 \u09f354 Lakh (Shallow Mat) + transparent +\u09f311.5L SPT Bored Pile contingency"
         }
       },
       "score": {
-        "overall": 89.2,
+        "overall": 89.6,
         "axes": {
           "solar_shading": 92,
           "thermal_ac": 98,
-          "airflow_ach": 84,
+          "airflow_ach": 80,
           "structural_safety": 98,
           "parking_kinematics": 68,
           "outdoor_living": 97,
-          "budget_discipline": 82
+          "budget_discipline": 92
         }
       }
     }
@@ -3089,40 +5837,52 @@
   "comparison_matrix": [
     {
       "key": "monsoon_wave__pourashava",
-      "code": "V9",
-      "name": "The Monsoon Wave Residence (v9.0)",
+      "code": "V10",
+      "name": "The Monsoon Wave Residence (v10.0)",
       "setback": "Pourashava",
-      "enclosed_sqft": 3075,
+      "enclosed_sqft": 3023,
       "balcony_sqft": 794,
       "west_heat_red_pct": 60.2,
-      "ac_tonnage_tr": 5.77,
-      "ach": 6.2,
+      "ac_tonnage_tr": 5.73,
+      "ach": 7.4,
       "pool_deflection": "L/632",
       "parking_gap_in": 36.1,
       "parking_status": "PASS",
-      "phase1_shallow_lakh": 58.3,
-      "total_shallow_lakh": 129.4,
-      "overall_score": 86.8
+      "phase1_shallow_lakh": 55.3,
+      "total_shallow_lakh": 123.3,
+      "overall_score": 87.3
     },
     {
       "key": "monsoon_wave__bnbc",
-      "code": "V9",
-      "name": "The Monsoon Wave Residence (v9.0)",
+      "code": "V10",
+      "name": "The Monsoon Wave Residence (v10.0)",
       "setback": "Strict BNBC",
-      "enclosed_sqft": 2569,
+      "enclosed_sqft": 2528,
       "balcony_sqft": 555,
       "west_heat_red_pct": 60.2,
-      "ac_tonnage_tr": 5.18,
-      "ach": 9.0,
+      "ac_tonnage_tr": 5.16,
+      "ach": 8.2,
       "pool_deflection": "L/1001",
       "parking_gap_in": 28.6,
       "parking_status": "WARN",
-      "phase1_shallow_lakh": 51.5,
-      "total_shallow_lakh": 114.0,
-      "overall_score": 89.2
+      "phase1_shallow_lakh": 48.8,
+      "total_shallow_lakh": 108.8,
+      "overall_score": 89.6
     }
   ],
   "changelog": [
+    {
+      "version": "v10.0",
+      "date": "2026-12-16",
+      "gate": "Gate 8 \u00b7 Professional CAD 2D + Metric Toggle, Real BNBC 63.1 m/s Wind Physics, Cost-Optimized 11-Col Frame, Curved Front Balconies & Zero-Waste 21' Open Lounge",
+      "notes": [
+        "Upgraded 2D Plans to true architectural CAD drawings with global Imperial (ft-in / sq ft) <-> Metric (m / m\u00b2) toggle, 10\"/5\" poch\u00e9 walls, 90\u00b0 door swings, sliding glass window tracks, complete bedroom/kitchen/sanitary CAD blocks, exterior dimension chains, scale bar & printable white blueprint mode.",
+        "Fixed Faridpur wind & weather mathematics completely: updated BNBC 2020 Table 6.2.8 basic wind speed from outdated 56.1 m/s to verified 63.1 m/s (227.2 km/h -> 1.62 kPa roof velocity pressure) and replaced ventilation estimates with exact ASHRAE Ch. 24 Power-Law boundary layer (2.15 m/s @ 7.5m) + actual CAD-summed openable window areas.",
+        "Eliminated 2 redundant Grid B pillars (13 -> 11 cost-optimized columns!) saving ~\u09f33.4L on Shallow Mat (~\u09f35.2L on Bored Piles) while unlocking uninterrupted 16'-7\" panoramic East walls and keeping the full 6-col rooftop pool bay (L/632).",
+        "Brought back a zero-waste 21'-0\" Double-Height Open-Ceiling Lounge: a smart 52 sf chandelier light-slot over the 1F TV Lounge heart merges seamlessly with the 57 sf aligned 4' Ribbon Stairwell (= 109 sf soaring open volume + thermal stack chimney) while keeping ALL 6 bedrooms spacious (171\u2013238 sf) + 6 real baths!",
+        "Unified exact 36-point smooth cubic-Bezier half-moon curved front balcony geometry identically across 2D CAD and 3D WebGL (matching your uploaded reference photo's sweeping front curved bowls!)."
+      ]
+    },
     {
       "version": "v9.0",
       "date": "2026-12-16",

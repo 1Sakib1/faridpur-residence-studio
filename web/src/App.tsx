@@ -19,6 +19,7 @@ import {
   SetbackId,
   StudioPayload,
   StudioTab,
+  UnitSystem,
 } from './types/studio';
 import { HomePage } from './components/HomePage';
 import { PhotoGallery } from './components/PhotoGallery';
@@ -44,6 +45,9 @@ export function App() {
   const morphId: MorphologyId = 'monsoon_wave';
   const [setbackId, setSetbackId] = useState<SetbackId>(() =>
     getInitialParam('sb', ['pourashava', 'bnbc'] as const, 'pourashava')
+  );
+  const [unit, setUnit] = useState<UnitSystem>(() =>
+    getInitialParam('unit', ['imperial', 'metric'] as const, 'imperial')
   );
   const [usePiling, setUsePiling] = useState<boolean>(false);
   const [tab, setTab] = useState<StudioTab>(() =>
@@ -132,7 +136,7 @@ export function App() {
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <h1 className="truncate text-sm sm:text-base font-extrabold tracking-tight text-white group-hover:text-amber-300 transition">
-                    <span className="sm:hidden">Monsoon Wave</span>
+                    <span className="sm:hidden">Monsoon</span>
                     <span className="hidden sm:inline">{DATA.meta.project_name}</span>
                   </h1>
                   <span className="shrink-0 rounded-md bg-amber-500/20 px-1.5 sm:px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold text-amber-300">
@@ -145,8 +149,24 @@ export function App() {
               </div>
             </button>
 
-            {/* Global Engineering Baselines: Setback & Foundation Soil */}
+            {/* Global Engineering Baselines: Units (ft/m), Setback & Foundation Soil */}
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <div className="flex items-center rounded-xl border border-slate-700/80 bg-slate-900/90 p-0.5 sm:p-1" title="Switch Imperial (ft-in / sf) or Metric (m / m²)">
+                {(['imperial', 'metric'] as UnitSystem[]).map((u) => (
+                  <button
+                    key={u}
+                    onClick={() => setUnit(u)}
+                    className={`rounded-lg px-1.5 sm:px-2 py-1 font-mono text-[10px] sm:text-[11px] font-bold transition ${
+                      unit === u
+                        ? 'bg-cyan-500 text-slate-950 shadow'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {u === 'imperial' ? 'ft' : 'm'}
+                  </button>
+                ))}
+              </div>
+
               <div className="flex items-center rounded-xl border border-slate-700/80 bg-slate-900/90 p-0.5 sm:p-1">
                 <span className="hidden px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 lg:inline">
                   Setback
@@ -230,6 +250,7 @@ export function App() {
             state={activeState}
             morphology={activeMorph}
             usePiling={usePiling}
+            unit={unit}
             onNavigate={navigate}
           />
         )}
@@ -260,7 +281,7 @@ export function App() {
         )}
 
         {tab === 'plans' && (
-          <Plans2D state={activeState} morphology={activeMorph} />
+          <Plans2D state={activeState} morphology={activeMorph} unit={unit} onToggleUnit={setUnit} />
         )}
 
         {tab === 'science' && (

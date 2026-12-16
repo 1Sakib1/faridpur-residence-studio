@@ -74,7 +74,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm sm:text-base font-bold text-white">
-              Setback Baseline Comparison · The Monsoon Wave Residence (v9.0: Pourashava vs. Strict BNBC 2020)
+              Setback Baseline Comparison · The Monsoon Wave Residence (v10.0: 11-Col Pourashava vs. Strict BNBC 2020)
             </h2>
             <p className="text-xs text-slate-400">
               Click any row to load that exact calculated model into the 3D &amp; 2D Studio. All values computed live by{' '}
@@ -474,7 +474,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
           Bangladesh Humidity (76–84% Monsoon RH) &amp; Indoor Botanical Science
         </div>
         <p className="mt-2 text-xs leading-relaxed text-slate-300">
-          High humidity in Faridpur does not kill tropical plants — <strong className="text-white">low indoor floor-level sunlight, fungal root rot in permanent soil pits, and Aedes (Dengue) mosquitoes in standing indoor water</strong> are the real engineering failures. Our <strong className="text-white">v9.0 Monsoon Wave</strong> design eliminates standing indoor water ponds completely, concentrating lush tropical ferns, palms, and cascading bougainvillea outdoors along the dedicated <strong className="text-emerald-300">3&apos;-10&quot; East stepping-stone garden promenade</strong> and {morphology.balcony_count} curved concrete planter balconies (including the extended <strong className="text-amber-300">5&apos;-6&quot; front terraces</strong>)!
+          High humidity in Faridpur does not kill tropical plants — <strong className="text-white">low indoor floor-level sunlight, fungal root rot in permanent soil pits, and Aedes (Dengue) mosquitoes in standing indoor water</strong> are the real engineering failures. Our <strong className="text-white">v10.0 Monsoon Wave</strong> design eliminates standing indoor water ponds completely, concentrating lush tropical ferns, palms, and cascading bougainvillea outdoors along the dedicated <strong className="text-emerald-300">3&apos;-10&quot; East stepping-stone garden promenade</strong> and {morphology.balcony_count} sculpted curved concrete planter balconies (including the sweeping <strong className="text-amber-300">5&apos;-6&quot; crescent front terraces</strong>)!
         </p>
       </div>
     </div>

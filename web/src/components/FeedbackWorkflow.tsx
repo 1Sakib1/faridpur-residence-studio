@@ -96,7 +96,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
     const sbName = data.setbacks[preferredSetback].label;
 
     const lines = [
-      `=== FARIDPUR RESIDENCE STUDIO · CLIENT REFINEMENT BRIEF (v9.0 -> v9.1) ===`,
+      `=== FARIDPUR RESIDENCE STUDIO · CLIENT REFINEMENT BRIEF (v10.0 -> v10.1) ===`,
       `Selected Base Morphology: ${mName} (${preferredMorph})`,
       `Hybrid Feature Borrowed From: ${hName}`,
       `Preferred Setback Baseline: ${sbName}`,
@@ -135,7 +135,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
         JSON.stringify(
           {
             from_version: data.meta.version,
-            target_version: 'v9.1',
+            target_version: 'v10.1',
             preferred_morphology: preferredMorph,
             hybrid_from: hybridFrom,
             preferred_setback: preferredSetback,
@@ -152,7 +152,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'faridpur_v9_review_brief.json';
+    a.download = 'faridpur_v10_review_brief.json';
     a.click();
     URL.revokeObjectURL(url);
   };

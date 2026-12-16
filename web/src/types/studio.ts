@@ -1,9 +1,36 @@
 export type MorphologyId = 'monsoon_wave';
 export type SetbackId = 'pourashava' | 'bnbc';
+export type UnitSystem = 'imperial' | 'metric';
 export type SeasonId = 'apr_peak' | 'jun_solstice' | 'sep_monsoon' | 'dec_winter';
 export type FloorSlice = 'all' | 'roof' | 'f2' | 'f1' | 'gf';
 export type StudioTab = 'home' | 'gallery' | 'research' | '3d' | 'plans' | 'science' | 'review';
 export type CameraPreset = 'hero' | 'street' | 'lounge' | 'stairs' | 'dollhouse' | 'mainroad' | 'east' | 'west' | 'roof' | 'top';
+
+export interface CadDoor {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  orient: 'H' | 'V';
+  swing: 'N' | 'S' | 'E' | 'W';
+  kind: 'hinged' | 'double';
+  label: string;
+}
+
+export interface CadWindow {
+  id: string;
+  x: number;
+  y: number;
+  len: number;
+  orient: 'H' | 'V';
+  kind: 'slider' | 'curtain' | 'louver';
+  operable: boolean;
+}
+
+export interface CurvedBalconyGeom {
+  poly: [number, number][];
+  outer_arc: [number, number][];
+}
 
 export interface SunSample {
   hour: number;
@@ -60,6 +87,8 @@ export interface DesignState {
       x_east_ft: number;
       x_spine_ft: number;
       x_stair_east_ft?: number;
+      x_void_start_ft?: number;
+      y_master_end_ft?: number;
       walkway_x_ft?: number;
       walkway_w_ft?: number;
       front_balcony_depth_ft?: number;
@@ -94,6 +123,15 @@ export interface DesignState {
       f1: RoomRect[];
       f2: RoomRect[];
       roof: RoomRect[];
+    };
+    cad?: {
+      curved_balconies: {
+        f1_front: CurvedBalconyGeom;
+        f2_front: CurvedBalconyGeom;
+        f3_front: CurvedBalconyGeom;
+        se_rear: CurvedBalconyGeom;
+      };
+      openings: Record<'gf' | 'f1' | 'f2' | 'roof', { doors: CadDoor[]; windows: CadWindow[] }>;
     };
     pool_ft: { w: number; l: number; depth: number };
   };

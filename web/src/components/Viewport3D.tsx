@@ -41,11 +41,11 @@ export const CAMERA_PRESETS: Record<
   CameraPreset,
   { label: string; pos: [number, number, number]; target: [number, number, number] }
 > = {
-  hero: { label: '3/4 Hero Wave', pos: [54, 28, -108], target: [0, 24, 0] },
-  street: { label: 'Front 5.5\' Terrace', pos: [4, 21, -114], target: [0, 27, -2] },
-  lounge: { label: 'GF Foyer & 1F Living', pos: [34, 18, -28], target: [-2, 13, -4] },
+  hero: { label: '3/4 Curved Wave Hero', pos: [54, 28, -108], target: [0, 24, 0] },
+  street: { label: 'Curved Front Balconies', pos: [4, 21, -114], target: [0, 27, -2] },
+  lounge: { label: "21' Open Lounge & Bridge", pos: [36, 19.5, -24], target: [-2, 16.5, -2] },
   stairs: { label: 'Aligned Ribbon Stairs', pos: [46, 30, -18], target: [-5, 19, 4] },
-  dollhouse: { label: 'Full 2F Dollhouse', pos: [38, 62, -38], target: [0, 14, 2] },
+  dollhouse: { label: '2F Atrium Dollhouse', pos: [38, 62, -38], target: [0, 14, 2] },
   mainroad: { label: 'Main Road → 8\' Lane', pos: [-96, 48, -94], target: [-16, 17, 6] },
   east: { label: 'East Balconies & Path', pos: [76, 28, 6], target: [0, 22, 2] },
   west: { label: 'West 30\' Stair Window', pos: [-80, 30, -4], target: [0, 22, 2] },
@@ -401,7 +401,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#0d131d] px-3 py-2">
           <div className="min-w-0">
             <span className="rounded bg-orange-500 px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold text-slate-950">
-              v9.0 · 5&apos;-6&quot; FRONT TERRACES
+              v10.0 · 11-COL + CURVED FRONT + 21&apos; ATRIUM
             </span>
             <h2 className="mt-1 truncate text-xs font-bold text-white">{morphology.name}</h2>
           </div>
@@ -442,12 +442,12 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         <div className="pointer-events-none hidden lg:block absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/80 bg-slate-950/85 px-4 py-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-orange-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
-              v9.0 · FLAW-AUDITED PLAN
+              v10.0 · 11-COL + 21&apos; ATRIUM + CAD LOCKED
             </span>
             <h2 className="text-sm font-bold text-white">{morphology.name}</h2>
           </div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-            Extended <strong className="text-emerald-300">5&apos;-6&quot; curved front terraces</strong> (bronze-glass rails &amp; teak soffits) · uncongested 246 sf GF reception foyer · 100% aligned 4&apos; Ribbon/Harp stairs w/ 30&apos; window · full-floor 600 sf 1F living &amp; reclaimed 2F (zero void waste!) · <strong className="text-amber-300">20°S Solar ({state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr)</strong>.
+            Smooth <strong className="text-emerald-300">Bezier curved crescent front balconies</strong> · zero-waste <strong className="text-amber-300">21&apos;-0&quot; double-height open-lounge chandelier atrium</strong> · cost-optimized <strong className="text-sky-300">11-col frame</strong> · BNBC 63.1 m/s wind verified · <strong className="text-amber-300">20°S Solar ({state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr)</strong>.
           </p>
         </div>
 
@@ -510,7 +510,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
                 xray ? 'border-amber-400 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
               }`}
             >
-              <ShieldCheck className="h-3.5 w-3.5" /> X-Ray (13 Cols + OHT)
+              <ShieldCheck className="h-3.5 w-3.5" /> X-Ray ({state.physics.structural.column_count} Cols + OHT)
             </button>
 
             <button

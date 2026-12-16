@@ -1,19 +1,13 @@
-# The Monsoon Wave Residence · Faridpur (`v9.0`)
+# The Monsoon Wave Residence · Faridpur (`v10.0`)
 
-Interactive 3D architectural studio, flaw-audited 2D floor plans, building-science physics audit, and Faridpur Site Research Atlas for a **3.01-decimal (`24'-4" × 52'-0"/55'-8"`)** North-facing duplex residence in **Chunaghata / Guhalakshmipur, Faridpur, Bangladesh (`23.618°N, 89.842°E`)**.
+Interactive 3D studio, **professional architectural CAD 2D floor plans (with live Imperial `ft-in / sf` ↔ Metric `m / m²` toggle & white printable blueprint mode)**, verified BNBC 2020 wind & building-science audit, and Faridpur Site Research Atlas for a **3.01-decimal (`24'-4" × 52'-0"/55'-8"` · `7.42 m × 15.85/16.97 m`)** North-facing duplex residence in **Chunaghata / Guhalakshmipur, Faridpur, Bangladesh (`23.618°N, 89.842°E`)**.
 
 - **Live Studio:** https://1sakib1.github.io/faridpur-residence-studio/
 
-## Key `v9.0` Engineering & Architectural Breakthroughs
-1. **Zero Wasted Space — Reclaimed Full `2F` Floor Plate (`3,075 sf` Enclosed + `794 sf` Terraces):** Eliminated the wasted `152 sf` hollow void to deliver **6 genuinely spacious bedrooms (`171–302 sf`)**, **6 realistic `46–52 sf` bathrooms** stacked on one West plumbing core, and a continuous **`600 sf` 1F Living / `75"` TV / Dining / `11'` Show Kitchen great room**.
-2. **Extended `5'-6"` Aesthetic Curved Front Terraces:** Sweeping Bezier-curved front terraces (`117 sf` envelope per floor, strictly inside the `0'-0"` North property line) with haunched `12"×18"` cantilever ribs (`L/348` BNBC PASS), illuminated Burma-teak curved soffits, frameless bronze-glass rails, outdoor teak lounge seating & lush tropical ferns hugging the 60-course brick wave.
-3. **Uncongested Ground Floor Arrival (`246 sf` Grand Reception Foyer):** Dedicated `3'-10"` East tropical stepping-stone garden promenade separated from the honest `17'-6"` 2-car carport (`36.1"` verified center door gap, `0` walkway overlap) by a vertical teak slat screen leading straight into the Reception Foyer and aligned staircase.
-4. **100% Vertically Aligned `4'-0"` Straight Ribbon/Harp Staircase + `30'-0"` West Window:** Exact `18` risers @ `7.0"`, `17` treads @ `10.0"` (`14'-2"` BNBC run, `35°` pitch) aligned identically across `GF`, `1F`, `2F`, and `3F` with automated Python integrity assertions.
-5. **Mathematically Optimal `20°` True-South Shadow-Free Solar-Wing:** `11 × 580W` bifacial panels yielding **`9,826 kWh/yr` (`৳1.10L/yr`)** with `0.0%` OHT shading (beating V-butterfly by `+11.1%` and North-facing by `+29.4%`).
-6. **Smartphone-First Responsive Web Studio:** Audited at `390×844` mobile viewport with zero horizontal overflow, compact header, fixed 1-thumb bottom navigation dock, and unobstructed touch-orbit 3D viewport.
-
-## Single Source of Truth Pipeline
-```bash
-python engine/physics_engine.py   # Computes studio_data.json + enforces mathematical integrity assertions
-cd web && npm run build           # Compiles production static site into docs/ for GitHub Pages
-```
+## Key `v10.0` Engineering & Architectural Breakthroughs
+1. **Professional Architectural CAD 2D Drawings + Live Metric (`m / m²`) Toggle:** Real `10"`/`5"` poché walls, `90°` door swing arcs, multi-track sliding window cuts, complete bedroom/kitchen/sanitary CAD blocks, exterior dimension chains, structural grid bubbles, North compass, scale bar & printable white blueprint mode — 100% locked to the 3D geometry.
+2. **Real Verified Faridpur Wind & Weather Physics:** Corrected BNBC 2020 Table 6.2.8 basic wind speed for Faridpur to **`63.1 m/s` (`227.2 km/h` → `1.62 kPa` roof velocity pressure)** and computed passive cross-ventilation via **ASHRAE Ch. 24 Power-Law boundary layer (`3.6 m/s @ 10m SSE 170° → 2.15 m/s @ 7.5m`)** with directional cosine projection (`cos 10°` South vs `cos 80°` East) summed over actual CAD openable windows (`7.4–8.2 ACH`).
+3. **Cost-Optimized 11-Column Seismic Frame:** Eliminated 2 redundant Grid B pillars (clean `16'-7"` A→C spans on `12"×20"` perimeter beams) and optimized columns to `10"×15"` / `12"×15"` (`55%` BNBC Zone 2 utilization), cutting Phase 1 cost by `~৳3.0–3.4L` (`৳55.3L` Pourashava / **`৳48.8L` Strict BNBC — under `৳50L`!**).
+4. **Smart Zero-Waste `21'-0"` Double-Height Open-Ceiling Lounge:** Compact `52 sf` (`4.8 m²`) chandelier light-slot above the `1F` TV Lounge heart merges seamlessly with the `57 sf` aligned `4'` Ribbon Stairwell (`= 109 sf` soaring double-height drama + Glass Sky-Bridge + real stack chimney) while keeping all 6 bedrooms spacious (`171–238 sf`) + 6 realistic bathrooms.
+5. **Smooth Half-Moon Sculpted Curved Front Balconies:** Shared 36-point cubic-Bezier contours rendered identically in 2D CAD and 44-segment 3D WebGL bowls.
+6. **Smartphone-First UI:** Verified programmatically at `390×844` iPhone viewport with `0px` horizontal overflow across all 7 tabs.

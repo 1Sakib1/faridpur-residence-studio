@@ -2,37 +2,37 @@
   "comparison_matrix": [
     {
       "key": "monsoon_wave__pourashava",
-      "code": "V9",
-      "name": "The Monsoon Wave Residence (v9.0)",
+      "code": "V10",
+      "name": "The Monsoon Wave Residence (v10.0)",
       "setback": "Pourashava",
-      "enclosed_sqft": 3075,
+      "enclosed_sqft": 3023,
       "balcony_sqft": 794,
       "west_heat_red_pct": 60.2,
-      "ac_tonnage_tr": 5.77,
-      "ach": 6.2,
+      "ac_tonnage_tr": 5.73,
+      "ach": 7.4,
       "pool_deflection": "L/632",
       "parking_gap_in": 36.1,
       "parking_status": "PASS",
-      "phase1_shallow_lakh": 58.3,
-      "total_shallow_lakh": 129.4,
-      "overall_score": 86.8
+      "phase1_shallow_lakh": 55.3,
+      "total_shallow_lakh": 123.3,
+      "overall_score": 87.3
     },
     {
       "key": "monsoon_wave__bnbc",
-      "code": "V9",
-      "name": "The Monsoon Wave Residence (v9.0)",
+      "code": "V10",
+      "name": "The Monsoon Wave Residence (v10.0)",
       "setback": "Strict BNBC",
-      "enclosed_sqft": 2569,
+      "enclosed_sqft": 2528,
       "balcony_sqft": 555,
       "west_heat_red_pct": 60.2,
-      "ac_tonnage_tr": 5.18,
-      "ach": 9.0,
+      "ac_tonnage_tr": 5.16,
+      "ach": 8.2,
       "pool_deflection": "L/1001",
       "parking_gap_in": 28.6,
       "parking_status": "WARN",
-      "phase1_shallow_lakh": 51.5,
-      "total_shallow_lakh": 114.0,
-      "overall_score": 89.2
+      "phase1_shallow_lakh": 48.8,
+      "total_shallow_lakh": 108.8,
+      "overall_score": 89.6
     }
   ]
 }

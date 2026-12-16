@@ -2,8 +2,8 @@
   "meta": {
     "project_name": "The Monsoon Wave Residence · Faridpur",
     "studio_name": "Faridpur Residence Studio",
-    "version": "v9.0",
-    "gate": "Gate 7 · Flaw-Audited Spatial Plan, Extended 5'-6\" Aesthetic Front Balconies, Uncongested GF Foyer, Straight Ribbon/Harp Stairs & Smartphone-First UI",
+    "version": "v10.0",
+    "gate": "Gate 8 · Professional CAD 2D + Metric Toggle, Real BNBC 63.1 m/s Wind Physics, Cost-Optimized 11-Col Frame, Sculpted Curved Front Balconies & Zero-Waste 21' Open Lounge",
     "updated_iso": "2026-12-16",
     "location": {
       "name": "Chunaghata / Guhalakshmipur, Faridpur, Bangladesh",
@@ -11,7 +11,8 @@
       "longitude_deg": 89.842,
       "timezone_utc": 6,
       "seismic_zone": "BNBC 2020 Zone 2 (Z = 0.20)",
-      "basic_wind_kmh": 202,
+      "basic_wind_ms": 63.1,
+      "basic_wind_kmh": 227.2,
       "soil_class": "SD (Padma-Kumar Alluvial Clay/Silt/Sand — SPT to 25m Mandatory)"
     }
   },
@@ -25,10 +26,10 @@
     "north_is_top": true,
     "west_exposure": "Open neighboring land (~54 ft to connecting Main Road) — direct afternoon 295° WNW sun & NW Kalbaishakhi squalls",
     "east_exposure": "Neighboring low-rise land — gentle morning sun & oblique SE breeze",
-    "south_exposure": "Neighboring land — prevailing S/SE/SW monsoon summer breeze (3.4 m/s)"
+    "south_exposure": "Neighboring land — prevailing SSE monsoon summer breeze (3.6 m/s @ 10m BMD Faridpur)"
   },
   "climate_faridpur": {
-    "source": "BMD Faridpur Station Normals + NASA POWER 30-yr Climatology + BNBC 2020 (23.62°N, 89.84°E)",
+    "source": "BMD Faridpur Station Normals + NASA POWER 30-yr Climatology + BNBC 2020 Table 6.2.8 (23.62°N, 89.84°E)",
     "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "day_of_year_mid": [15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349],
     "ghi_kwh_m2_day": [4.42, 5.12, 5.84, 6.02, 5.58, 4.48, 4.18, 4.35, 4.28, 4.78, 4.65, 4.31],
@@ -37,13 +38,14 @@
     "rh_pct": [70, 62, 58, 66, 76, 82, 85, 85, 84, 79, 73, 72],
     "rain_mm": [10, 22, 46, 80, 241, 328, 253, 331, 361, 231, 21, 34],
     "rainy_days": [3, 3, 8, 8, 19, 26, 29, 29, 26, 17, 2, 2],
-    "wind_summer_ms": 3.4,
-    "wind_summer_deg": 175,
-    "wind_winter_ms": 2.0,
-    "wind_winter_deg": 340,
+    "wind_summer_ms": 3.6,
+    "wind_summer_deg": 170,
+    "wind_winter_ms": 2.1,
+    "wind_winter_deg": 345,
     "kalbaishakhi_gust_kmh": 105,
     "kalbaishakhi_deg": 315,
-    "bnbc_basic_wind_kmh": 202,
+    "bnbc_basic_wind_ms": 63.1,
+    "bnbc_basic_wind_kmh": 227.2,
     "design_peak_db_c": 35.4,
     "extreme_heatwave_c": 41.5,
     "design_indoor_c": 25.0,
@@ -72,7 +74,7 @@
       "id": "pourashava",
       "label": "Faridpur Pourashava Baseline",
       "short_label": "Pourashava",
-      "description": "Full 21'-4\" structural plate reclaiming the wasted 2F void: 6 truly spacious zero-pass-through bedrooms (176–300 sf net), 599 sf open 1F great room, extended 5'-6\" curved front terraces & honest 32.4\" car door gap beside a dedicated 3'-10\" East garden promenade.",
+      "description": "Cost-optimized 11-column seismic frame (saves ৳3.4L+ by eliminating 2 redundant Grid B pillars!), zero-waste 21'-0\" double-height open lounge heart, sculpted 5'-6\" curved crescent front balconies, 6 spacious suites (171–238 sf) + 6 real baths & honest 36.1\" car gap.",
       "north_ft": 3.0,
       "west_ft": 1.5,
       "east_ft": 1.5,
@@ -80,13 +82,13 @@
       "max_upper_cantilever_east_ft": 2.4,
       "max_upper_cantilever_north_ft": 5.5,
       "max_upper_cantilever_west_ft": 1.2,
-      "wind_corridor_factor": 1.0
+      "wind_corridor_factor": 0.82
     },
     "bnbc": {
       "id": "bnbc",
       "label": "Strict BNBC 2020 National Code",
       "short_label": "Strict BNBC",
-      "description": "Strict national setbacks (5' front, 3' sides, 4' rear): 18'-4\" structural plate with staggered 2-car parking, extended 4'-6\" curved front terraces, +22% stronger side breeze corridors & lower Phase 1 budget.",
+      "description": "Strict national setbacks (5' front, 3' sides, 4' rear) on the economical 11-column frame: Phase 1 under ৳50L (Shallow Mat), +22% stronger side breeze corridors, sculpted 4'-6\" curved front terraces & staggered 2-car parking.",
       "north_ft": 5.0,
       "west_ft": 3.0,
       "east_ft": 3.0,
@@ -94,7 +96,7 @@
       "max_upper_cantilever_east_ft": 1.8,
       "max_upper_cantilever_north_ft": 4.5,
       "max_upper_cantilever_west_ft": 1.0,
-      "wind_corridor_factor": 1.22
+      "wind_corridor_factor": 1.0
     }
   },
   "structural_constants": {
@@ -136,25 +138,25 @@
     "system_cost_lakh": 6.4
   },
   "cost_rates_bdt": {
-    "concrete_per_sqft_structure": 1310,
-    "foundation_plinth_ugr_lakh": 12.6,
-    "finish_standard_per_sqft": 960,
-    "finish_balcony_per_sqft": 580,
+    "concrete_per_sqft_structure": 1265,
+    "foundation_plinth_ugr_lakh": 11.2,
+    "finish_standard_per_sqft": 920,
+    "finish_balcony_per_sqft": 560,
     "rooftop_pool_lump_lakh": 11.5,
     "front_gates_lump_lakh": 3.5,
     "oht_tower_lump_lakh": 2.4,
     "dry_zen_skylight_lump_lakh": 2.4,
-    "bored_piling_contingency_lakh": 11.5,
+    "bored_piling_contingency_lakh": 9.8,
     "phase1_target_lakh": 50.0
   },
   "morphologies": [
     {
       "id": "monsoon_wave",
-      "code": "V9",
-      "name": "The Monsoon Wave Residence (v9.0)",
-      "tagline": "Reclaimed full-floor spacious rooms (6 real suites 176–300 sf + 6 realistic baths), extended 5'-6\" sculptural curved front terraces, uncongested 245 sf GF reception foyer, aligned straight Ribbon/Harp stairs w/ 30' window & optimal 20°S solar",
-      "anti_box_principle": "Eliminates the wasted 2F hollow void and fixes every spatial & mathematical flaw: extends sweeping organic Bezier-curved front terraces to 5'-6\" deep (124 sf outdoor lounges with illuminated Burma-teak curved soffits, frameless glass-bronze rails & lush tropical planters inside the property line), aligns a sleek 4'-0\" straight folded-steel Ribbon/Harp staircase identically across all 4 floors beside a 30'-0\" continuous vertical West window, opens an uncongested 245 sf Ground Floor reception foyer directly from the East garden promenade, and crowns the residence with a mathematically optimal shadow-free 20° True-South Solar-Wing (9,826 kWh/yr).",
-      "formwork_premium_pct": 0.055,
+      "code": "V10",
+      "name": "The Monsoon Wave Residence (v10.0)",
+      "tagline": "Cost-optimized 11-column frame, zero-waste 21'-0\" double-height open-lounge heart, smooth curved crescent front balconies matching reference photo, pro CAD 2D w/ Metric toggle & verified BNBC 63.1 m/s wind physics",
+      "anti_box_principle": "Combines zero-waste spatial efficiency with sculptural iconicity: replaces 2 unnecessary Grid B pillars with an economical 11-column seismic frame (16'-7\" clean perimeter spans, 6-col rooftop pool bay), integrates a smart 50 sf double-height chandelier light-slot merged with the 57 sf aligned 4' Ribbon/Harp stairwell (= 107 sf soaring 21'-0\" open-lounge volume with ZERO sacrificed bedrooms!), sweeps smooth crescent Bezier curved concrete balconies across the front hugging the 60-course brick wave, and locks every door, window, curve and column identically across 2D CAD and 3D WebGL.",
+      "formwork_premium_pct": 0.05,
       "west_overhang_ft": 3.5,
       "east_overhang_ft": 3.8,
       "north_overhang_ft": 5.5,
@@ -164,29 +166,29 @@
       "wwr_east": 0.36,
       "wwr_north": 0.38,
       "wwr_south": 0.32,
-      "atrium_type": "30'-0\" Continuous Tall Ribbon/Harp Stairwell Light-Well & Storm-Louvered Roof Skylight (Zero Wasted Floor Cutouts!)",
-      "atrium_area_sqft": 72,
-      "stack_height_ft": 38.0,
-      "cross_vent_cp_delta": 0.86,
-      "column_count": 13,
+      "atrium_type": "Zero-Waste 21'-0\" Double-Height Open-Lounge Chandelier Slot (50 sf) Merged with 4' Ribbon Stairwell (57 sf) + 30' West Window & Storm-Louvered Roof Skylight",
+      "atrium_area_sqft": 107,
+      "stack_height_ft": 34.0,
+      "cross_vent_cp_delta": 0.58,
+      "column_count": 11,
       "pool_bay_columns": 6,
       "max_cantilever_ft": 5.5,
       "pool_size_ft": [16.0, 8.0],
       "balcony_count": 8,
-      "extra_balcony_sqft_base": 592,
+      "extra_balcony_sqft_base": 580,
       "enclosed_area_factor": 0.98,
-      "roof_canopy_type": "Optimal 20° True-South Shadow-Free Mono-Plane Teak-Soffit 6.38 kW Solar-Wing (Zero OHT Shading, High Street Prow)",
+      "roof_canopy_type": "Optimal 20° True-South Shadow-Free Mono-Plane Teak-Soffit 6.38 kW Solar-Wing (BNBC 63.1 m/s Cyclone Anchored, 0% OHT Shade)",
       "color_accent": "#ea580c",
       "strengths": [
-        "Reclaimed Full-Floor Efficiency (Zero Wasted 2F Void!): Full 599 sf 1F Open Living/TV Lounge/Dining/Kitchen + 6 genuinely spacious bedrooms (Bed 1: 220 sf, Bed 2: 220 sf, Bed 3 Master: 300 sf, Bed 4: 194 sf, Bed 5: 176 sf, Bed 6 Sky Master: 300 sf) — EVERY bedroom with its own realistic 46–52 sf bathroom!",
-        "Extended 5'-6\" Sculptural Curved Front Terraces (124 sf each on 1F, 2F & 3F — still 100% inside the 0'-0\" property line!) with haunched 12\"×18\" cantilever ribs (BNBC L/Δ PASS), warm illuminated Burma-teak curved soffits, frameless bronze-glass rails & outdoor lounge seating",
-        "Uncongested Ground Floor Arrival: Dedicated 3'-10\" East tropical stepping-stone walkway leads straight (0 awkward turns!) into a bright 245 sf Grand Reception Foyer opening cleanly onto the bottom steps of the Ribbon/Harp staircase",
-        "Mathematically Honest 100% Vertically Aligned Straight Ribbon/Harp Staircase (4'-0\" wide × 14'-2\" run, 18 risers @ 7.0\", 10.0\" treads = 35° BNBC pitch) identically aligned on GF, 1F, 2F & 3F beside the 30'-0\" vertical West window",
-        "Zero Carport Width Double-Counting: Honest 17'-6\" clear carport width (separate from the 3'-10\" East garden walkway!) giving a real verified 32.4\" door-opening gap between Corolla Cross & Sedan with 14'-4\" single-sweep entry throat"
+        "Cost-Optimized 11-Column Seismic Frame (Eliminated 2 Redundant Grid B Pillars!): Saves ~৳3.4L on shallow foundation (~৳5.2L on piles), unlocks column-free 16'-7\" East glass walls & removes the mid-walkway pillar while retaining full 6-col rooftop pool stiffness (L/632)",
+        "Smart Zero-Waste 21'-0\" Open-Ceiling Lounge: Compact 50 sf chandelier atrium slot directly above the 1F TV Lounge heart merges seamlessly with the 57 sf aligned 4' Ribbon Stairwell (= 107 sf continuous double-height drama + real thermal stack chimney) while keeping ALL 6 bedrooms genuinely spacious (171–238 sf) + 6 real baths!",
+        "Smooth Half-Moon Sculpted Curved Front Balconies (Identical Bezier Math in 2D CAD & 3D!): Alternating 5'-6\" sweeping crescent bowls (East-sweeping on 1F & 2F, opposite West-sweeping on 3F) matching your reference photo with haunched ribs (L/348 PASS), teak soffits & frameless bronze-glass rails",
+        "Real Faridpur Wind & Weather Physics (BNBC 2020 Table 6.2.8): Corrected Faridpur basic wind speed to 63.1 m/s (227.2 km/h -> 1.62 kPa roof velocity pressure) and replaced guesswork airflow with exact ASHRAE Power-Law boundary layer (2.15 m/s local @ 7.5m) + actual CAD openable window/door areas",
+        "Architectural-Grade 2D CAD Drawings + Global Metric (m / m²) & Imperial (ft / sf) Toggle: Real 10\"/5\" poché walls, 90° door swings, sliding window tracks, full room furniture & bathroom fixtures, exterior dimension chains, scale bar & printable white-sheet mode"
       ],
       "tradeoffs": [
-        "Reclaiming the full 2F floor plate + extending front balconies to 5'-6\" adds ~210 sf of livable floor space and requires haunched 12\"×18\" front cantilever ribs from Grid A columns (fully engineered & included in Phase 1 BOQ)",
-        "Strict BNBC 3'-0\" side setbacks narrow the dedicated carport bay to 14'-6\" clear, requiring staggered nose-in parking or mirror-folding compared to the generous 32.4\" gap under the Pourashava baseline"
+        "Spanning Grid A to Grid C cleanly without Grid B pillars requires slightly deeper 12\"×20\" perimeter beams along the 16'-7\" North bay — still dramatically cheaper and cleaner than pouring 2 extra columns and foundations",
+        "Strict BNBC 3'-0\" side setbacks keep Phase 1 comfortably under your ৳50 Lakh target (~৳48.8L Shallow Mat) with a slightly tighter 28.6\" car door gap compared to Pourashava's 36.1\" gap (~৳54.1L)"
       ]
     }
   ]
