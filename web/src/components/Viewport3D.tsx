@@ -41,16 +41,16 @@ export const CAMERA_PRESETS: Record<
   CameraPreset,
   { label: string; pos: [number, number, number]; target: [number, number, number] }
 > = {
-  hero: { label: '3/4 Curved Wave Hero', pos: [54, 28, -108], target: [0, 24, 0] },
-  street: { label: 'Curved Front Balconies', pos: [4, 21, -114], target: [0, 27, -2] },
-  lounge: { label: "21' Open Lounge & Bridge", pos: [36, 19.5, -24], target: [-2, 16.5, -2] },
-  stairs: { label: 'Aligned Ribbon Stairs', pos: [46, 30, -18], target: [-5, 19, 4] },
-  dollhouse: { label: '2F Atrium Dollhouse', pos: [38, 62, -38], target: [0, 14, 2] },
-  mainroad: { label: 'Main Road → 8\' Lane', pos: [-96, 48, -94], target: [-16, 17, 6] },
-  east: { label: 'East Balconies & Path', pos: [76, 28, 6], target: [0, 22, 2] },
-  west: { label: 'West 30\' Stair Window', pos: [-80, 30, -4], target: [0, 22, 2] },
-  roof: { label: '20° South Solar & Pool', pos: [48, 68, 56], target: [0, 38, 6] },
-  top: { label: 'Site + Main Road Plan', pos: [-22, 145, 0.1], target: [-22, 0, 2] },
+  hero: { label: '3/4 Curved Wave Hero', pos: [58, 32, -114], target: [0, 26, 0] },
+  street: { label: 'Front Wave & RHD Bay', pos: [2, 23, -120], target: [0, 28, -2] },
+  lounge: { label: "23.5' Open Lounge & Bridge", pos: [36, 24, -26], target: [1, 20, -8] },
+  stairs: { label: 'Aligned East Ribbon Stairs', pos: [52, 30, -8], target: [4, 23, 6] },
+  dollhouse: { label: '2F Atrium Dollhouse', pos: [-36, 70, -40], target: [0, 20, 4] },
+  mainroad: { label: 'Main Road → West Facade', pos: [-98, 52, -96], target: [-16, 20, 6] },
+  east: { label: 'East Stair & Promenade', pos: [82, 32, 6], target: [0, 26, 2] },
+  west: { label: 'West Road Curved Balcs', pos: [-82, 32, 0], target: [0, 26, 2] },
+  roof: { label: '20° South Solar & Pool', pos: [-52, 74, 58], target: [0, 42, 6] },
+  top: { label: 'Site + Main Road Plan', pos: [-22, 152, 0.1], target: [-22, 0, 2] },
 };
 
 function interpolateSun(season: SeasonSunPath, hour: number) {
@@ -429,8 +429,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         </div>
       </div>
 
-      {/* Main WebGL 3D Canvas — Clean Unobstructed Touch Viewport on Mobile, Full HUD on Desktop */}
-      <div className="relative h-[56vh] min-h-[360px] sm:h-[520px] lg:h-[670px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#0d131d] shadow-2xl">
+      {/* Dynamic Fluid WebGL 3D Canvas — Scales smoothly across Phone, Tablet, Laptop & Ultrawide 4K! */}
+      <div className="relative h-[clamp(390px,66vh,780px)] w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#0d131d] shadow-2xl">
         <div ref={mountRef} className="h-full w-full touch-none cursor-grab active:cursor-grabbing" />
 
         {/* Subtle Mobile Touch Hint (Zero Screen Clutter!) */}
@@ -442,12 +442,12 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         <div className="pointer-events-none hidden lg:block absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/80 bg-slate-950/85 px-4 py-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-orange-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
-              v10.0 · 11-COL + 21&apos; ATRIUM + CAD LOCKED
+              v11.0 · RAISED 11&apos;–12&apos; · WEST BALCS · FULL MEP
             </span>
             <h2 className="text-sm font-bold text-white">{morphology.name}</h2>
           </div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-            Smooth <strong className="text-emerald-300">Bezier curved crescent front balconies</strong> · zero-waste <strong className="text-amber-300">21&apos;-0&quot; double-height open-lounge chandelier atrium</strong> · cost-optimized <strong className="text-sky-300">11-col frame</strong> · BNBC 63.1 m/s wind verified · <strong className="text-amber-300">20°S Solar ({state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr)</strong>.
+            Sculptural <strong className="text-emerald-300">curved front &amp; West Main-Road balconies</strong> · practical <strong className="text-amber-300">102 sf × 23&apos;-6&quot; open-ceiling lounge</strong> · unobstructed <strong className="text-sky-300">RHD 2-car carport</strong> (0 slats!) · toggle <strong className="text-cyan-300">X-Ray</strong> to see 11 cols + Septic/Soak/UGR!
           </p>
         </div>
 

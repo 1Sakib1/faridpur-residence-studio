@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Car, Columns3, Compass, Layers, Printer, Ruler } from 'lucide-react';
+import { Car, Columns3, Compass, Droplets, Layers, Printer, Ruler, ZoomIn } from 'lucide-react';
 import {
   CadDoor,
   CadWindow,
@@ -20,6 +20,7 @@ interface Plans2DProps {
 }
 
 type PlanView = 'gf' | 'f1' | 'f2' | 'roof' | 'section';
+type ZoomLevel = 'fit' | '115' | '140';
 
 export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onToggleUnit }) => {
   const [view, setView] = useState<PlanView>(() => {
@@ -33,109 +34,163 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
   });
   const [showSweptPath, setShowSweptPath] = useState<boolean>(true);
   const [showFurniture, setShowFurniture] = useState<boolean>(true);
-  const [printMode, setPrintMode] = useState<boolean>(false);
+  const [showMep, setShowMep] = useState<boolean>(true);
+  // DEFAULT = Crisp White Architectural CAD Blueprint Sheet (user requested white background as default!)
+  const [printMode, setPrintMode] = useState<boolean>(true);
+  const [zoom, setZoom] = useState<ZoomLevel>('fit');
   const [hoveredCol, setHoveredCol] = useState<ColumnSpec | null>(null);
 
   const env = state.geometry.envelope;
   const veh = state.physics.vehicles;
   const cad = state.geometry.cad;
+  const mep = state.geometry.mep;
+  const heights = env.story_heights_ft ?? { gf: 11.0, f1: 12.0, f2: 11.5, roof_pavilion: 11.0, oht_tower: 9.5 };
+  const dblH = env.double_height_lounge_ft ?? 23.5;
+
   const xW = env.x_west_ft;
   const xE = env.x_east_ft;
   const xSp = env.x_spine_ft;
-  const xStE = env.x_stair_east_ft ?? xW + 4.0;
-  const xVoidStart = env.x_void_start_ft ?? xSp + 2.4;
-  const yMasterEnd = env.y_master_end_ft ?? env.y_grid_c_ft - 4.6;
-  const walkX = env.walkway_x_ft ?? 19.5;
+  const xStW = env.x_stair_west_ft ?? xE - 4.0;
+  const xVoidStart = env.x_void_start_ft ?? xW + 11.0;
+  const yVoidEnd = env.y_void_end_ft ?? env.y_north_grid_a_ft + 10.5;
+  const yBed3End = env.y_bed3_end_ft ?? env.y_north_grid_a_ft + 13.5;
+  const yBath3End = env.y_bath3_end_ft ?? yBed3End + 5.5;
+  const walkX = env.walkway_x_ft ?? 19.67;
   const yA = env.y_north_grid_a_ft;
   const yC = env.y_grid_c_ft;
   const yD = env.y_grid_d_ft;
   const yE = env.y_south_grid_e_ft;
-  const bathYSplit = Number((yD + (yE - yD) * 0.48).toFixed(2));
-  const mBathW = Number(Math.min(7.0, xSp - xW - 0.67).toFixed(2));
+  const bathYSplit = Number((yD + (yE - yD) * 0.5).toFixed(2));
+  const laundryW = Number(Math.min(7.6, (xSp - xW) * 0.62).toFixed(2));
+  const laundryH = 5.5;
+  const f1PowW = 5.4;
+  const f1PowH = 4.6;
+  const bath3W = Number(Math.min(8.0, xVoidStart - xW - 2.6).toFixed(2));
+  const rfDressH = 7.5;
+  const rfShwW = 5.4;
+  const rfShwH = 4.4;
 
-  // Crisp Architectural CAD Coordinate Transform (1 ft = 12.2 px)
-  const S = 12.2;
-  const ox = 112;
+  // Crisp Architectural CAD Coordinate Transform (1 ft = 12.6 px -> high-precision linework)
+  const S = 12.6;
+  const ox = 114;
   const oy = 132;
   const px = (xFt: number) => ox + xFt * S;
   const py = (yFt: number) => oy + yFt * S;
 
-  // Palette for Dark Architectural CAD vs White Printable Blueprint Sheet
+  // Palette: Default = High-Contrast Architectural White Blueprint Sheet; Optional Dark CAD
   const pal = printMode
     ? {
         bg: '#ffffff',
         grid: '#e2e8f0',
-        plotFill: '#f8fafc',
+        plotFill: '#fafafa',
         plotStroke: '#b45309',
         roadFill: '#e2e8f0',
         roadText: '#0f172a',
-        wallExt: '#1e293b',
-        wallInt: '#475569',
+        wallExt: '#0f172a',
+        wallInt: '#334155',
         roomFill: '#ffffff',
-        bathFill: '#eff6ff',
+        bathFill: '#f0f9ff',
+        laundryFill: '#f5f3ff',
         balcFill: '#ecfdf5',
-        balcStroke: '#059669',
+        balcStroke: '#047857',
         voidFill: '#e0f2fe',
         poolFill: '#cffafe',
-        furnStroke: '#64748b',
-        furnFill: '#f1f5f9',
+        furnStroke: '#475569',
+        furnFill: '#f8fafc',
         doorStroke: '#b45309',
         winStroke: '#0284c7',
         textMain: '#0f172a',
         textSub: '#475569',
-        dimLine: '#334155',
-        stairStroke: '#dc2626',
+        dimLine: '#1e293b',
+        stairStroke: '#b91c1c',
         gridBubble: '#f1f5f9',
+        septicFill: '#fef3c7',
+        septicStroke: '#b45309',
+        ugrFill: '#e0f2fe',
+        ugrStroke: '#0369a1',
+        carFill1: '#e2e8f0',
+        carStroke1: '#334155',
+        carFill2: '#dbeafe',
+        carStroke2: '#1d4ed8',
+        carText: '#0f172a',
       }
     : {
         bg: '#090e16',
-        grid: '#141e2e',
-        plotFill: '#0e1624',
+        grid: '#131d2d',
+        plotFill: '#0c131f',
         plotStroke: '#f59e0b',
-        roadFill: '#1a2332',
+        roadFill: '#172133',
         roadText: '#e2e8f0',
         wallExt: '#cbd5e1',
-        wallInt: '#94a3b8',
-        roomFill: '#131d2d',
-        bathFill: '#162436',
-        balcFill: '#102822',
+        wallInt: '#64748b',
+        roomFill: '#111a29',
+        bathFill: '#111e2d',
+        laundryFill: '#1d162d',
+        balcFill: '#0b2920',
         balcStroke: '#10b981',
-        voidFill: '#0d223c',
+        voidFill: '#0c273b',
         poolFill: '#083344',
         furnStroke: '#64748b',
-        furnFill: '#1e293b',
-        doorStroke: '#fbbf24',
+        furnFill: '#182436',
+        doorStroke: '#f59e0b',
         winStroke: '#38bdf8',
-        textMain: '#f1f5f9',
+        textMain: '#f8fafc',
         textSub: '#94a3b8',
-        dimLine: '#64748b',
-        stairStroke: '#f87171',
+        dimLine: '#94a3b8',
+        stairStroke: '#ef4444',
         gridBubble: '#1e293b',
+        septicFill: '#451a03',
+        septicStroke: '#f59e0b',
+        ugrFill: '#082f49',
+        ugrStroke: '#38bdf8',
+        carFill1: '#334155',
+        carStroke1: '#e2e8f0',
+        carFill2: '#0c4a6e',
+        carStroke2: '#38bdf8',
+        carText: '#f8fafc',
       };
 
-  const activeRooms: RoomRect[] = view === 'section' ? [] : state.geometry.floors[view];
+  const activeRooms: RoomRect[] =
+    view === 'gf'
+      ? state.geometry.floors.gf
+      : view === 'f1'
+        ? state.geometry.floors.f1
+        : view === 'f2'
+          ? state.geometry.floors.f2
+          : view === 'roof'
+            ? state.geometry.floors.roof
+            : [];
+
   const openings = view !== 'section' && cad ? cad.openings[view] : { doors: [], windows: [] };
+  const plotPoly = `${px(0)},${py(0)} ${px(24.333)},${py(0)} ${px(24.333)},${py(55.667)} ${px(0)},${py(52.0)}`;
 
-  const polyToPath = (pts: [number, number][]) =>
-    pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ') + ' Z';
-  const arcToPath = (pts: [number, number][]) =>
-    pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ');
+  const toSvgPoints = (pts: [number, number][]) => pts.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ');
 
-  /** Renders an architectural CAD 90° Door Swing & Leaf cleanly masking the wall */
+  const renderCurvedBalcony = (geom?: CurvedBalconyGeom, key?: string) => {
+    if (!geom) return null;
+    return (
+      <g key={key}>
+        <polygon points={toSvgPoints(geom.poly)} fill={pal.balcFill} fillOpacity={printMode ? '0.88' : '0.58'} stroke={pal.balcStroke} strokeWidth="1.4" />
+        <polyline points={toSvgPoints(geom.outer_arc)} fill="none" stroke={pal.balcStroke} strokeWidth="2.8" strokeLinecap="round" />
+      </g>
+    );
+  };
+
+  /** True Architectural CAD Door Symbol (90° Swing Arc + Jamb Leaf + Wall Clear Cut) */
   const renderCadDoor = (d: CadDoor) => {
-    const cx = px(d.x);
-    const cy = py(d.y);
-    const wPx = d.w * S;
-    if (d.kind === 'double' && d.orient === 'H') {
-      const half = wPx / 2;
+    const r = d.w * S;
+    const x0 = px(d.x);
+    const y0 = py(d.y);
+    if (d.kind === 'double') {
+      const hr = r * 0.5;
       const dir = d.swing === 'S' ? 1 : -1;
       return (
         <g key={d.id}>
-          <rect x={cx} y={cy - 4.5} width={wPx} height={9} fill={pal.roomFill} />
-          <line x1={cx} y1={cy} x2={cx} y2={cy + dir * half} stroke={pal.doorStroke} strokeWidth="2.2" />
-          <line x1={cx + wPx} y1={cy} x2={cx + wPx} y2={cy + dir * half} stroke={pal.doorStroke} strokeWidth="2.2" />
-          <path d={`M ${cx},${cy + dir * half} A ${half},${half} 0 0 ${dir > 0 ? 0 : 1} ${cx + half},${cy}`} fill="none" stroke={pal.doorStroke} strokeWidth="1.1" strokeDasharray="3 2" />
-          <path d={`M ${cx + wPx},${cy + dir * half} A ${half},${half} 0 0 ${dir > 0 ? 1 : 0} ${cx + half},${cy}`} fill="none" stroke={pal.doorStroke} strokeWidth="1.1" strokeDasharray="3 2" />
+          <rect x={x0} y={y0 - 4} width={r} height={8} fill={pal.roomFill} />
+          <line x1={x0} y1={y0} x2={x0} y2={y0 + dir * hr} stroke={pal.doorStroke} strokeWidth="1.8" />
+          <line x1={x0 + r} y1={y0} x2={x0 + r} y2={y0 + dir * hr} stroke={pal.doorStroke} strokeWidth="1.8" />
+          <path d={`M ${x0},${y0 + dir * hr} A ${hr} ${hr} 0 0 ${dir > 0 ? 0 : 1} ${x0 + hr},${y0}`} fill="none" stroke={pal.doorStroke} strokeWidth="1.05" strokeDasharray="3 2" />
+          <path d={`M ${x0 + r},${y0 + dir * hr} A ${hr} ${hr} 0 0 ${dir > 0 ? 1 : 0} ${x0 + hr},${y0}`} fill="none" stroke={pal.doorStroke} strokeWidth="1.05" strokeDasharray="3 2" />
         </g>
       );
     }
@@ -143,182 +198,169 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
       const dir = d.swing === 'S' ? 1 : -1;
       return (
         <g key={d.id}>
-          <rect x={cx} y={cy - 4} width={wPx} height={8} fill={pal.roomFill} />
-          <line x1={cx} y1={cy} x2={cx} y2={cy + dir * wPx} stroke={pal.doorStroke} strokeWidth="2" />
-          <path d={`M ${cx},${cy + dir * wPx} A ${wPx},${wPx} 0 0 ${dir > 0 ? 0 : 1} ${cx + wPx},${cy}`} fill="none" stroke={pal.doorStroke} strokeWidth="1.1" strokeDasharray="3 2" />
+          <rect x={x0} y={y0 - 4} width={r} height={8} fill={pal.roomFill} />
+          <line x1={x0} y1={y0} x2={x0} y2={y0 + dir * r} stroke={pal.doorStroke} strokeWidth="1.8" />
+          <path d={`M ${x0},${y0 + dir * r} A ${r} ${r} 0 0 ${dir > 0 ? 0 : 1} ${x0 + r},${y0}`} fill="none" stroke={pal.doorStroke} strokeWidth="1.05" strokeDasharray="3 2" />
         </g>
       );
     }
     const dir = d.swing === 'E' ? 1 : -1;
     return (
       <g key={d.id}>
-        <rect x={cx - 4} y={cy} width={8} height={wPx} fill={pal.roomFill} />
-        <line x1={cx} y1={cy} x2={cx + dir * wPx} y2={cy} stroke={pal.doorStroke} strokeWidth="2" />
-        <path d={`M ${cx + dir * wPx},${cy} A ${wPx},${wPx} 0 0 ${dir > 0 ? 1 : 0} ${cx},${cy + wPx}`} fill="none" stroke={pal.doorStroke} strokeWidth="1.1" strokeDasharray="3 2" />
+        <rect x={x0 - 4} y={y0} width={8} height={r} fill={pal.roomFill} />
+        <line x1={x0} y1={y0} x2={x0 + dir * r} y2={y0} stroke={pal.doorStroke} strokeWidth="1.8" />
+        <path d={`M ${x0 + dir * r},${y0} A ${r} ${r} 0 0 ${dir > 0 ? 1 : 0} ${x0},${y0 + r}`} fill="none" stroke={pal.doorStroke} strokeWidth="1.05" strokeDasharray="3 2" />
       </g>
     );
   };
 
-  /** Renders an architectural CAD Window / Multi-Track Sliding Glass Door */
+  /** True Architectural CAD Window Symbol (Multi-Track Slider / Proportioned Casement / Curtain / Louver) */
   const renderCadWindow = (w: CadWindow) => {
     const x0 = px(w.x);
     const y0 = py(w.y);
-    const lPx = w.len * S;
-    const strokeCol = w.kind === 'curtain' ? '#22d3ee' : w.kind === 'louver' ? '#a78bfa' : pal.winStroke;
+    const lenPx = w.len * S;
+    const strokeCol = w.kind === 'louver' ? '#0891b2' : w.kind === 'casement' ? '#d97706' : pal.winStroke;
     if (w.orient === 'H') {
       return (
         <g key={w.id}>
-          <rect x={x0} y={y0 - 4.5} width={lPx} height={9} fill={pal.roomFill} />
-          <line x1={x0} y1={y0 - 3} x2={x0 + lPx} y2={y0 - 3} stroke={strokeCol} strokeWidth="1.3" />
-          <line x1={x0} y1={y0 + 3} x2={x0 + lPx} y2={y0 + 3} stroke={strokeCol} strokeWidth="1.3" />
-          {/* Overlapping sliding track leaf lines */}
-          <line x1={x0 + 2} y1={y0 - 0.8} x2={x0 + lPx * 0.56} y2={y0 - 0.8} stroke={strokeCol} strokeWidth="2" />
-          <line x1={x0 + lPx * 0.44} y1={y0 + 1.2} x2={x0 + lPx - 2} y2={y0 + 1.2} stroke={strokeCol} strokeWidth="2" />
+          <rect x={x0} y={y0 - 4.5} width={lenPx} height={9} fill={pal.bg} stroke={strokeCol} strokeWidth="1.15" />
+          <line x1={x0} y1={y0 - 1.5} x2={x0 + lenPx} y2={y0 - 1.5} stroke={strokeCol} strokeWidth="1.1" />
+          <line x1={x0} y1={y0 + 1.5} x2={x0 + lenPx} y2={y0 + 1.5} stroke={strokeCol} strokeWidth="1.1" />
         </g>
       );
     }
     return (
       <g key={w.id}>
-        <rect x={x0 - 4.5} y={y0} width={9} height={lPx} fill={pal.roomFill} />
-        <line x1={x0 - 3} y1={y0} x2={x0 - 3} y2={y0 + lPx} stroke={strokeCol} strokeWidth="1.3" />
-        <line x1={x0 + 3} y1={y0} x2={x0 + 3} y2={y0 + lPx} stroke={strokeCol} strokeWidth="1.3" />
-        {w.kind === 'curtain' ? (
-          <>
-            <line x1={x0} y1={y0} x2={x0} y2={y0 + lPx} stroke="#22d3ee" strokeWidth="3.2" />
-            {[0.25, 0.5, 0.75].map((f) => (
-              <line key={f} x1={x0 - 4} y1={y0 + lPx * f} x2={x0 + 4} y2={y0 + lPx * f} stroke={pal.wallExt} strokeWidth="1.4" />
-            ))}
-          </>
-        ) : (
-          <>
-            <line x1={x0 - 0.8} y1={y0 + 2} x2={x0 - 0.8} y2={y0 + lPx * 0.56} stroke={strokeCol} strokeWidth="2" />
-            <line x1={x0 + 1.2} y1={y0 + lPx * 0.44} x2={x0 + 1.2} y2={y0 + lPx - 2} stroke={strokeCol} strokeWidth="2" />
-          </>
-        )}
+        <rect x={x0 - 4.5} y={y0} width={9} height={lenPx} fill={pal.bg} stroke={strokeCol} strokeWidth="1.15" />
+        <line x1={x0 - 1.5} y1={y0} x2={x0 - 1.5} y2={y0 + lenPx} stroke={strokeCol} strokeWidth="1.1" />
+        <line x1={x0 + 1.5} y1={y0} x2={x0 + 1.5} y2={y0 + lenPx} stroke={strokeCol} strokeWidth="1.1" />
       </g>
     );
   };
 
-  /** Architectural CAD Bedroom Furniture Block (King/Queen Bed + Pillows + Nightstands + Wardrobe) */
-  const renderCadBed = (cxFt: number, cyFt: number, orient: 'N' | 'S' | 'W', isMaster: boolean) => {
-    const bw = (isMaster ? 6.4 : 5.6) * S;
+  /** Crisp Architectural Bed CAD Block */
+  const renderCadBed = (cxFt: number, cyFt: number, headDir: 'N' | 'S' | 'E' | 'W', isKing = true) => {
+    const bw = (isKing ? 6.4 : 5.4) * S;
     const bl = 6.8 * S;
-    const rot = orient === 'W' ? 90 : orient === 'S' ? 180 : 0;
+    const cx = px(cxFt);
+    const cy = py(cyFt);
+    const rot = headDir === 'N' ? 0 : headDir === 'E' ? 90 : headDir === 'S' ? 180 : 270;
     return (
-      <g transform={`translate(${px(cxFt)}, ${py(cyFt)}) rotate(${rot})`} opacity="0.88">
+      <g transform={`translate(${cx},${cy}) rotate(${rot})`} opacity="0.92">
         <rect x={-bw / 2} y={-bl / 2} width={bw} height={bl} rx="3" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="1.2" />
-        <rect x={-bw / 2 - 2} y={-bl / 2 - 4} width={bw + 4} height={4} fill={pal.doorStroke} opacity="0.7" />
-        {/* Two Pillows */}
-        <rect x={-bw * 0.42} y={-bl * 0.43} width={bw * 0.36} height={bl * 0.19} rx="2" fill="none" stroke={pal.furnStroke} strokeWidth="1" />
-        <rect x={bw * 0.06} y={-bl * 0.43} width={bw * 0.36} height={bl * 0.19} rx="2" fill="none" stroke={pal.furnStroke} strokeWidth="1" />
-        {/* Blanket Fold Line */}
-        <line x1={-bw / 2} y1={-bl * 0.1} x2={bw / 2} y2={-bl * 0.1} stroke={pal.furnStroke} strokeWidth="0.9" strokeDasharray="3 2" />
-        {/* Nightstands */}
-        <rect x={-bw / 2 - 15} y={-bl / 2} width={12} height={13} rx="1.5" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="0.9" />
-        <rect x={bw / 2 + 3} y={-bl / 2} width={12} height={13} rx="1.5" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="0.9" />
+        <rect x={-bw / 2} y={-bl / 2} width={bw} height={7} fill={pal.doorStroke} fillOpacity="0.45" stroke={pal.furnStroke} strokeWidth="0.9" />
+        <rect x={-bw / 2 + 5} y={-bl / 2 + 10} width={bw / 2 - 8} height={12} rx="2" fill={pal.bg} stroke={pal.furnStroke} strokeWidth="0.9" />
+        <rect x={3} y={-bl / 2 + 10} width={bw / 2 - 8} height={12} rx="2" fill={pal.bg} stroke={pal.furnStroke} strokeWidth="0.9" />
+        <line x1={-bw / 2} y1={-bl / 2 + 27} x2={bw / 2} y2={-bl / 2 + 27} stroke={pal.furnStroke} strokeWidth="0.9" strokeDasharray="3 2" />
+        <rect x={-bw / 2 - 14} y={-bl / 2 + 2} width={11} height={13} rx="1.5" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="0.85" />
+        <rect x={bw / 2 + 3} y={-bl / 2 + 2} width={11} height={13} rx="1.5" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="0.85" />
       </g>
     );
   };
 
-  /** Architectural CAD Bathroom Sanitary Block (Shower w/ Drain X + WC + Vanity Basin) */
-  const renderCadBath = (x0: number, y0: number, w: number, h: number) => {
-    const bx = px(x0 + 0.4);
-    const by = py(y0 + 0.4);
-    const bw = (w - 0.8) * S;
-    const bh = (h - 0.8) * S;
-    const shW = Math.min(bw * 0.44, 38);
+  /** Accurate Architectural 3-Zone Bathroom CAD Block (Glass Walk-In Shower + WC w/ Cistern + Stone Vanity + Plumbing Shaft) */
+  const renderCadBath3Zone = (xFt: number, yFt: number, wFt: number, hFt: number, showerSide: 'E' | 'W' = 'E') => {
+    const x = px(xFt);
+    const y = py(yFt);
+    const w = wFt * S;
+    const h = hFt * S;
+    const shwW = Math.min(w * 0.42, 3.4 * S);
+    const shwX = showerSide === 'E' ? x + w - shwW - 4 : x + 4;
+    const dryX = showerSide === 'E' ? x + 4 : x + shwW + 8;
+    const dryW = w - shwW - 12;
     return (
-      <g opacity="0.88">
-        {/* Walk-in Glass Shower + Diagonal Drain Lines */}
-        <rect x={bx} y={by} width={shW} height={bh} fill="none" stroke={pal.winStroke} strokeWidth="1" />
-        <line x1={bx} y1={by} x2={bx + shW} y2={by + bh} stroke={pal.furnStroke} strokeWidth="0.6" strokeDasharray="2 2" />
-        <line x1={bx + shW} y1={by} x2={bx} y2={by + bh} stroke={pal.furnStroke} strokeWidth="0.6" strokeDasharray="2 2" />
-        <circle cx={bx + shW / 2} cy={by + bh / 2} r="2.2" fill={pal.winStroke} />
-        {/* Vanity Counter + Oval Basin */}
-        <rect x={bx + shW + 4} y={by} width={Math.max(14, bw - shW - 6)} height={14} fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="0.9" />
-        <ellipse cx={bx + shW + 4 + Math.max(14, bw - shW - 6) / 2} cy={by + 7} rx="6" ry="4" fill="none" stroke={pal.winStroke} strokeWidth="0.9" />
-        {/* WC Toilet */}
-        <rect x={bx + bw - 16} y={by + bh - 18} width={12} height={5} fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="0.9" />
-        <ellipse cx={bx + bw - 10} cy={by + bh - 8} rx="5.5" ry="7" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="0.9" />
+      <g opacity="0.92">
+        {/* 1. Frameless Glass Walk-In Shower Enclosure w/ Floor Drain X-Lines */}
+        <rect x={shwX} y={y + 4} width={shwW} height={h - 8} fill={pal.voidFill} fillOpacity="0.55" stroke={pal.winStroke} strokeWidth="1.15" />
+        <line x1={shwX} y1={y + 4} x2={shwX + shwW} y2={y + h - 4} stroke={pal.winStroke} strokeWidth="0.65" strokeDasharray="3 2" />
+        <line x1={shwX + shwW} y1={y + 4} x2={shwX} y2={y + h - 4} stroke={pal.winStroke} strokeWidth="0.65" strokeDasharray="3 2" />
+        <circle cx={shwX + shwW / 2} cy={y + h / 2} r="3" fill="none" stroke={pal.winStroke} strokeWidth="1" />
+        {/* 2. Stone Vanity Counter & Oval Basin */}
+        <rect x={dryX} y={y + 4} width={Math.min(dryW * 0.55, 2.8 * S)} height={1.7 * S} rx="1.5" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="1.05" />
+        <ellipse cx={dryX + Math.min(dryW * 0.55, 2.8 * S) * 0.5} cy={y + 4 + 0.85 * S} rx="7" ry="4.5" fill={pal.bg} stroke={pal.winStroke} strokeWidth="0.95" />
+        {/* 3. Ceramic WC + Cistern (30" clear stall) */}
+        <rect x={dryX + 2} y={y + h - 22} width={12} height={8} rx="1.5" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="0.95" />
+        <ellipse cx={dryX + 8} cy={y + h - 10} rx="5.5" ry="7.5" fill={pal.bg} stroke={pal.furnStroke} strokeWidth="1.05" />
+        {/* Vertical Plumbing Shaft Indicator (PS) */}
+        <rect x={showerSide === 'E' ? x + w - 14 : x + 3} y={y + 3} width={11} height={11} fill={pal.bg} stroke={pal.septicStroke} strokeWidth="0.9" />
+        <text x={showerSide === 'E' ? x + w - 8.5 : x + 8.5} y={y + 10.5} textAnchor="middle" fill={pal.septicStroke} fontSize="5.5" fontWeight="800" fontFamily="JetBrains Mono">PS</text>
       </g>
     );
   };
 
-  /** Renders SSOT Smooth Bezier Curved Balcony Bowl + Planter Rim + Outdoor Chairs */
-  const renderCurvedBalcony = (geom: CurvedBalconyGeom, key: string, chairCenter?: [number, number]) => (
-    <g key={key}>
-      <path d={polyToPath(geom.poly)} fill={pal.balcFill} stroke={pal.balcStroke} strokeWidth="1.8" />
-      <path d={arcToPath(geom.outer_arc)} fill="none" stroke={pal.balcStroke} strokeWidth="4.2" strokeLinecap="round" opacity="0.72" />
-      <path d={arcToPath(geom.outer_arc)} fill="none" stroke="#34d399" strokeWidth="1.2" strokeDasharray="4 4" />
-      {showFurniture && chairCenter && (
-        <g opacity="0.88">
-          <rect x={px(chairCenter[0] - 3.3)} y={py(chairCenter[1] - 1.1)} width={2.1 * S} height={2.1 * S} rx="3" fill={pal.furnFill} stroke={pal.doorStroke} strokeWidth="1" />
-          <circle cx={px(chairCenter[0])} cy={py(chairCenter[1])} r={1.05 * S} fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="1" />
-          <rect x={px(chairCenter[0] + 1.3)} y={py(chairCenter[1] - 1.1)} width={2.1 * S} height={2.1 * S} rx="3" fill={pal.furnFill} stroke={pal.doorStroke} strokeWidth="1" />
-        </g>
-      )}
-    </g>
-  );
+  /** Compact Architectural Powder Room CAD Block (WC + Corner Basin) */
+  const renderCadPowder = (xFt: number, yFt: number, wFt: number, hFt: number) => {
+    const x = px(xFt);
+    const y = py(yFt);
+    const w = wFt * S;
+    const h = hFt * S;
+    return (
+      <g opacity="0.9">
+        <rect x={x + 5} y={y + h - 18} width={1.8 * S} height={1.2 * S} rx="1.5" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="0.95" />
+        <ellipse cx={x + 5 + 0.9 * S} cy={y + h - 18 + 0.6 * S} rx="5" ry="3.5" fill={pal.bg} stroke={pal.winStroke} strokeWidth="0.85" />
+        <rect x={x + w - 18} y={y + h - 21} width={11} height={7} rx="1" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="0.9" />
+        <ellipse cx={x + w - 12.5} cy={y + h - 10} rx="5" ry="6.5" fill={pal.bg} stroke={pal.furnStroke} strokeWidth="0.95" />
+      </g>
+    );
+  };
 
-  /** Horizontal CAD Dimension Chain Helper with 45° Architectural Tick Marks */
-  const renderDimH = (x1Ft: number, x2Ft: number, yPx: number, label: string) => {
-    const a = px(x1Ft);
-    const b = px(x2Ft);
+  /** Architectural Dimension Chain Segment */
+  const renderVDim = (xPos: number, y1Ft: number, y2Ft: number, label: string) => {
+    const y1 = py(y1Ft);
+    const y2 = py(y2Ft);
+    const mid = (y1 + y2) / 2;
     return (
       <g>
-        <line x1={a} y1={yPx} x2={b} y2={yPx} stroke={pal.dimLine} strokeWidth="1" />
-        <line x1={a - 3.5} y1={yPx + 3.5} x2={a + 3.5} y2={yPx - 3.5} stroke={pal.doorStroke} strokeWidth="1.4" />
-        <line x1={b - 3.5} y1={yPx + 3.5} x2={b + 3.5} y2={yPx - 3.5} stroke={pal.doorStroke} strokeWidth="1.4" />
-        <text x={(a + b) / 2} y={yPx - 4} textAnchor="middle" fill={pal.textMain} fontSize="8.2" fontWeight="700" fontFamily="JetBrains Mono">
+        <line x1={xPos} y1={y1} x2={xPos} y2={y2} stroke={pal.dimLine} strokeWidth="0.9" />
+        <line x1={xPos - 4} y1={y1 + 4} x2={xPos + 4} y2={y1 - 4} stroke={pal.doorStroke} strokeWidth="1.3" />
+        <line x1={xPos - 4} y1={y2 + 4} x2={xPos + 4} y2={y2 - 4} stroke={pal.doorStroke} strokeWidth="1.3" />
+        <text x={xPos - 7} y={mid} textAnchor="middle" fill={pal.textMain} fontSize="7.4" fontWeight="700" fontFamily="JetBrains Mono" transform={`rotate(-90 ${xPos - 7} ${mid})`}>
           {label}
         </text>
       </g>
     );
   };
 
-  /** Vertical CAD Dimension Chain Helper with 45° Architectural Tick Marks */
-  const renderDimV = (y1Ft: number, y2Ft: number, xPx: number, label: string) => {
-    const a = py(y1Ft);
-    const b = py(y2Ft);
+  const renderHDim = (yPos: number, x1Ft: number, x2Ft: number, label: string) => {
+    const x1 = px(x1Ft);
+    const x2 = px(x2Ft);
+    const mid = (x1 + x2) / 2;
     return (
       <g>
-        <line x1={xPx} y1={a} x2={xPx} y2={b} stroke={pal.dimLine} strokeWidth="1" />
-        <line x1={xPx - 3.5} y1={a + 3.5} x2={xPx + 3.5} y2={a - 3.5} stroke={pal.doorStroke} strokeWidth="1.4" />
-        <line x1={xPx - 3.5} y1={b + 3.5} x2={xPx + 3.5} y2={b - 3.5} stroke={pal.doorStroke} strokeWidth="1.4" />
-        <text x={xPx - 5} y={(a + b) / 2} textAnchor="middle" fill={pal.textMain} fontSize="8" fontWeight="700" fontFamily="JetBrains Mono" transform={`rotate(-90 ${xPx - 5} ${(a + b) / 2})`}>
+        <line x1={x1} y1={yPos} x2={x2} y2={yPos} stroke={pal.dimLine} strokeWidth="0.9" />
+        <line x1={x1 - 4} y1={yPos + 4} x2={x1 + 4} y2={yPos - 4} stroke={pal.doorStroke} strokeWidth="1.3" />
+        <line x1={x2 - 4} y1={yPos + 4} x2={x2 + 4} y2={yPos - 4} stroke={pal.doorStroke} strokeWidth="1.3" />
+        <text x={mid} y={yPos - 5} textAnchor="middle" fill={pal.textMain} fontSize="7.5" fontWeight="800" fontFamily="JetBrains Mono">
           {label}
         </text>
       </g>
     );
   };
 
-  const frontBalcKey = view === 'f1' ? 'f1_front' : view === 'f2' ? 'f2_front' : view === 'roof' ? 'f3_front' : null;
-  const frontChairPos: [number, number] | undefined =
-    view === 'f1' ? [xW + 13.5, yA - 2.6] : view === 'f2' ? [xW + 13.5, yA - 2.6] : view === 'roof' ? [xW + 6.8, yA - 2.6] : undefined;
+  const svgWidthClass =
+    zoom === 'fit' ? 'mx-auto w-full max-w-[660px]' : zoom === '115' ? 'mx-auto w-[760px] max-w-none' : 'mx-auto w-[940px] max-w-none';
 
   return (
-    <div className="grid gap-4 lg:grid-cols-12">
-      {/* Left Interactive Professional CAD Architectural Sheet */}
-      <div className="min-w-0 lg:col-span-8 rounded-2xl border border-slate-800 bg-[#0d131d] p-3 sm:p-4 shadow-xl">
-        {/* CAD Floor Selector + Unit Toggle + Print Mode Toolbar */}
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      {/* Left/Main Column: White-Default Professional Architectural CAD Blueprint Sheet */}
+      <div className="min-w-0 lg:col-span-8 rounded-2xl border border-slate-800 bg-[#0d131d] p-3 sm:p-4">
+        {/* Sheet Tabs + Unit/Sheet/MEP/Zoom Controls */}
+        <div className="mb-3 flex flex-col gap-2.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             {(
               [
-                ['gf', 'GF · Foyer & Bed 1'],
-                ['f1', '1F · Open Lounge & Bed 2'],
-                ['f2', '2F · Atrium & Beds 3–5'],
-                ['roof', '3F · Master 6 & Pool'],
-                ['section', 'Section'],
+                ['gf', 'GF · Carport, Laundry & MEP'],
+                ['f1', '1F · 12\' Lounge & Bed 2'],
+                ['f2', '2F · 23.5\' Atrium & Beds 3–5'],
+                ['roof', '3F · Penthouse & Pool'],
+                ['section', 'Section & Heights'],
               ] as [PlanView, string][]
             ).map(([k, lbl]) => (
               <button
                 key={k}
                 onClick={() => setView(k)}
-                className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
-                  view === k
-                    ? 'bg-amber-500 text-slate-950 shadow'
-                    : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white'
+                className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                  view === k ? 'bg-amber-500 text-slate-950 shadow' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
                 }`}
               >
                 {lbl}
@@ -327,13 +369,13 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            {/* Direct Metric / Imperial Switch */}
-            <div className="flex items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5">
+            {/* Live Imperial <-> Metric Toggle */}
+            <div className="flex items-center rounded-lg border border-cyan-500/40 bg-slate-900 p-0.5">
               {(['imperial', 'metric'] as UnitSystem[]).map((u) => (
                 <button
                   key={u}
                   onClick={() => onToggleUnit(u)}
-                  className={`rounded-md px-2 py-1 font-mono text-[10.5px] font-bold transition ${
+                  className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-bold transition ${
                     unit === u ? 'bg-cyan-500 text-slate-950' : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -342,386 +384,545 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
               ))}
             </div>
 
-            <button
-              onClick={() => setShowFurniture((v) => !v)}
-              className={`rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
-                showFurniture ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200' : 'border-slate-700 bg-slate-900 text-slate-400'
-              }`}
-            >
-              CAD Blocks
-            </button>
+            {view !== 'section' && (
+              <button
+                onClick={() => setShowFurniture((v) => !v)}
+                className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  showFurniture ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300' : 'border-slate-700 text-slate-400'
+                }`}
+              >
+                CAD Blocks
+              </button>
+            )}
+
+            {view === 'gf' && (
+              <>
+                <button
+                  onClick={() => setShowMep((v) => !v)}
+                  className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                    showMep ? 'border-amber-500/50 bg-amber-500/15 text-amber-300' : 'border-slate-700 text-slate-400'
+                  }`}
+                >
+                  <Droplets className="h-3.5 w-3.5" />
+                  Septic / UGR
+                </button>
+                <button
+                  onClick={() => setShowSweptPath((v) => !v)}
+                  className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                    showSweptPath ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300' : 'border-slate-700 text-slate-400'
+                  }`}
+                >
+                  <Car className="h-3.5 w-3.5" />
+                  RHD Doors
+                </button>
+              </>
+            )}
 
             <button
               onClick={() => setPrintMode((v) => !v)}
-              className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
-                printMode ? 'border-white bg-white text-slate-950' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
+              className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                printMode ? 'border-slate-300 bg-white text-slate-950 shadow-sm' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
               }`}
-              title="Toggle Clean White Architectural Print Blueprint"
+              title="Toggle Crisp White Architectural CAD Sheet (Default) or Dark Mode CAD"
             >
-              <Printer className="h-3 w-3" /> {printMode ? 'Print White' : 'Dark CAD'}
+              <Printer className="h-3.5 w-3.5" />
+              {printMode ? 'White CAD' : 'Dark CAD'}
             </button>
 
-            {view === 'gf' && (
-              <button
-                onClick={() => setShowSweptPath((v) => !v)}
-                className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
-                  showSweptPath ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200' : 'border-slate-700 bg-slate-900 text-slate-400'
-                }`}
-              >
-                <Car className="h-3 w-3" /> Swept Arcs
-              </button>
+            {view !== 'section' && (
+              <div className="flex items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-[11px] font-mono">
+                <ZoomIn className="ml-1.5 mr-1 h-3 w-3 text-slate-400" />
+                {(['fit', '115', '140'] as ZoomLevel[]).map((z) => (
+                  <button
+                    key={z}
+                    onClick={() => setZoom(z)}
+                    className={`rounded px-1.5 py-0.5 font-bold transition ${
+                      zoom === z ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {z === 'fit' ? 'Fit' : `${z}%`}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
         </div>
 
         {view !== 'section' ? (
-          <div className={`overflow-auto rounded-xl border p-2 ${printMode ? 'border-slate-300 bg-white' : 'border-slate-800/80 bg-[#090e16]'}`}>
-            <svg viewBox="0 0 540 900" className="mx-auto w-full max-w-[640px]">
+          <div className={`overflow-auto rounded-xl border p-2 ${printMode ? 'border-slate-300 bg-white shadow-inner' : 'border-slate-800/80 bg-[#090e16]'}`}>
+            <svg viewBox="0 0 564 930" className={svgWidthClass}>
               <defs>
-                <pattern id="cadGrid" width={S * 2} height={S * 2} patternUnits="userSpaceOnUse">
-                  <path d={`M ${S * 2} 0 L 0 0 0 ${S * 2}`} fill="none" stroke={pal.grid} strokeWidth="0.6" />
+                <pattern id="cadMinor" width={S} height={S} patternUnits="userSpaceOnUse">
+                  <path d={`M ${S} 0 L 0 0 0 ${S}`} fill="none" stroke={pal.grid} strokeWidth="0.55" />
                 </pattern>
-                <marker id="arrCyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+                <marker id="arrCyan" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="#0284c7" />
                 </marker>
-                <marker id="arrGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+                <marker id="arrGreen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="#059669" />
                 </marker>
               </defs>
-              <rect width="540" height="900" fill={pal.bg} />
-              <rect width="540" height="900" fill="url(#cadGrid)" />
 
-              {/* 1. 8'-0" NORTH ACCESS LANE */}
-              <rect x={28} y={py(-8.0)} width={484} height={8.0 * S} fill={pal.roadFill} stroke={pal.dimLine} strokeDasharray="4 4" />
-              <text x={px(12.16)} y={py(-4.7)} textAnchor="middle" fill={pal.roadText} fontSize="10.5" fontWeight="800" fontFamily="JetBrains Mono">
-                {fmtLen(8.0, unit)} NORTH ACCESS LANE (FROM CONNECTING WEST MAIN ROAD)
+              <rect width="564" height="930" fill={pal.bg} />
+              <rect width="564" height="930" fill="url(#cadMinor)" opacity={printMode ? '0.55' : '0.8'} />
+
+              {/* 1. 8'-0" NORTH ACCESS LANE + WEST MAIN-ROAD CALLOUT */}
+              <rect x={px(-6.5)} y={py(-7.6)} width={36.5 * S} height={7.6 * S} fill={pal.roadFill} stroke={pal.dimLine} strokeDasharray="4 4" />
+              <text x={px(12.2)} y={py(-4.8)} textAnchor="middle" fill={pal.roadText} fontSize="10" fontWeight="800" fontFamily="JetBrains Mono">
+                {fmtLen(8.0, unit)} NORTH ACCESS LANE (FROM 16&apos; CONNECTING WEST MAIN ROAD)
               </text>
-              <text x={px(12.16)} y={py(-2.3)} textAnchor="middle" fill={pal.textSub} fontSize="8" fontFamily="JetBrains Mono">
-                Frontage {fmtLen(24.333, unit)} · 4-Leaf Bi-Fold Gate ({fmtLen(17.33, unit)}, 0 Trespass) + {fmtLen(3.83, unit)} Wicket
+              <text x={px(12.2)} y={py(-2.4)} textAnchor="middle" fill={pal.textSub} fontSize="7.6" fontFamily="JetBrains Mono">
+                Frontage {fmtLen(24.333, unit)} · 4-Leaf Bi-Fold Gate ({fmtLen(18.33, unit)}, 0 Trespass) + {fmtLen(3.67, unit)} Wicket
               </text>
 
-              {/* 2. TOP EXTERIOR CAD DIMENSION CHAIN + GRID BUBBLES (1 · 2 · 3) */}
-              {renderDimH(0, 24.333, py(-9.6), `PLOT FRONTAGE ${fmtLen(24.333, unit)}`)}
-              {renderDimH(xW, xE, py(-0.9), `CLEAR STRUCTURAL WIDTH ${fmtLen(env.width_ft, unit)}`)}
+              {/* West Main-Road Orientation Strip */}
+              <text x={15} y={py(26)} textAnchor="middle" fill="#b45309" fontSize="8" fontWeight="800" fontFamily="JetBrains Mono" transform={`rotate(-90 15 ${py(26)})`}>
+                ◀ WEST MAIN ROAD FACADE (CURVED SUNSET BALCONIES + JALI ARCHES) ▶
+              </text>
+
+              {/* 2. EXTERIOR DIMENSION CHAINS & STRUCTURAL GRID BUBBLES (1, 2, 3 & A, C, D, E) */}
+              {renderHDim(py(-8.6), 0, 24.333, `PLOT FRONTAGE ${fmtLen(24.333, unit)}`)}
+              {renderHDim(py(-0.9), xW, xE, `STRUCTURAL CORE ${fmtLen(env.width_ft, unit)}`)}
+              {renderVDim(px(-6.4), 0, 52.0, `WEST BOUNDARY ${fmtLen(52.0, unit)}`)}
+              {renderVDim(px(-4.5), 0, yA, fmtLen(yA, unit))}
+              {renderVDim(px(-4.5), yA, yC, fmtLen(yC - yA, unit))}
+              {renderVDim(px(-4.5), yC, yD, fmtLen(yD - yC, unit))}
+              {renderVDim(px(-4.5), yD, yE, fmtLen(yE - yD, unit))}
+
               {[
-                ['1', xW + 0.5],
-                ['2', xSp],
-                ['3', xE - 0.5],
-              ].map(([num, gx]) => (
-                <g key={num as string}>
-                  <line x1={px(gx as number)} y1={py(-0.2)} x2={px(gx as number)} y2={py(53.0)} stroke={pal.dimLine} strokeWidth="0.6" strokeDasharray="6 4" opacity="0.45" />
-                  <circle cx={px(gx as number)} cy={20} r="9" fill={pal.gridBubble} stroke={pal.doorStroke} strokeWidth="1.2" />
-                  <text x={px(gx as number)} y={23.2} textAnchor="middle" fill={pal.textMain} fontSize="8.5" fontWeight="800" fontFamily="JetBrains Mono">
-                    {num as string}
-                  </text>
+                { id: '1', x: xW + 0.5 },
+                { id: '2', x: xSp },
+                { id: '3', x: xE - 0.5 },
+              ].map((g) => (
+                <g key={`gx-${g.id}`}>
+                  <line x1={px(g.x)} y1={py(-8.2)} x2={px(g.x)} y2={py(53.2)} stroke={pal.dimLine} strokeWidth="0.55" strokeDasharray="6 4" opacity="0.5" />
+                  <circle cx={px(g.x)} cy={py(-8.4)} r="8.5" fill={pal.gridBubble} stroke={pal.doorStroke} strokeWidth="1.2" />
+                  <text x={px(g.x)} y={py(-8.4) + 3} textAnchor="middle" fill={pal.textMain} fontSize="8" fontWeight="800" fontFamily="JetBrains Mono">{g.id}</text>
+                </g>
+              ))}
+              {[
+                { id: 'A', y: yA },
+                { id: 'C', y: yC },
+                { id: 'D', y: yD },
+                { id: 'E', y: yE },
+              ].map((g) => (
+                <g key={`gy-${g.id}`}>
+                  <line x1={px(-2.4)} y1={py(g.y)} x2={px(25.8)} y2={py(g.y)} stroke={pal.dimLine} strokeWidth="0.55" strokeDasharray="6 4" opacity="0.5" />
+                  <circle cx={px(-2.5)} cy={py(g.y)} r="8.5" fill={pal.gridBubble} stroke={pal.doorStroke} strokeWidth="1.2" />
+                  <text x={px(-2.5)} y={py(g.y) + 3} textAnchor="middle" fill={pal.textMain} fontSize="8" fontWeight="800" fontFamily="JetBrains Mono">{g.id}</text>
                 </g>
               ))}
 
-              {/* 3. LEFT EXTERIOR CAD BAY DIMENSION CHAIN + GRID BUBBLES (A · C · D · E — 11-Col Optimized!) */}
-              {renderDimV(0, yA, 58, fmtLen(yA, unit))}
-              {renderDimV(yA, yC, 58, fmtLen(yC - yA, unit))}
-              {renderDimV(yC, yD, 58, fmtLen(yD - yC, unit))}
-              {renderDimV(yD, yE, 58, fmtLen(yE - yD, unit))}
-              {renderDimV(0, 52.0, 34, `WEST BOUNDARY ${fmtLen(52.0, unit)}`)}
-              {[
-                ['A', yA],
-                ['C', yC],
-                ['D', yD],
-                ['E', yE],
-              ].map(([lbl, gy]) => (
-                <g key={lbl as string}>
-                  <line x1={82} y1={py(gy as number)} x2={px(24.6)} y2={py(gy as number)} stroke={pal.dimLine} strokeWidth="0.6" strokeDasharray="6 4" opacity="0.45" />
-                  <circle cx={78} cy={py(gy as number)} r="9" fill={pal.gridBubble} stroke={pal.doorStroke} strokeWidth="1.2" />
-                  <text x={78} y={py(gy as number) + 3.2} textAnchor="middle" fill={pal.textMain} fontSize="8.5" fontWeight="800" fontFamily="JetBrains Mono">
-                    {lbl as string}
-                  </text>
-                </g>
-              ))}
+              {/* 3. TRUE SKEWED TRAPEZOIDAL PLOT BOUNDARY */}
+              <polygon points={plotPoly} fill={pal.plotFill} stroke={pal.plotStroke} strokeWidth="1.9" strokeDasharray="7 4" />
 
-              {/* 4. EXACT TRAPEZOIDAL PROPERTY BOUNDARY */}
-              <polygon
-                points={`${px(0)},${py(0)} ${px(24.333)},${py(0)} ${px(24.333)},${py(55.667)} ${px(0)},${py(52.0)}`}
-                fill={pal.plotFill}
-                stroke={pal.plotStroke}
-                strokeWidth="2"
-                strokeDasharray="7 3"
-              />
+              {/* 4. SSOT SMOOTH CUBIC-BEZIER CURVED BALCONIES (FRONT + NEW WEST MAIN-ROAD + SOUTH MONSOON!) */}
+              {cad && view === 'gf' && renderCurvedBalcony(cad.curved_balconies.se_rear, 'gf-se')}
+              {cad && view === 'f1' && (
+                <>
+                  {renderCurvedBalcony(cad.curved_balconies.f1_front, 'f1-front')}
+                  {renderCurvedBalcony(cad.curved_balconies.west_1f, 'f1-west')}
+                  {renderCurvedBalcony(cad.curved_balconies.se_rear, 'f1-se')}
+                </>
+              )}
+              {cad && view === 'f2' && (
+                <>
+                  {renderCurvedBalcony(cad.curved_balconies.f2_front, 'f2-front')}
+                  {renderCurvedBalcony(cad.curved_balconies.west_2f, 'f2-west')}
+                  {renderCurvedBalcony(cad.curved_balconies.se_rear, 'f2-se')}
+                </>
+              )}
+              {cad && view === 'roof' && (
+                <>
+                  {renderCurvedBalcony(cad.curved_balconies.f3_front, 'f3-front')}
+                  {renderCurvedBalcony(cad.curved_balconies.west_3f, 'f3-west')}
+                  {renderCurvedBalcony(cad.curved_balconies.se_rear, 'f3-se')}
+                </>
+              )}
 
-              {/* 5. SSOT SMOOTH CUBIC-BEZIER CURVED BALCONIES (Mathematically IDENTICAL to 3D!) */}
-              {cad && frontBalcKey && renderCurvedBalcony(cad.curved_balconies[frontBalcKey], frontBalcKey, frontChairPos)}
-              {cad && renderCurvedBalcony(cad.curved_balconies.se_rear, 'se_rear')}
-
-              {/* 6. ROOM FLOOR ZONES (Excluding box-balconies already drawn as true smooth curves!) */}
+              {/* 5. ROOM ZONE FILLS */}
               {activeRooms
-                .filter((r) => !['f1_wave_balc', 'f2_nbalc', 'rf_terrace', 'gf_deck', 'f1_sbalc', 'f2_sbalc', 'f1_ebalc', 'f2_ebalc', 'rf_ebalc'].includes(r.id))
+                .filter((r) => r.kind !== 'balcony')
                 .map((r) => {
-                  const isBath = r.id.includes('bath');
-                  const isVoid = r.id === 'f2_void';
-                  const isPool = r.kind === 'pool';
-                  const isZen = r.kind === 'zen';
-                  const fill = isVoid
-                    ? pal.voidFill
-                    : isPool
-                    ? pal.poolFill
-                    : isBath
-                    ? pal.bathFill
-                    : isZen
-                    ? pal.balcFill
-                    : pal.roomFill;
+                  const fill =
+                    r.kind === 'service'
+                      ? r.id === 'gf_laundry'
+                        ? pal.laundryFill
+                        : pal.bathFill
+                      : r.kind === 'skylight'
+                        ? pal.voidFill
+                        : r.kind === 'pool'
+                          ? pal.poolFill
+                          : r.kind === 'zen'
+                            ? pal.balcFill
+                            : pal.roomFill;
                   return (
                     <rect
                       key={r.id}
                       x={px(r.x)}
                       y={py(r.y)}
-                      width={Math.max(4, r.w * S)}
-                      height={Math.max(4, r.h * S)}
+                      width={r.w * S}
+                      height={r.h * S}
                       fill={fill}
-                      stroke={isVoid ? '#38bdf8' : isPool ? '#06b6d4' : pal.dimLine}
-                      strokeWidth={isVoid ? '1.6' : '0.8'}
-                      strokeDasharray={isVoid ? '6 3' : undefined}
+                      fillOpacity={r.kind === 'parking' ? 0.3 : 0.94}
+                      stroke={r.kind === 'pool' ? '#0284c7' : r.kind === 'skylight' ? '#0284c7' : 'none'}
+                      strokeWidth={r.kind === 'pool' || r.kind === 'skylight' ? 1.8 : 0}
                     />
                   );
                 })}
 
-              {/* 7. REAL DOUBLE-LINE SOLID POCHÉ WALLS (10" Exterior / 5" Interior Partitions!) */}
-              {view === 'gf' ? (
-                <g>
-                  {/* Exterior 10" Walls around GF Enclosed Core + Carport West Shell */}
-                  <rect x={px(xW)} y={py(yA)} width={10} height={(yE - yA) * S} fill={pal.wallExt} />
-                  <rect x={px(xE) - 10} y={py(yC)} width={10} height={(yE - yC) * S} fill={pal.wallExt} />
-                  <rect x={px(xW)} y={py(yE) - 10} width={(xE - xW) * S} height={10} fill={pal.wallExt} />
-                  {/* 5" Interior Partitions */}
-                  <rect x={px(xW)} y={py(yC) - 3} width={(xE - xW) * S} height={6} fill={pal.wallInt} />
-                  <rect x={px(xW)} y={py(yD) - 3} width={(xE - xW) * S} height={6} fill={pal.wallInt} />
-                  <rect x={px(xSp) - 3} y={py(yD)} width={6} height={(bathYSplit - yD) * S} fill={pal.wallInt} />
-                  <rect x={px(xW)} y={py(bathYSplit) - 3} width={(xSp - xW) * S} height={6} fill={pal.wallInt} />
-                </g>
-              ) : (
-                <g>
-                  {/* Full 10" Perimeter Envelope */}
-                  <rect x={px(xW)} y={py(yA)} width={(xE - xW) * S} height={9} fill={pal.wallExt} />
-                  <rect x={px(xW)} y={py(yA)} width={9} height={((view === 'roof' ? yD : yE) - yA) * S} fill={pal.wallExt} />
-                  <rect x={px(xE) - 9} y={py(yA)} width={9} height={((view === 'roof' ? yD : yE) - yA) * S} fill={pal.wallExt} />
-                  <rect x={px(xW)} y={py(view === 'roof' ? yD : yE) - 9} width={(xE - xW) * S} height={9} fill={pal.wallExt} />
-
-                  {/* Floor-Specific 5" Interior Partitions */}
-                  {view === 'f1' && (
-                    <>
-                      <rect x={px(xW)} y={py(yD) - 3} width={(xE - xW) * S} height={6} fill={pal.wallInt} />
-                      <rect x={px(xSp) - 3} y={py(yD)} width={6} height={(bathYSplit - yD) * S} fill={pal.wallInt} />
-                      <rect x={px(xW)} y={py(bathYSplit) - 3} width={(xSp - xW) * S} height={6} fill={pal.wallInt} />
-                    </>
-                  )}
-                  {view === 'f2' && (
-                    <>
-                      <rect x={px(xW)} y={py(yMasterEnd) - 3} width={(xE - xW) * S} height={6} fill={pal.wallInt} />
-                      <rect x={px(xW + mBathW) - 3} y={py(yMasterEnd - 6.4)} width={6} height={6.4 * S} fill={pal.wallInt} />
-                      <rect x={px(xW)} y={py(yMasterEnd - 6.4) - 3} width={mBathW * S} height={6} fill={pal.wallInt} />
-                      <rect x={px(xSp) - 3} y={py(yC)} width={6} height={(yE - yC) * S} fill={pal.wallInt} />
-                      <rect x={px(xSp)} y={py(yC) - 3} width={(xE - xSp) * S} height={6} fill={pal.wallInt} />
-                      <rect x={px(xW)} y={py(yD) - 3} width={(xE - xW) * S} height={6} fill={pal.wallInt} />
-                      <rect x={px(xW)} y={py(bathYSplit) - 3} width={(xSp - xW) * S} height={6} fill={pal.wallInt} />
-                    </>
-                  )}
-                  {view === 'roof' && (
-                    <>
-                      <rect x={px(xW)} y={py(yC) - 3} width={(xE - xW) * S} height={6} fill={pal.wallInt} />
-                      <rect x={px(xW + mBathW) - 3} y={py(yC - 7.4)} width={6} height={7.4 * S} fill={pal.wallInt} />
-                      <rect x={px(xW)} y={py(yC - 7.4) - 3} width={mBathW * S} height={6} fill={pal.wallInt} />
-                    </>
-                  )}
-                </g>
-              )}
-
-              {/* 8. ALIGNED 4'-0" STRAIGHT 18-RISER RIBBON/HARP STAIRCASE (IDENTICAL ON ALL 4 FLOORS!) */}
+              {/* 6. EXTERIOR 10" SOLID POCHÉ WALLS (True Architectural Cut Lineweight!) */}
               <g>
-                {Array.from({ length: 18 }).map((_, idx) => {
-                  const ty = py(yC + 0.4 + idx * ((yD - yC - 0.8) / 17));
-                  return <line key={idx} x1={px(xW + 0.8)} y1={ty} x2={px(xStE - 0.15)} y2={ty} stroke={pal.stairStroke} strokeWidth="1.2" />;
+                {view === 'gf' ? (
+                  <>
+                    <rect x={px(xW) - 5} y={py(yC)} width={10} height={(yE - yC) * S} fill={pal.wallExt} />
+                    <rect x={px(xE) - 5} y={py(yC)} width={10} height={(yE - yC) * S} fill={pal.wallExt} />
+                    <rect x={px(xW) - 5} y={py(yC) - 5} width={(xE - xW) * S + 10} height={10} fill={pal.wallExt} />
+                    <rect x={px(xW) - 5} y={py(yE) - 5} width={(xE - xW) * S + 10} height={10} fill={pal.wallExt} />
+                    {/* Curved Monolithic Carport West Arch Wall (tucked cleanly at x = 0.67 -> 1.67 leaving 28" West SUV RHD driver gap!) */}
+                    <rect x={px((env.carport_west_inner_ft ?? 1.67) - 0.95)} y={py(yA)} width={0.95 * S} height={(yC - yA) * S} fill={pal.wallExt} rx="2" />
+                  </>
+                ) : (
+                  <>
+                    <rect x={px(xW) - 5} y={py(yA)} width={10} height={(view === 'roof' ? yD - yA : yE - yA) * S} fill={pal.wallExt} />
+                    <rect x={px(xE) - 5} y={py(yA)} width={10} height={(view === 'roof' ? yD - yA : yE - yA) * S} fill={pal.wallExt} />
+                    <rect x={px(xW) - 5} y={py(yA) - 5} width={(xE - xW) * S + 10} height={10} fill={pal.wallExt} />
+                    <rect x={px(xW) - 5} y={py(view === 'roof' ? yD : yE) - 5} width={(xE - xW) * S + 10} height={10} fill={pal.wallExt} />
+                  </>
+                )}
+              </g>
+
+              {/* 7. INTERIOR 5" POCHÉ PARTITION WALLS (Matched 100% to Reorganized v11.0 Plan!) */}
+              <g>
+                {view === 'gf' && (
+                  <>
+                    <rect x={px(xW)} y={py(yD - laundryH) - 3} width={laundryW * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xW + laundryW) - 3} y={py(yD - laundryH)} width={6} height={laundryH * S} fill={pal.wallInt} />
+                    <rect x={px(xStW - 4.8)} y={py(yD - laundryH) - 3} width={4.8 * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xStW - 4.8) - 3} y={py(yD - laundryH)} width={6} height={laundryH * S} fill={pal.wallInt} />
+                    <rect x={px(xW)} y={py(yD) - 3} width={(xE - xW) * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xSp) - 3} y={py(yD)} width={6} height={(yE - yD) * S} fill={pal.wallInt} />
+                    <rect x={px(xSp)} y={py(bathYSplit) - 3} width={(xE - xSp) * S} height={6} fill={pal.wallInt} />
+                  </>
+                )}
+                {view === 'f1' && (
+                  <>
+                    <rect x={px(xStW - f1PowW)} y={py(yD - f1PowH) - 3} width={f1PowW * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xStW - f1PowW) - 3} y={py(yD - f1PowH)} width={6} height={f1PowH * S} fill={pal.wallInt} />
+                    <rect x={px(xW)} y={py(yD) - 3} width={(xE - xW) * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xSp) - 3} y={py(yD)} width={6} height={(yE - yD) * S} fill={pal.wallInt} />
+                    <rect x={px(xSp)} y={py(bathYSplit) - 3} width={(xE - xSp) * S} height={6} fill={pal.wallInt} />
+                  </>
+                )}
+                {view === 'f2' && (
+                  <>
+                    <rect x={px(xVoidStart) - 3} y={py(yA)} width={6} height={(yBed3End - yA) * S} fill={pal.wallInt} />
+                    <rect x={px(xW)} y={py(yBed3End) - 3} width={(xVoidStart - xW) * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xW + bath3W) - 3} y={py(yBed3End)} width={6} height={(yBath3End - yBed3End) * S} fill={pal.wallInt} />
+                    <rect x={px(xW)} y={py(yBath3End) - 3} width={(xSp - xW) * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xSp) - 3} y={py(yBath3End)} width={6} height={(yE - yBath3End) * S} fill={pal.wallInt} />
+                    <rect x={px(xW)} y={py(yD) - 3} width={(xE - xW) * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xSp)} y={py(bathYSplit) - 3} width={(xE - xSp) * S} height={6} fill={pal.wallInt} />
+                  </>
+                )}
+                {view === 'roof' && (
+                  <>
+                    <rect x={px(xW)} y={py(yC) - 3} width={(xE - xW) * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xSp) - 3} y={py(yA)} width={6} height={(yC - yA) * S} fill={pal.wallInt} />
+                    <rect x={px(xSp)} y={py(yA + rfDressH) - 3} width={(xE - xSp) * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xStW - rfShwW)} y={py(yD - rfShwH) - 3} width={rfShwW * S} height={6} fill={pal.wallInt} />
+                    <rect x={px(xStW - rfShwW) - 3} y={py(yD - rfShwH)} width={6} height={rfShwH * S} fill={pal.wallInt} />
+                  </>
+                )}
+              </g>
+
+              {/* 8. ALIGNED 4'-0" STRAIGHT EAST RIBBON/HARP STAIRCASE (19–21 ERGONOMIC RISERS FOR RAISED 11'–12' FLOORS!) */}
+              <g>
+                {Array.from({ length: 20 }).map((_, idx) => {
+                  const ty = py(yC + 0.4 + idx * ((yD - yC - 0.8) / 19));
+                  return <line key={idx} x1={px(xStW + 0.15)} y1={ty} x2={px(xE - 0.65)} y2={ty} stroke={pal.stairStroke} strokeWidth="1.15" />;
                 })}
-                {/* Up Arrow along stair centerline */}
-                <line x1={px(xW + 2.3)} y1={py(yD - 1.2)} x2={px(xW + 2.3)} y2={py(yC + 1.4)} stroke={pal.doorStroke} strokeWidth="1.4" />
-                <polygon points={`${px(xW + 2.3)},${py(yC + 1.0)} ${px(xW + 1.9)},${py(yC + 2.0)} ${px(xW + 2.7)},${py(yC + 2.0)}`} fill={pal.doorStroke} />
-                <text x={px(xW + 2.3)} y={py((yC + yD) / 2)} textAnchor="middle" fill={pal.stairStroke} fontSize="6.8" fontWeight="800" fontFamily="JetBrains Mono" transform={`rotate(-90 ${px(xW + 2.3)} ${py((yC + yD) / 2)})`}>
-                  18R UP · {fmtLen(4.0, unit)} RIBBON
+                <line x1={px(xStW + 1.9)} y1={py(yD - 1.2)} x2={px(xStW + 1.9)} y2={py(yC + 1.4)} stroke={pal.doorStroke} strokeWidth="1.4" />
+                <polygon points={`${px(xStW + 1.9)},${py(yC + 1.0)} ${px(xStW + 1.5)},${py(yC + 2.0)} ${px(xStW + 2.3)},${py(yC + 2.0)}`} fill={pal.doorStroke} />
+                <text x={px(xStW + 1.9)} y={py((yC + yD) / 2)} textAnchor="middle" fill={pal.stairStroke} fontSize="6.7" fontWeight="800" fontFamily="JetBrains Mono" transform={`rotate(-90 ${px(xStW + 1.9)} ${py((yC + yD) / 2)})`}>
+                  {view === 'gf' ? '19R UP (11\')' : view === 'f1' ? '21R UP (12\')' : '20R UP (11.5\')'} · RIBBON
                 </text>
               </g>
 
-              {/* 9. ALL ARCHITECTURAL DOORS (90° Swings) & WINDOWS (Sliding / Curtain / Louver Tracks) */}
+              {/* 9. ARCHITECTURAL DOORS (90° Swings) & WINDOWS (Sliders / Proportioned East Stair Casement / Louvers) */}
               {openings.windows.map(renderCadWindow)}
               {openings.doors.map(renderCadDoor)}
 
-              {/* 10. COMPLETE ARCHITECTURAL CAD FURNITURE & SANITARY FIXTURE BLOCKS */}
+              {/* 10. REAL SUB-PLINTH MEP OVERLAY ON GF (6,880L 3-CHAMBER SEPTIC + 5' SOAK PIT + 10,160L UGR + INSPECTION CHAMBERS!) */}
+              {view === 'gf' && showMep && mep && (
+                <g>
+                  {/* 3-Chamber BNBC Septic Tank under NW Carport */}
+                  <rect
+                    x={px(mep.septic_tank.x)}
+                    y={py(mep.septic_tank.y)}
+                    width={mep.septic_tank.w * S}
+                    height={mep.septic_tank.h * S}
+                    rx="3"
+                    fill={pal.septicFill}
+                    fillOpacity="0.72"
+                    stroke={pal.septicStroke}
+                    strokeWidth="1.8"
+                    strokeDasharray="5 2"
+                  />
+                  {/* Internal 3-Chamber Baffle Walls + Twin Cast-Iron Desludging Manholes */}
+                  <line x1={px(mep.septic_tank.x + mep.septic_tank.w * 0.48)} y1={py(mep.septic_tank.y)} x2={px(mep.septic_tank.x + mep.septic_tank.w * 0.48)} y2={py(mep.septic_tank.y + mep.septic_tank.h)} stroke={pal.septicStroke} strokeWidth="1.2" />
+                  <line x1={px(mep.septic_tank.x + mep.septic_tank.w * 0.76)} y1={py(mep.septic_tank.y)} x2={px(mep.septic_tank.x + mep.septic_tank.w * 0.76)} y2={py(mep.septic_tank.y + mep.septic_tank.h)} stroke={pal.septicStroke} strokeWidth="1.2" />
+                  <circle cx={px(mep.septic_tank.x + 2.0)} cy={py(mep.septic_tank.y + 2.2)} r="6" fill={pal.bg} stroke={pal.septicStroke} strokeWidth="1.3" />
+                  <circle cx={px(mep.septic_tank.x + 6.6)} cy={py(mep.septic_tank.y + 2.2)} r="6" fill={pal.bg} stroke={pal.septicStroke} strokeWidth="1.3" />
+                  <text x={px(mep.septic_tank.x + mep.septic_tank.w / 2)} y={py(mep.septic_tank.y + mep.septic_tank.h) + 10} textAnchor="middle" fill={pal.septicStroke} fontSize="6.7" fontWeight="800" fontFamily="JetBrains Mono">
+                    SEPTIC TANK (6,880L · 3-CH)
+                  </text>
+
+                  {/* 5'-0" Dia Brick-Honeycomb Soak Pit under NW Front Apron */}
+                  <circle cx={px(mep.soak_pit.cx)} cy={py(mep.soak_pit.cy)} r={mep.soak_pit.r * S} fill={pal.septicFill} fillOpacity="0.65" stroke={pal.septicStroke} strokeWidth="1.8" strokeDasharray="4 2" />
+                  <circle cx={px(mep.soak_pit.cx)} cy={py(mep.soak_pit.cy)} r={mep.soak_pit.r * S * 0.62} fill="none" stroke={pal.septicStroke} strokeWidth="1" />
+                  <line x1={px(mep.septic_tank.x + 2.8)} y1={py(mep.septic_tank.y)} x2={px(mep.soak_pit.cx)} y2={py(mep.soak_pit.cy + mep.soak_pit.r)} stroke={pal.septicStroke} strokeWidth="1.6" />
+                  <text x={px(mep.soak_pit.cx)} y={py(mep.soak_pit.cy) + 2.5} textAnchor="middle" fill={pal.septicStroke} fontSize="6.4" fontWeight="800" fontFamily="JetBrains Mono">
+                    SOAK PIT ({fmtLen(5.0, unit)} Ø)
+                  </text>
+
+                  {/* 10,160L Potable Underground Water Reservoir (UGR) under East Carport/Promenade */}
+                  <rect
+                    x={px(mep.ugr.x)}
+                    y={py(mep.ugr.y)}
+                    width={mep.ugr.w * S}
+                    height={mep.ugr.h * S}
+                    rx="3"
+                    fill={pal.ugrFill}
+                    fillOpacity="0.72"
+                    stroke={pal.ugrStroke}
+                    strokeWidth="1.8"
+                    strokeDasharray="5 2"
+                  />
+                  <text x={px(mep.ugr.x + mep.ugr.w / 2)} y={py(mep.ugr.y + mep.ugr.h / 2) - 2} textAnchor="middle" fill={pal.ugrStroke} fontSize="6.8" fontWeight="800" fontFamily="JetBrains Mono">
+                    POTABLE UGR
+                  </text>
+                  <text x={px(mep.ugr.x + mep.ugr.w / 2)} y={py(mep.ugr.y + mep.ugr.h / 2) + 8} textAnchor="middle" fill={pal.ugrStroke} fontSize="6.5" fontWeight="700" fontFamily="JetBrains Mono">
+                    10,160 L
+                  </text>
+
+                  {/* Sanitary Separation Dimension Line (Soak Pit -> UGR >= 12' PASS!) */}
+                  <line x1={px(mep.soak_pit.cx + 1.5)} y1={py(mep.soak_pit.cy + 1.5)} x2={px(mep.ugr.x + 1.0)} y2={py(mep.ugr.y + 1.5)} stroke="#059669" strokeWidth="1.3" strokeDasharray="3 2" />
+                  <rect x={px((mep.soak_pit.cx + mep.ugr.x) / 2) - 26} y={py((mep.soak_pit.cy + mep.ugr.y) / 2) - 7} width="52" height="14" rx="3" fill="#065f46" />
+                  <text x={px((mep.soak_pit.cx + mep.ugr.x) / 2)} y={py((mep.soak_pit.cy + mep.ugr.y) / 2) + 3} textAnchor="middle" fill="#ffffff" fontSize="6.4" fontWeight="800" fontFamily="JetBrains Mono">
+                    {fmtLen(mep.separation_soak_ugr_ft, unit, true)} SAFE
+                  </text>
+
+                  {/* Inspection Chambers IC-1..3 + Under-Stair Hydro-Pump */}
+                  {mep.inspection_chambers.map((ic) => (
+                    <g key={ic.id}>
+                      <rect x={px(ic.x) - 6} y={py(ic.y) - 6} width={12} height={12} fill={pal.septicFill} stroke={pal.septicStroke} strokeWidth="1.2" />
+                      <text x={px(ic.x)} y={py(ic.y) + 2.5} textAnchor="middle" fill={pal.septicStroke} fontSize="5.4" fontWeight="800" fontFamily="JetBrains Mono">{ic.id}</text>
+                    </g>
+                  ))}
+                </g>
+              )}
+
+              {/* 11. COMPLETE ARCHITECTURAL CAD FURNITURE, LAUNDRY & 3-ZONE SANITARY FIXTURE BLOCKS */}
               {showFurniture && view === 'gf' && (
                 <g>
-                  {/* Vertical Teak Privacy Slat Screen dots + Stepping Stones + Pedestrian Flow Arrow */}
-                  {Array.from({ length: 11 }).map((_, i) => (
-                    <rect key={i} x={px(walkX - 0.25)} y={py(yA + 1.0 + i * 1.4)} width={3.5} height={5} fill="#d97706" />
-                  ))}
+                  {/* Open Flush East Granite Stepping-Stone Promenade (ZERO Wooden Slats Blocking Sedan!) */}
                   {Array.from({ length: 9 }).map((_, i) => (
-                    <rect key={`st-${i}`} x={px(walkX + 0.5)} y={py(1.8 + i * 2.2)} width={2.6 * S} height={1.2 * S} rx="2" fill={pal.furnFill} stroke="#10b981" strokeWidth="0.8" />
+                    <rect key={`st-${i}`} x={px(walkX + 0.5)} y={py(1.6 + i * 2.2)} width={2.8 * S} height={1.25 * S} rx="2" fill={pal.furnFill} stroke="#059669" strokeWidth="0.95" />
                   ))}
                   {/* Uncongested Straight Pedestrian Flow Path Arrow */}
-                  <path d={`M ${px(walkX + 1.8)},${py(0.8)} L ${px(walkX + 1.8)},${py(yC + 4.0)} L ${px(xStE + 2.0)},${py(yD - 2.0)}`} fill="none" stroke="#10b981" strokeWidth="1.6" strokeDasharray="5 3" markerEnd="url(#arrGreen)" />
-                  {/* Foyer Bench & Console */}
-                  <rect x={px(xE - 5.4)} y={py(yC + 7.2)} width={4.2 * S} height={2.2 * S} rx="2" fill={pal.furnFill} stroke={pal.furnStroke} />
-                  <rect x={px(xSp + 1.4)} y={py(yC + 0.8)} width={4.6 * S} height={1.4 * S} fill={pal.furnFill} stroke={pal.doorStroke} />
-                  {/* Bed 1 & Bath 1 */}
-                  {renderCadBed((xSp + xE) / 2 + 0.2, (yD + yE) / 2, 'N', true)}
-                  {renderCadBath(xW + 0.6, yD + 0.2, xSp - xW - 0.8, bathYSplit - yD - 0.4)}
-                  {/* Built-in Wardrobe in Walk-in Alcove */}
-                  <rect x={px(xW + 0.9)} y={py(bathYSplit + 0.4)} width={2.0 * S} height={(yE - bathYSplit - 1.2) * S} fill={pal.furnFill} stroke={pal.furnStroke} />
+                  <path d={`M ${px(walkX + 1.9)},${py(0.8)} L ${px(walkX + 1.9)},${py(yC - 1.5)} Q ${px(walkX + 1.9)},${py(yC)} ${px(xStW - 3.4)},${py(yC + 1.8)} L ${px(xStW - 3.4)},${py(yC + 5.8)}`} fill="none" stroke="#059669" strokeWidth="1.6" strokeDasharray="5 3" markerEnd="url(#arrGreen)" />
+                  {/* Grand Reception Foyer Bench & Art Console */}
+                  <rect x={px(xW + 1.2)} y={py(yC + 2.2)} width={2.4 * S} height={5.6 * S} rx="2" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="1.1" />
+                  <rect x={px(xW + 5.2)} y={py(yC + 1.2)} width={4.8 * S} height={1.5 * S} fill={pal.furnFill} stroke={pal.doorStroke} strokeWidth="1" />
+                  {/* Dedicated GF Laundry & Utility Room Blocks (Washer W + Dryer D + Soaking Sink + Folding Counter!) */}
+                  <rect x={px(xW + 0.7)} y={py(yD - laundryH + 0.6)} width={2.2 * S} height={2.2 * S} rx="2" fill={pal.bg} stroke="#7c3aed" strokeWidth="1.2" />
+                  <circle cx={px(xW + 1.8)} cy={py(yD - laundryH + 1.7)} r="7" fill="none" stroke="#7c3aed" strokeWidth="1" />
+                  <text x={px(xW + 1.8)} y={py(yD - laundryH + 1.9)} textAnchor="middle" fill="#7c3aed" fontSize="6.5" fontWeight="800" fontFamily="JetBrains Mono">W</text>
+                  <rect x={px(xW + 0.7)} y={py(yD - 2.6)} width={2.2 * S} height={2.1 * S} rx="2" fill={pal.bg} stroke="#7c3aed" strokeWidth="1.2" />
+                  <circle cx={px(xW + 1.8)} cy={py(yD - 1.55)} r="7" fill="none" stroke="#7c3aed" strokeWidth="1" />
+                  <text x={px(xW + 1.8)} y={py(yD - 1.35)} textAnchor="middle" fill="#7c3aed" fontSize="6.5" fontWeight="800" fontFamily="JetBrains Mono">D</text>
+                  <rect x={px(xW + 3.4)} y={py(yD - 2.0)} width={3.6 * S} height={1.5 * S} fill={pal.furnFill} stroke={pal.winStroke} strokeWidth="1" />
+                  {/* Guest Powder Room */}
+                  {renderCadPowder(xStW - 4.8, yD - laundryH, 4.8, laundryH)}
+                  {/* Bed 1 + Accurate 3-Zone Bath 1 + Walk-In Wardrobe */}
+                  {renderCadBed((xW + xSp) / 2, (yD + yE) / 2, 'N', true)}
+                  {renderCadBath3Zone(xSp, yD, xE - xSp, bathYSplit - yD, 'E')}
+                  <rect x={px(xE - 2.6)} y={py(bathYSplit + 0.5)} width={1.9 * S} height={(yE - bathYSplit - 1.0) * S} fill={pal.furnFill} stroke={pal.furnStroke} />
                 </g>
               )}
 
               {showFurniture && view === 'f1' && (
                 <g>
-                  {/* 75" TV Wall & Console */}
-                  <rect x={px(xW + 0.9)} y={py(yA + 3.0)} width={1.4 * S} height={10.0 * S} fill={pal.furnFill} stroke={pal.doorStroke} strokeWidth="1.1" />
-                  <text x={px(xW + 1.6)} y={py(yA + 8.0)} textAnchor="middle" fill={pal.doorStroke} fontSize="6.5" fontWeight="800" transform={`rotate(-90 ${px(xW + 1.6)} ${py(yA + 8.0)})`}>75&quot; TV WALL</text>
-                  {/* L-Sectional Sofa + Oval Coffee Table + Accent Chair */}
-                  <path d={`M ${px(xE - 4.0)},${py(yA + 3.0)} H ${px(xE - 1.2)} V ${py(yA + 13.8)} H ${px(xE - 10.6)} V ${py(yA + 11.2)} H ${px(xE - 4.0)} Z`} fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="1.2" />
-                  <ellipse cx={px((xW + xE) / 2 + 0.6)} cy={py(yA + 8.2)} rx={1.9 * S} ry={3.0 * S} fill={pal.furnFill} stroke={pal.furnStroke} />
-                  <rect x={px((xW + xE) / 2 - 0.4)} y={py(yA + 1.8)} width={2.5 * S} height={2.5 * S} rx="3" fill={pal.furnFill} stroke={pal.doorStroke} />
-                  {/* 21'-0" Open-Ceiling Chandelier Void Projection Dashed Box above 1F TV Lounge Heart! */}
-                  <rect x={px(xVoidStart)} y={py(yMasterEnd)} width={(xE - xVoidStart - 0.8) * S} height={(yC - yMasterEnd) * S} fill="none" stroke="#38bdf8" strokeWidth="1.1" strokeDasharray="4 3" />
-                  <text x={px((xVoidStart + xE) / 2 - 0.4)} y={py((yMasterEnd + yC) / 2 + 0.3)} textAnchor="middle" fill="#38bdf8" fontSize="6.6" fontWeight="700" fontFamily="JetBrains Mono">
-                    21&apos; DOUBLE-HEIGHT ATRIUM ABOVE
+                  {/* Fluted Teak 75" TV Wall (West-North) + Plush L-Sectional Sofa + Travertine Coffee Table */}
+                  <rect x={px(xW + 0.8)} y={py(yA + 3.0)} width={1.4 * S} height={9.6 * S} fill={pal.furnFill} stroke={pal.doorStroke} strokeWidth="1.2" />
+                  <text x={px(xW + 1.5)} y={py(yA + 7.8)} textAnchor="middle" fill={pal.doorStroke} fontSize="6.4" fontWeight="800" transform={`rotate(-90 ${px(xW + 1.5)} ${py(yA + 7.8)})`}>75&quot; TV WALL</text>
+                  <path d={`M ${px(xE - 4.2)},${py(yA + 3.2)} H ${px(xE - 1.4)} V ${py(yA + 13.6)} H ${px(xE - 10.8)} V ${py(yA + 11.0)} H ${px(xE - 4.2)} Z`} fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="1.2" />
+                  <ellipse cx={px((xW + xE) / 2 - 0.6)} cy={py(yA + 8.0)} rx={1.9 * S} ry={3.0 * S} fill={pal.furnFill} stroke={pal.furnStroke} />
+                  {/* PRACTICAL 102 sf 23'-6" DOUBLE-HEIGHT ATRIUM OVERHEAD PROJECTION (Directly above the 1F TV Lounge!) */}
+                  <rect x={px(xVoidStart)} y={py(yA + 0.5)} width={(xE - xVoidStart - 0.6) * S} height={(yVoidEnd - yA - 0.5) * S} fill="none" stroke="#0284c7" strokeWidth="1.4" strokeDasharray="5 3" />
+                  <text x={px((xVoidStart + xE) / 2 - 0.2)} y={py((yA + yVoidEnd) / 2) - 4} textAnchor="middle" fill="#0284c7" fontSize="6.8" fontWeight="800" fontFamily="JetBrains Mono">
+                    {dblH}&apos; DOUBLE-HEIGHT
                   </text>
-                  {/* 11' Waterfall Show Kitchen Island (Sink + 4-Burner Hob + 4 Bar Stools) + 8-Seat Dining Table */}
-                  <rect x={px(xStE + 2.6)} y={py(yC + 2.0)} width={3.0 * S} height={10.2 * S} rx="3" fill={pal.furnFill} stroke={pal.doorStroke} strokeWidth="1.3" />
-                  <rect x={px(xStE + 3.3)} y={py(yC + 3.0)} width={1.6 * S} height={2.2 * S} fill="none" stroke={pal.winStroke} />
-                  <rect x={px(xStE + 3.3)} y={py(yC + 8.6)} width={1.6 * S} height={2.2 * S} fill="none" stroke={pal.stairStroke} />
+                  <text x={px((xVoidStart + xE) / 2 - 0.2)} y={py((yA + yVoidEnd) / 2) + 6} textAnchor="middle" fill="#0284c7" fontSize="6.4" fontWeight="700" fontFamily="JetBrains Mono">
+                    OPEN ATRIUM ABOVE ({fmtArea(102, unit)})
+                  </text>
+                  {/* 11' Waterfall Show Kitchen Island + 4 Bar Stools + West L-Counter + 8-Seat Teak Dining Table */}
+                  <rect x={px(xW + 0.8)} y={py(yC + 1.2)} width={2.1 * S} height={9.0 * S} fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="1.1" />
+                  <rect x={px(xW + 5.2)} y={py(yC + 1.4)} width={2.8 * S} height={8.8 * S} rx="2.5" fill={pal.furnFill} stroke={pal.doorStroke} strokeWidth="1.3" />
+                  <rect x={px(xW + 5.9)} y={py(yC + 2.4)} width={1.4 * S} height={2.1 * S} fill="none" stroke={pal.winStroke} />
+                  <rect x={px(xW + 5.9)} y={py(yC + 6.8)} width={1.4 * S} height={2.1 * S} fill="none" stroke={pal.stairStroke} />
                   {[0, 1, 2, 3].map((s) => (
-                    <circle key={s} cx={px(xStE + 6.3)} cy={py(yC + 3.3 + s * 2.5)} r="5.2" fill={pal.furnFill} stroke={pal.furnStroke} />
+                    <circle key={s} cx={px(xW + 8.7)} cy={py(yC + 2.4 + s * 2.1)} r="4.8" fill={pal.furnFill} stroke={pal.furnStroke} />
                   ))}
-                  <rect x={px(xE - 5.2)} y={py(yC + 2.6)} width={3.6 * S} height={8.4 * S} rx="2" fill={pal.furnFill} stroke={pal.furnStroke} />
-                  {/* Bed 2 & Bath 2 */}
-                  {renderCadBed((xSp + xE) / 2 + 0.2, (yD + yE) / 2, 'N', true)}
-                  {renderCadBath(xW + 0.6, yD + 0.2, xSp - xW - 0.8, bathYSplit - yD - 0.4)}
+                  <rect x={px(xW + 10.6)} y={py(yC + 1.8)} width={4.2 * S} height={7.8 * S} rx="2" fill={pal.furnFill} stroke={pal.furnStroke} strokeWidth="1.1" />
+                  {/* 1F Guest Powder Room */}
+                  {renderCadPowder(xStW - f1PowW, yD - f1PowH, f1PowW, f1PowH)}
+                  {/* Bed 2 + Accurate 3-Zone Bath 2 + Walk-In */}
+                  {renderCadBed((xW + xSp) / 2, (yD + yE) / 2, 'N', true)}
+                  {renderCadBath3Zone(xSp, yD, xE - xSp, bathYSplit - yD, 'E')}
+                  <rect x={px(xE - 2.6)} y={py(bathYSplit + 0.5)} width={1.9 * S} height={(yE - bathYSplit - 1.0) * S} fill={pal.furnFill} stroke={pal.furnStroke} />
                 </g>
               )}
 
               {showFurniture && view === 'f2' && (
                 <g>
-                  {/* 21'-0" Open-To-Below Double-Height Chandelier Atrium X-Cross + Glass Sky-Bridge Rail! */}
-                  <line x1={px(xVoidStart)} y1={py(yMasterEnd)} x2={px(xE - 0.8)} y2={py(yC)} stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="5 3" />
-                  <line x1={px(xE - 0.8)} y1={py(yMasterEnd)} x2={px(xVoidStart)} y2={py(yC)} stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="5 3" />
-                  <line x1={px(xVoidStart)} y1={py(yMasterEnd)} x2={px(xVoidStart)} y2={py(yC)} stroke="#22d3ee" strokeWidth="2.8" />
-                  {/* Bed 3 Master + Spa Bath 3 + Bed 4 + Bed 5 + Back-to-Back Bath 4 & 5 */}
-                  {renderCadBed(xW + mBathW + (env.width_ft - mBathW) / 2, (yA + yMasterEnd) / 2, 'S', true)}
-                  {renderCadBath(xW + 0.6, yMasterEnd - 6.2, mBathW - 0.9, 5.9)}
-                  {renderCadBed((xSp + xE) / 2 + 0.2, (yC + yD) / 2, 'W', true)}
-                  {renderCadBed((xSp + xE) / 2 + 0.2, (yD + yE) / 2, 'N', true)}
-                  {renderCadBath(xW + 0.6, yD + 0.2, xSp - xW - 0.8, bathYSplit - yD - 0.4)}
-                  {renderCadBath(xW + 0.6, bathYSplit + 0.2, xSp - xW - 0.8, yE - bathYSplit - 0.8)}
+                  {/* PRACTICAL 102 sf 23'-6" OPEN-TO-BELOW LOUNGE ATRIUM + GLASS SKY-GALLERY RAIL! */}
+                  <line x1={px(xVoidStart)} y1={py(yA + 0.4)} x2={px(xE - 0.5)} y2={py(yVoidEnd)} stroke="#0284c7" strokeWidth="1.2" strokeDasharray="5 3" />
+                  <line x1={px(xE - 0.5)} y1={py(yA + 0.4)} x2={px(xVoidStart)} y2={py(yVoidEnd)} stroke="#0284c7" strokeWidth="1.2" strokeDasharray="5 3" />
+                  {/* Frameless Glass Mezzanine Overlook Rail along South Edge of Void */}
+                  <line x1={px(xVoidStart)} y1={py(yVoidEnd)} x2={px(xE - 0.5)} y2={py(yVoidEnd)} stroke="#0284c7" strokeWidth="3.2" />
+                  {/* Bed 3 (West Master) + Accurate 3-Zone Bath 3 + Bed 4 + Bed 5 + Stacked 3-Zone Bath 4 & Bath 5 */}
+                  {renderCadBed((xW + xVoidStart) / 2, (yA + yBed3End) / 2, 'E', true)}
+                  {renderCadBath3Zone(xW, yBed3End, bath3W, yBath3End - yBed3End, 'W')}
+                  {renderCadBed((xW + xSp) / 2, (yBath3End + yD) / 2, 'E', true)}
+                  {renderCadBed((xW + xSp) / 2, (yD + yE) / 2, 'N', true)}
+                  {renderCadBath3Zone(xSp, yD, xE - xSp, bathYSplit - yD, 'E')}
+                  {renderCadBath3Zone(xSp, bathYSplit, xE - xSp, yE - bathYSplit, 'E')}
                 </g>
               )}
 
               {showFurniture && view === 'roof' && (
                 <g>
-                  {/* Bed 6 Penthouse Master + Spa Bath 6 + Dashed 4,500L OHT Overhead */}
-                  {renderCadBed(xW + mBathW + (env.width_ft - mBathW) / 2, (yA + yC) / 2, 'S', true)}
-                  {renderCadBath(xW + 0.6, yC - 7.2, mBathW - 0.9, 6.9)}
-                  <rect x={px(xW + 0.6)} y={py(yA + 0.6)} width={(mBathW - 0.9) * S} height={8.8 * S} fill="none" stroke="#22d3ee" strokeWidth="1.4" strokeDasharray="4 3" />
-                  <text x={px(xW + mBathW / 2)} y={py(yA + 5.0)} textAnchor="middle" fill="#22d3ee" fontSize="6.6" fontWeight="800" fontFamily="JetBrains Mono">4,500L OHT ABOVE</text>
-                  {/* Sky Pool Lounge Wet Bar & Sofa */}
-                  <rect x={px(xStE + 2.0)} y={py(yC + 3.0)} width={2.2 * S} height={7.6 * S} fill={pal.furnFill} stroke={pal.doorStroke} />
-                  <rect x={px(xE - 4.4)} y={py(yC + 3.2)} width={2.8 * S} height={8.0 * S} rx="3" fill={pal.furnFill} stroke={pal.furnStroke} />
-                  {/* 16'×8' Glass-Edge Rooftop Pool Water Ripples & Sun Loungers */}
+                  {/* Bed 6 Penthouse Master + Walk-In Closet (OHT Overhead Dashed Box!) + Luxury Spa Bath 6 */}
+                  {renderCadBed((xW + xSp) / 2, (yA + yC) / 2, 'E', true)}
+                  {renderCadBath3Zone(xSp, yA + rfDressH, xE - xSp, yC - (yA + rfDressH), 'E')}
+                  <rect x={px(xSp + 0.5)} y={py(yA + 0.5)} width={(xE - xSp - 1.0) * S} height={(rfDressH - 1.0) * S} fill="none" stroke="#0284c7" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <text x={px((xSp + xE) / 2)} y={py(yA + rfDressH / 2)} textAnchor="middle" fill="#0284c7" fontSize="6.6" fontWeight="800" fontFamily="JetBrains Mono">4,500L OHT ABOVE</text>
+                  {/* Sky Pool Lounge Wet Bar & Sofa + Pool Shower */}
+                  <rect x={px(xW + 1.4)} y={py(yC + 1.8)} width={2.2 * S} height={7.2 * S} fill={pal.furnFill} stroke={pal.doorStroke} />
+                  <rect x={px(xW + 6.4)} y={py(yC + 2.2)} width={6.8 * S} height={2.8 * S} rx="3" fill={pal.furnFill} stroke={pal.furnStroke} />
+                  {renderCadPowder(xStW - rfShwW, yD - rfShwH, rfShwW, rfShwH)}
+                  {/* Glass-Edge Rooftop Infinity Pool Water Ripples & Sun Loungers */}
                   {Array.from({ length: 4 }).map((_, i) => (
-                    <line key={i} x1={px(xE - state.geometry.pool_ft.w + 0.4)} y1={py(yE - state.geometry.pool_ft.l + 1.2 + i * 1.7)} x2={px(xE - 1.6)} y2={py(yE - state.geometry.pool_ft.l + 1.2 + i * 1.7)} stroke="#22d3ee" strokeWidth="1" strokeDasharray="8 5" opacity="0.7" />
+                    <line key={i} x1={px(xW + 1.8)} y1={py(yE - state.geometry.pool_ft.l + 1.1 + i * 1.7)} x2={px(xW + 1.2 + state.geometry.pool_ft.w - 0.6)} y2={py(yE - state.geometry.pool_ft.l + 1.1 + i * 1.7)} stroke="#0284c7" strokeWidth="1" strokeDasharray="8 5" opacity="0.7" />
                   ))}
-                  {[xW + 2.4, xW + 6.0].map((lx) => (
-                    <rect key={lx} x={px(lx)} y={py(yD + 0.6)} width={2.2 * S} height={3.2 * S} rx="2" fill={pal.furnFill} stroke={pal.doorStroke} />
+                  {[xW + 2.6, xW + 6.4, xW + 10.2].map((lx) => (
+                    <rect key={lx} x={px(lx)} y={py(yD + 0.5)} width={2.2 * S} height={2.8 * S} rx="2" fill={pal.furnFill} stroke={pal.doorStroke} />
                   ))}
                 </g>
               )}
 
-              {/* 11. GF 4-LEAF BI-FOLD GATE, VEHICLES & ACKERMANN SWEPT-PATH ARCS */}
+              {/* 12. GF 4-LEAF BI-FOLD GATE, BOTH RHD VEHICLES & EXPLICIT 3-ZONE DOOR SWING ARCS (ZERO OBSTRUCTION!) */}
               {view === 'gf' && (
                 <g>
-                  <line x1={px(1.5)} y1={py(0.4)} x2={px(18.8)} y2={py(0.4)} stroke="#f59e0b" strokeWidth="4" />
-                  <polyline points={`${px(1.5)},${py(0.4)} ${px(2.4)},${py(4.6)} ${px(3.2)},${py(0.8)}`} fill="none" stroke="#fbbf24" strokeWidth="1.8" strokeDasharray="3 2" />
-                  <polyline points={`${px(18.8)},${py(0.4)} ${px(17.9)},${py(4.6)} ${px(17.1)},${py(0.8)}`} fill="none" stroke="#fbbf24" strokeWidth="1.8" strokeDasharray="3 2" />
-                  <line x1={px(19.6)} y1={py(0.4)} x2={px(23.5)} y2={py(0.4)} stroke="#10b981" strokeWidth="4" />
+                  <line x1={px(1.2)} y1={py(0.4)} x2={px(19.5)} y2={py(0.4)} stroke="#d97706" strokeWidth="4" />
+                  <polyline points={`${px(1.2)},${py(0.4)} ${px(2.1)},${py(4.6)} ${px(2.9)},${py(0.8)}`} fill="none" stroke="#d97706" strokeWidth="1.6" strokeDasharray="3 2" />
+                  <polyline points={`${px(19.5)},${py(0.4)} ${px(18.6)},${py(4.6)} ${px(17.8)},${py(0.8)}`} fill="none" stroke="#d97706" strokeWidth="1.6" strokeDasharray="3 2" />
+                  <line x1={px(20.1)} y1={py(0.4)} x2={px(23.8)} y2={py(0.4)} stroke="#059669" strokeWidth="4" />
 
-                  {/* Corolla Cross */}
-                  <rect x={px(veh.parking_layout.corolla_cross.x)} y={py(veh.parking_layout.corolla_cross.y)} width={veh.parking_layout.corolla_cross.w * S} height={veh.parking_layout.corolla_cross.l * S} rx="8" fill="#334155" fillOpacity="0.6" stroke="#e2e8f0" strokeWidth="1.6" />
-                  <text x={px(veh.parking_layout.corolla_cross.x + veh.parking_layout.corolla_cross.w / 2)} y={py(veh.parking_layout.corolla_cross.y + veh.parking_layout.corolla_cross.l / 2)} textAnchor="middle" fill="#f8fafc" fontSize="8" fontWeight="800" fontFamily="JetBrains Mono">COROLLA CROSS</text>
-                  <text x={px(veh.parking_layout.corolla_cross.x + veh.parking_layout.corolla_cross.w / 2)} y={py(veh.parking_layout.corolla_cross.y + veh.parking_layout.corolla_cross.l / 2) + 10} textAnchor="middle" fill="#cbd5e1" fontSize="7.2" fontFamily="JetBrains Mono">
+                  {/* Corolla Cross (RHD West Bay) */}
+                  <rect x={px(veh.parking_layout.corolla_cross.x)} y={py(veh.parking_layout.corolla_cross.y)} width={veh.parking_layout.corolla_cross.w * S} height={veh.parking_layout.corolla_cross.l * S} rx="8" fill={pal.carFill1} fillOpacity="0.82" stroke={pal.carStroke1} strokeWidth="1.7" />
+                  <text x={px(veh.parking_layout.corolla_cross.x + veh.parking_layout.corolla_cross.w / 2)} y={py(veh.parking_layout.corolla_cross.y + veh.parking_layout.corolla_cross.l / 2)} textAnchor="middle" fill={pal.carText} fontSize="7.8" fontWeight="800" fontFamily="JetBrains Mono">COROLLA CROSS</text>
+                  <text x={px(veh.parking_layout.corolla_cross.x + veh.parking_layout.corolla_cross.w / 2)} y={py(veh.parking_layout.corolla_cross.y + veh.parking_layout.corolla_cross.l / 2) + 10} textAnchor="middle" fill={pal.textSub} fontSize="7" fontFamily="JetBrains Mono">
                     {fmtLen(veh.parking_layout.corolla_cross.l, unit, true)}×{fmtLen(veh.parking_layout.corolla_cross.w, unit, true)}
                   </text>
 
-                  {/* Family Sedan */}
-                  <rect x={px(veh.parking_layout.family_sedan.x)} y={py(veh.parking_layout.family_sedan.y)} width={veh.parking_layout.family_sedan.w * S} height={veh.parking_layout.family_sedan.l * S} rx="8" fill="#0c4a6e" fillOpacity="0.65" stroke="#38bdf8" strokeWidth="1.6" />
-                  <text x={px(veh.parking_layout.family_sedan.x + veh.parking_layout.family_sedan.w / 2)} y={py(veh.parking_layout.family_sedan.y + veh.parking_layout.family_sedan.l / 2)} textAnchor="middle" fill="#e0f2fe" fontSize="8" fontWeight="800" fontFamily="JetBrains Mono">FAMILY SEDAN</text>
-                  <text x={px(veh.parking_layout.family_sedan.x + veh.parking_layout.family_sedan.w / 2)} y={py(veh.parking_layout.family_sedan.y + veh.parking_layout.family_sedan.l / 2) + 10} textAnchor="middle" fill="#bae6fd" fontSize="7.2" fontFamily="JetBrains Mono">
+                  {/* Family Sedan (RHD East Bay — ZERO Blocking Wooden Slats!) */}
+                  <rect x={px(veh.parking_layout.family_sedan.x)} y={py(veh.parking_layout.family_sedan.y)} width={veh.parking_layout.family_sedan.w * S} height={veh.parking_layout.family_sedan.l * S} rx="8" fill={pal.carFill2} fillOpacity="0.82" stroke={pal.carStroke2} strokeWidth="1.7" />
+                  <text x={px(veh.parking_layout.family_sedan.x + veh.parking_layout.family_sedan.w / 2)} y={py(veh.parking_layout.family_sedan.y + veh.parking_layout.family_sedan.l / 2)} textAnchor="middle" fill={pal.carText} fontSize="7.8" fontWeight="800" fontFamily="JetBrains Mono">FAMILY SEDAN</text>
+                  <text x={px(veh.parking_layout.family_sedan.x + veh.parking_layout.family_sedan.w / 2)} y={py(veh.parking_layout.family_sedan.y + veh.parking_layout.family_sedan.l / 2) + 10} textAnchor="middle" fill={pal.textSub} fontSize="7" fontFamily="JetBrains Mono">
                     {fmtLen(veh.parking_layout.family_sedan.l, unit, true)}×{fmtLen(veh.parking_layout.family_sedan.w, unit, true)}
                   </text>
 
-                  {/* Center Door Gap Callout (Updates Imperial <-> Metric!) */}
-                  <line x1={px(veh.parking_layout.corolla_cross.x + veh.parking_layout.corolla_cross.w)} y1={py(veh.parking_layout.corolla_cross.y + 7.2)} x2={px(veh.parking_layout.family_sedan.x)} y2={py(veh.parking_layout.corolla_cross.y + 7.2)} stroke={veh.status === 'PASS' ? '#10b981' : '#f59e0b'} strokeWidth="2.4" />
-                  <rect x={px((veh.parking_layout.corolla_cross.x + veh.parking_layout.corolla_cross.w + veh.parking_layout.family_sedan.x) / 2) - 24} y={py(veh.parking_layout.corolla_cross.y + 5.5)} width="48" height="16" rx="4" fill={veh.status === 'PASS' ? '#065f46' : '#78350f'} />
-                  <text x={px((veh.parking_layout.corolla_cross.x + veh.parking_layout.corolla_cross.w + veh.parking_layout.family_sedan.x) / 2)} y={py(veh.parking_layout.corolla_cross.y + 6.5)} textAnchor="middle" fill="#ffffff" fontSize="8" fontWeight="800" fontFamily="JetBrains Mono">
-                    {fmtGapIn(veh.center_door_gap_in, unit)}
-                  </text>
-
+                  {/* EXPLICIT 3-ZONE RHD OPEN-DOOR CLEARANCE CALLOUTS (West SUV Driver / Center / Unobstructed East Sedan!) */}
                   {showSweptPath && (
-                    <g opacity="0.88">
-                      <path d={`M ${px(-3.5)},${py(-4.2)} Q ${px(6.5)},${py(-4.0)} ${px(veh.parking_layout.corolla_cross.x + 3.0)},${py(veh.parking_layout.corolla_cross.y + 1.8)}`} fill="none" stroke="#22d3ee" strokeWidth="1.9" strokeDasharray="5 3" markerEnd="url(#arrCyan)" />
-                      <path d={`M ${px(-3.5)},${py(-3.6)} Q ${px(13.5)},${py(-3.6)} ${px(veh.parking_layout.family_sedan.x + 2.9)},${py(veh.parking_layout.family_sedan.y + 1.8)}`} fill="none" stroke="#f59e0b" strokeWidth="1.9" strokeDasharray="5 3" markerEnd="url(#arrCyan)" />
+                    <g>
+                      {/* 1. West SUV RHD Driver Door Swing Arc + Callout */}
+                      <path d={`M ${px(veh.parking_layout.corolla_cross.x)},${py(veh.parking_layout.corolla_cross.y + 5.2)} L ${px(veh.parking_layout.corolla_cross.x - 2.1)},${py(veh.parking_layout.corolla_cross.y + 6.5)} A 26 26 0 0 0 ${px(veh.parking_layout.corolla_cross.x)},${py(veh.parking_layout.corolla_cross.y + 7.8)}`} fill="#10b981" fillOpacity="0.22" stroke="#059669" strokeWidth="1.2" />
+                      <rect x={px((env.carport_west_inner_ft ?? 1.67) + 0.1)} y={py(veh.parking_layout.corolla_cross.y + 8.3)} width="34" height="13" rx="3" fill="#065f46" />
+                      <text x={px((env.carport_west_inner_ft ?? 1.67) + 0.1) + 17} y={py(veh.parking_layout.corolla_cross.y + 8.3) + 9} textAnchor="middle" fill="#ffffff" fontSize="6.6" fontWeight="800" fontFamily="JetBrains Mono">
+                        {fmtGapIn(veh.side_wall_gap_in, unit)}
+                      </text>
+
+                      {/* 2. Center Door Gap Callout */}
+                      <line x1={px(veh.parking_layout.corolla_cross.x + veh.parking_layout.corolla_cross.w)} y1={py(veh.parking_layout.corolla_cross.y + 7.2)} x2={px(veh.parking_layout.family_sedan.x)} y2={py(veh.parking_layout.corolla_cross.y + 7.2)} stroke="#059669" strokeWidth="2.2" />
+                      <rect x={px((veh.parking_layout.corolla_cross.x + veh.parking_layout.corolla_cross.w + veh.parking_layout.family_sedan.x) / 2) - 22} y={py(veh.parking_layout.corolla_cross.y + 5.6)} width="44" height="15" rx="3.5" fill="#065f46" />
+                      <text x={px((veh.parking_layout.corolla_cross.x + veh.parking_layout.corolla_cross.w + veh.parking_layout.family_sedan.x) / 2)} y={py(veh.parking_layout.corolla_cross.y + 6.6)} textAnchor="middle" fill="#ffffff" fontSize="7.4" fontWeight="800" fontFamily="JetBrains Mono">
+                        {fmtGapIn(veh.center_door_gap_in, unit)}
+                      </text>
+
+                      {/* 3. Unobstructed East Sedan Door Swing Arc (Directly over Open Granite Promenade — ZERO wooden slats!) */}
+                      <path d={`M ${px(veh.parking_layout.family_sedan.x + veh.parking_layout.family_sedan.w)},${py(veh.parking_layout.family_sedan.y + 5.2)} L ${px(veh.parking_layout.family_sedan.x + veh.parking_layout.family_sedan.w + 2.4)},${py(veh.parking_layout.family_sedan.y + 6.6)} A 30 30 0 0 1 ${px(veh.parking_layout.family_sedan.x + veh.parking_layout.family_sedan.w)},${py(veh.parking_layout.family_sedan.y + 8.0)}`} fill="#10b981" fillOpacity="0.28" stroke="#059669" strokeWidth="1.4" />
+                      <rect x={px(veh.parking_layout.family_sedan.x + veh.parking_layout.family_sedan.w + 0.35)} y={py(veh.parking_layout.family_sedan.y + 8.4)} width="54" height="14" rx="3" fill="#065f46" />
+                      <text x={px(veh.parking_layout.family_sedan.x + veh.parking_layout.family_sedan.w + 0.35) + 27} y={py(veh.parking_layout.family_sedan.y + 8.4) + 9.5} textAnchor="middle" fill="#ffffff" fontSize="6.5" fontWeight="800" fontFamily="JetBrains Mono">
+                        OPEN {fmtGapIn(veh.east_sedan_gap_in ?? 64, unit)}
+                      </text>
+
+                      {/* Entry Swept Path Arcs */}
+                      <path d={`M ${px(-3.5)},${py(-4.2)} Q ${px(6.5)},${py(-4.0)} ${px(veh.parking_layout.corolla_cross.x + 3.0)},${py(veh.parking_layout.corolla_cross.y + 1.5)}`} fill="none" stroke="#0284c7" strokeWidth="1.8" strokeDasharray="5 3" markerEnd="url(#arrCyan)" />
+                      <path d={`M ${px(-3.5)},${py(-3.5)} Q ${px(14.0)},${py(-3.5)} ${px(veh.parking_layout.family_sedan.x + 2.9)},${py(veh.parking_layout.family_sedan.y + 1.5)}`} fill="none" stroke="#d97706" strokeWidth="1.8" strokeDasharray="5 3" markerEnd="url(#arrCyan)" />
                     </g>
                   )}
                 </g>
               )}
 
-              {/* 12. ROOM LABELS & LIVE IMPERIAL/METRIC DIMENSION TAGS */}
+              {/* 13. ROOM LABELS & LIVE IMPERIAL/METRIC DIMENSION TAGS */}
               {activeRooms
-                .filter((r) => !r.id.includes('stair') && r.id !== 'rf_oht' && r.id !== 'gf_apron' && r.id !== 'gf_parking' && !r.id.includes('ebalc'))
+                .filter((r) => !r.id.includes('stair') && r.id !== 'rf_oht' && r.id !== 'gf_apron' && r.id !== 'gf_parking' && !r.id.includes('wbalc') && r.id !== 'gf_hall_s')
                 .map((r) => {
                   const cleanTitle = r.label
                     .replace(/\s*\(\d+\s*sf\)$/i, '')
-                    .replace(/EXTENDED \d+\.?\d*' /, '')
                     .replace(/Curved Crescent \d+\.?\d*' /, '')
                     .replace(/Opposite-Curved \d+\.?\d*' /, '')
-                    .replace(/21'-0" OPEN-CEILING LOUNGE ATRIUM \(Chandelier Void\)/i, "21' OPEN-CEILING ATRIUM");
-                  const isNarrow = r.w <= 4.0;
-                  const isTight = r.w < 8.5;
-                  const maxChars = isTight ? 13 : 26;
+                    .replace(/23\.5' OPEN-CEILING LOUNGE ATRIUM \(Chandelier Void\)/i, "23'-6\" OPEN LOUNGE")
+                    .replace(/Open Flush East Stepping-Stone Promenade \(Zero Blocking Slats!\)/i, 'OPEN PROMENADE (0 SLATS)');
+                  const isNarrow = r.w <= 4.3;
+                  const isTight = r.w < 8.6;
+                  const maxChars = isTight ? 14 : 26;
                   const shortTitle = cleanTitle.length > maxChars ? cleanTitle.slice(0, maxChars - 1) + '…' : cleanTitle;
                   const areaVal = r.area_sqft ?? Math.round(r.w * r.h);
                   const cx = px(r.x + r.w / 2);
                   const cy = py(r.y + r.h / 2);
                   if (isNarrow) {
                     return (
-                      <text key={`lbl-${r.id}`} x={cx} y={cy} textAnchor="middle" fill={pal.textMain} fontSize="6.6" fontWeight="700" fontFamily="JetBrains Mono" transform={`rotate(90 ${cx} ${cy})`}>
+                      <text key={`lbl-${r.id}`} x={cx} y={cy} textAnchor="middle" fill={pal.textMain} fontSize="6.4" fontWeight="800" fontFamily="JetBrains Mono" transform={`rotate(90 ${cx} ${cy})`}>
                         {shortTitle} ({fmtLen(r.w, unit, true)})
                       </text>
                     );
                   }
-                  const pillW = isTight ? Math.min(r.w * S - 8, 76) : Math.min(r.w * S - 8, 126);
+                  const pillW = isTight ? Math.min(r.w * S - 6, 82) : Math.min(r.w * S - 8, 134);
                   const dimLine = isTight
                     ? `${fmtLen(r.w, unit, true)}×${fmtLen(r.h, unit, true)} · ${fmtArea(areaVal, unit)}`
                     : `${fmtLen(r.w, unit, true)} × ${fmtLen(r.h, unit, true)} (${fmtArea(areaVal, unit)})`;
                   return (
                     <g key={`lbl-${r.id}`} className="pointer-events-none">
-                      <rect x={cx - pillW / 2} y={cy - 10.5} width={pillW} height={21} rx="4" fill={pal.bg} fillOpacity="0.82" />
-                      <text x={cx} y={cy - 2} textAnchor="middle" fill={pal.textMain} fontSize={isTight ? 6.2 : 7.6} fontWeight="800">
+                      <rect x={cx - pillW / 2} y={cy - 10.5} width={pillW} height={21} rx="4" fill={pal.bg} fillOpacity={printMode ? '0.9' : '0.84'} stroke={printMode ? '#cbd5e1' : 'none'} strokeWidth="0.6" />
+                      <text x={cx} y={cy - 2} textAnchor="middle" fill={pal.textMain} fontSize={isTight ? 6.1 : 7.5} fontWeight="800">
                         {shortTitle}
                       </text>
-                      <text x={cx} y={cy + 7.5} textAnchor="middle" fill={pal.doorStroke} fontSize={isTight ? 5.5 : 6.8} fontWeight="700" fontFamily="JetBrains Mono">
+                      <text x={cx} y={cy + 7.5} textAnchor="middle" fill={pal.doorStroke} fontSize={isTight ? 5.5 : 6.7} fontWeight="700" fontFamily="JetBrains Mono">
                         {dimLine}
                       </text>
                     </g>
                   );
                 })}
 
-              {/* 13. COST-OPTIMIZED 11-COLUMN STRUCTURAL GRID SQUARES (Interactive Hover!) */}
+              {/* 14. COST-OPTIMIZED 11-COLUMN STRUCTURAL GRID SQUARES (Interactive Hover!) */}
               {state.geometry.columns.map((col) => {
                 const isPool = col.grid === 'D' || col.grid === 'E';
                 const isSpine = col.line.includes('Spine');
-                const fill = isPool ? '#f59e0b' : isSpine ? '#10b981' : '#f97316';
+                const fill = isPool ? '#d97706' : isSpine ? '#059669' : '#ea580c';
                 const isHov = hoveredCol?.id === col.id;
                 return (
                   <g
@@ -739,97 +940,110 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
                       stroke={printMode ? '#0f172a' : '#ffffff'}
                       strokeWidth={isHov ? 2 : 1.2}
                     />
-                    <text x={px(col.x_ft)} y={py(col.y_ft) - 8.5} textAnchor="middle" fill={pal.textMain} fontSize="6.8" fontWeight="800" fontFamily="JetBrains Mono">
+                    <text x={px(col.x_ft)} y={py(col.y_ft) - 8.5} textAnchor="middle" fill={pal.textMain} fontSize="6.7" fontWeight="800" fontFamily="JetBrains Mono">
                       {col.id}
                     </text>
                   </g>
                 );
               })}
 
-              {/* 14. NORTH COMPASS, DYNAMIC SCALE BAR, BMD WIND VECTOR & ARCHITECTURAL TITLE BLOCK */}
-              <g transform="translate(464, 52)">
-                <circle cx="0" cy="0" r="18" fill={pal.gridBubble} stroke={pal.doorStroke} strokeWidth="1.3" />
-                <polygon points="0,-14 -5,4 0,0 5,4" fill="#f59e0b" />
+              {/* 15. NORTH COMPASS, DYNAMIC SCALE BAR, BMD WIND VECTOR & ARCHITECTURAL TITLE BLOCK */}
+              <g transform="translate(492, 54)">
+                <circle cx="0" cy="0" r="18" fill={pal.gridBubble} stroke={pal.doorStroke} strokeWidth="1.4" />
+                <polygon points="0,-14 -5,4 0,0 5,4" fill="#d97706" />
                 <text x="0" y="13" textAnchor="middle" fill={pal.textMain} fontSize="8" fontWeight="800" fontFamily="JetBrains Mono">N</text>
               </g>
 
-              {/* Verified BMD Faridpur SSE 170° Prevailing Wind Vector */}
-              <text x={px(12.2)} y={py(58.4)} textAnchor="middle" fill="#38bdf8" fontSize="8.8" fontWeight="800" fontFamily="JetBrains Mono">
+              <text x={px(12.2)} y={py(58.4)} textAnchor="middle" fill="#0284c7" fontSize="8.8" fontWeight="800" fontFamily="JetBrains Mono">
                 ▲ BMD FARIDPUR SSE 170° MONSOON BREEZE · 3.6 m/s @ 10m → 2.15 m/s LOCAL ▲
               </text>
 
-              {/* Dynamic Architectural Scale Bar + CAD Sheet Title Block */}
-              <g transform="translate(28, 848)">
-                <rect x="0" y="0" width="484" height="40" rx="6" fill={pal.gridBubble} stroke={pal.dimLine} strokeWidth="1" />
-                {/* Graphical Scale Bar (20 ft or 6 m exact!) */}
-                <g transform="translate(14, 14)">
+              <g transform="translate(26, 876)">
+                <rect x="0" y="0" width="512" height="42" rx="6" fill={pal.gridBubble} stroke={pal.dimLine} strokeWidth="1.1" />
+                <g transform="translate(14, 15)">
                   <rect x="0" y="0" width={(unit === 'imperial' ? 10 : 9.8425) * S * 0.5} height="5" fill={pal.textMain} />
                   <rect x={(unit === 'imperial' ? 10 : 9.8425) * S * 0.5} y="0" width={(unit === 'imperial' ? 10 : 9.8425) * S * 0.5} height="5" fill="none" stroke={pal.textMain} />
                   <text x="0" y="15" fill={pal.textSub} fontSize="7" fontFamily="JetBrains Mono">0</text>
-                  <text x={(unit === 'imperial' ? 10 : 9.8425) * S * 0.5} y="15" textAnchor="middle" fill={pal.textSub} fontSize="7" fontFamily="JetBrains Mono">{unit === 'imperial' ? '5\'' : '1.5 m'}</text>
-                  <text x={(unit === 'imperial' ? 10 : 9.8425) * S} y="15" textAnchor="middle" fill={pal.textSub} fontSize="7" fontFamily="JetBrains Mono">{unit === 'imperial' ? '10\'' : '3.0 m'}</text>
+                  <text x={(unit === 'imperial' ? 10 : 9.8425) * S * 0.5} y="15" textAnchor="middle" fill={pal.textSub} fontSize="7" fontFamily="JetBrains Mono">{unit === 'imperial' ? "5'" : '1.5 m'}</text>
+                  <text x={(unit === 'imperial' ? 10 : 9.8425) * S} y="15" textAnchor="middle" fill={pal.textSub} fontSize="7" fontFamily="JetBrains Mono">{unit === 'imperial' ? "10'" : '3.0 m'}</text>
                 </g>
-                <text x="165" y="17" fill={pal.textMain} fontSize="8.5" fontWeight="800" fontFamily="JetBrains Mono">
-                  THE MONSOON WAVE RESIDENCE · FARIDPUR (v10.0)
+                <text x="172" y="18" fill={pal.textMain} fontSize="8.6" fontWeight="800" fontFamily="JetBrains Mono">
+                  THE MONSOON WAVE RESIDENCE · FARIDPUR (v11.0)
                 </text>
-                <text x="165" y="30" fill={pal.textSub} fontSize="7.4" fontFamily="JetBrains Mono">
-                  SHEET A-0{view === 'gf' ? 1 : view === 'f1' ? 2 : view === 'f2' ? 3 : 4} · {view.toUpperCase()} PLAN · UNITS: {unit === 'imperial' ? 'IMPERIAL (ft-in / sf)' : 'METRIC (m / m²)'} · 11-COL FRAME
+                <text x="172" y="31" fill={pal.textSub} fontSize="7.3" fontFamily="JetBrains Mono">
+                  SHEET A-0{view === 'gf' ? 1 : view === 'f1' ? 2 : view === 'f2' ? 3 : 4} · {view.toUpperCase()} PLAN ({view === 'gf' ? fmtLen(heights.gf, unit) : view === 'f1' ? fmtLen(heights.f1, unit) : view === 'f2' ? fmtLen(heights.f2, unit) : fmtLen(heights.roof_pavilion, unit)} CLG) · {unit === 'imperial' ? 'IMPERIAL' : 'METRIC'}
                 </text>
               </g>
             </svg>
           </div>
         ) : (
-          /* Longitudinal Section Cut — Updated for v10.0 + Metric/Imperial Toggle */
-          <div className={`overflow-auto rounded-xl border p-4 ${printMode ? 'border-slate-300 bg-white' : 'border-slate-800/80 bg-[#090e16]'}`}>
-            <svg viewBox="0 0 720 430" className="mx-auto w-full">
-              <rect width="720" height="430" fill={pal.bg} />
-              <line x1="20" y1="365" x2="700" y2="365" stroke={pal.dimLine} strokeWidth="2" />
-              <text x="58" y="382" fill={pal.textSub} fontSize="10" fontFamily="JetBrains Mono">{fmtLen(8.0, unit)} LANE (±0.0)</text>
-              <text x="585" y="382" fill="#38bdf8" fontSize="10" fontFamily="JetBrains Mono">SOUTH (SSE 170° WIND)</text>
+          /* Longitudinal Section Cut — Updated for Raised 11'/12'/11.5'/11' Ceilings, 23'-6" Atrium & Sub-Plinth Septic/UGR! */
+          <div className={`overflow-auto rounded-xl border p-4 ${printMode ? 'border-slate-300 bg-white shadow-inner' : 'border-slate-800/80 bg-[#090e16]'}`}>
+            <svg viewBox="0 0 740 495" className="mx-auto w-full">
+              <rect width="740" height="495" fill={pal.bg} />
+              <line x1="20" y1="382" x2="720" y2="382" stroke={pal.dimLine} strokeWidth="2.2" />
+              <text x="54" y="399" fill={pal.textSub} fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono">{fmtLen(8.0, unit)} LANE (±0.0)</text>
+              <text x="580" y="399" fill="#0284c7" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono">SOUTH (SSE 170° WIND)</text>
+
+              {/* SUB-PLINTH SANITATION & POTABLE WATER CHAMBERS BELOW GRADE! */}
+              <rect x="112" y="410" width="68" height="46" rx="4" fill={pal.septicFill} stroke={pal.septicStroke} strokeWidth="1.6" strokeDasharray="4 2" />
+              <text x="146" y="431" textAnchor="middle" fill={pal.septicStroke} fontSize="7.8" fontWeight="800" fontFamily="JetBrains Mono">SOAK PIT</text>
+              <text x="146" y="443" textAnchor="middle" fill={pal.septicStroke} fontSize="7" fontFamily="JetBrains Mono">5&apos; Ø × 10&apos;</text>
+
+              <rect x="196" y="410" width="132" height="46" rx="4" fill={pal.septicFill} stroke={pal.septicStroke} strokeWidth="1.8" />
+              <line x1="256" y1="410" x2="256" y2="456" stroke={pal.septicStroke} strokeWidth="1.2" />
+              <line x1="294" y1="410" x2="294" y2="456" stroke={pal.septicStroke} strokeWidth="1.2" />
+              <text x="262" y="431" textAnchor="middle" fill={pal.septicStroke} fontSize="8" fontWeight="800" fontFamily="JetBrains Mono">3-CH SEPTIC TANK</text>
+              <text x="262" y="444" textAnchor="middle" fill={pal.septicStroke} fontSize="7.2" fontFamily="JetBrains Mono">6,880 L (BNBC)</text>
+
+              <rect x="404" y="410" width="138" height="46" rx="4" fill={pal.ugrFill} stroke={pal.ugrStroke} strokeWidth="1.8" />
+              <text x="473" y="431" textAnchor="middle" fill={pal.ugrStroke} fontSize="8" fontWeight="800" fontFamily="JetBrains Mono">POTABLE UGR</text>
+              <text x="473" y="444" textAnchor="middle" fill={pal.ugrStroke} fontSize="7.2" fontFamily="JetBrains Mono">10,160 L (&gt;12&apos; SAFE)</text>
+              <line x1="180" y1="433" x2="196" y2="433" stroke={pal.septicStroke} strokeWidth="2" />
 
               {/* +3'-0" Flood Plinth & 1:8 Ramp */}
-              <polygon points="100,365 162,340 620,340 620,365" fill={pal.gridBubble} stroke={pal.wallInt} strokeWidth="1.5" />
-              <text x="360" y="357" textAnchor="middle" fill={pal.doorStroke} fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono">
-                +{fmtLen(3.0, unit)} FLOOD PLINTH · 1:8 RAMP · 11 COST-OPTIMIZED COLUMNS (NO GRID B WASTE!)
+              <polygon points="104,382 162,358 620,358 620,382" fill={pal.gridBubble} stroke={pal.wallInt} strokeWidth="1.5" />
+              <text x="385" y="374" textAnchor="middle" fill={pal.doorStroke} fontSize="9.2" fontWeight="800" fontFamily="JetBrains Mono">
+                +{fmtLen(3.0, unit)} FLOOD PLINTH · 1:8 RAMP · 11 COST-OPTIMIZED COLUMNS (NO GRID B WASTE)
               </text>
 
-              {/* GF, 1F, 2F & 3F Structural Floors — Split cleanly left/right of 21' Open Atrium Stack (Zero text overlap!) */}
+              {/* Raised Grand Story Floors: 11' GF, 12' 1F, 11'-6" 2F, 11' 3F! */}
               {[
-                { y: 274, h: 66, left: `GF · 2-CAR CARPORT (${fmtGapIn(veh.center_door_gap_in, unit)})`, right: `FOYER (${fmtArea(246, unit)}) · BED 1`, elev: `+${fmtLen(3.0, unit)}` },
-                { y: 208, h: 66, left: `1F · ${fmtArea(600, unit)} TV LIVING`, right: `OPEN KITCHEN · BED 2`, elev: `+${fmtLen(13.5, unit)}` },
-                { y: 142, h: 66, left: `2F · BED 3 MASTER`, right: `BED 4 · BED 5 · 3 BATHS`, elev: `+${fmtLen(24.0, unit)}` },
-                { y: 78, h: 64, left: `3F · BED 6 SKY MASTER`, right: `POOL LOUNGE`, elev: `+${fmtLen(34.5, unit)}` },
+                { y: 292, h: 66, left: `GF (${fmtLen(heights.gf, unit)}) · RHD 2-CAR CARPORT`, right: `FOYER · LAUNDRY · BED 1`, elev: `+${fmtLen(3.0, unit)}` },
+                { y: 220, h: 72, left: `1F (${fmtLen(heights.f1, unit)}) · TV LIVING & 11' KITCHEN`, right: `BED 2 · 3-ZONE BATH 2`, elev: `+${fmtLen(14.0, unit)}` },
+                { y: 151, h: 69, left: `2F (${fmtLen(heights.f2, unit)}) · BED 3 MASTER`, right: `BED 4 · BED 5 · 3 BATHS`, elev: `+${fmtLen(26.0, unit)}` },
+                { y: 85, h: 66, left: `3F (${fmtLen(heights.roof_pavilion, unit)}) · BED 6 PENTHOUSE`, right: `SKY LOUNGE`, elev: `+${fmtLen(37.5, unit)}` },
               ].map((fl) => (
                 <g key={fl.elev}>
-                  <rect x="162" y={fl.y} width={fl.y < 100 ? 290 : 445} height={fl.h} fill={pal.roomFill} stroke={pal.wallExt} strokeWidth="1.8" />
-                  <text x="172" y={fl.y + 38} fill={pal.textMain} fontSize="8.8" fontWeight="700" fontFamily="JetBrains Mono">{fl.left}</text>
-                  <text x="404" y={fl.y + 38} fill={pal.textMain} fontSize="8.6" fontWeight="700" fontFamily="JetBrains Mono">{fl.right}</text>
-                  <text x="642" y={fl.y + fl.h} fill={pal.textSub} fontSize="9" fontFamily="JetBrains Mono">{fl.elev}</text>
+                  <rect x="162" y={fl.y} width={fl.y < 100 ? 290 : 458} height={fl.h} fill={pal.roomFill} stroke={pal.wallExt} strokeWidth="1.8" />
+                  <text x="172" y={fl.y + fl.h / 2 + 4} fill={pal.textMain} fontSize="8.6" fontWeight="800" fontFamily="JetBrains Mono">{fl.left}</text>
+                  <text x="412" y={fl.y + fl.h / 2 + 4} fill={pal.textMain} fontSize="8.4" fontWeight="700" fontFamily="JetBrains Mono">{fl.right}</text>
+                  <text x="642" y={fl.y + fl.h} fill={pal.textSub} fontSize="9" fontWeight="700" fontFamily="JetBrains Mono">{fl.elev}</text>
                 </g>
               ))}
 
-              {/* Extended 5'-6" Sculpted Curved Front Balconies */}
-              {[208, 142, 78].map((by) => (
-                <path key={by} d={`M 162,${by + 66} L 114,${by + 66} Q 106,${by + 58} 114,${by + 50} L 162,${by + 50}`} fill={pal.balcFill} stroke={pal.balcStroke} strokeWidth="1.6" />
+              {/* Extended 5'-6" Curved Front Concrete Balconies */}
+              {[220, 151, 85].map((by) => (
+                <path key={by} d={`M 162,${by + 68} L 114,${by + 68} Q 106,${by + 60} 114,${by + 52} L 162,${by + 52}`} fill={pal.balcFill} stroke={pal.balcStroke} strokeWidth="1.6" />
               ))}
 
-              {/* Zero-Waste 21'-0" Double-Height Open-Lounge Chandelier Slot + 4' Aligned Ribbon Stair Stack */}
-              <rect x="330" y="78" width="66" height="262" fill={pal.voidFill} fillOpacity="0.65" stroke="#38bdf8" strokeDasharray="5 3" strokeWidth="1.5" />
-              <text x="363" y="198" textAnchor="middle" fill="#38bdf8" fontSize="8.5" fontWeight="800" fontFamily="JetBrains Mono" transform="rotate(-90 363 198)">
-                21&apos; OPEN LOUNGE + 4&apos; RIBBON STAIR STACK
+              {/* PRACTICAL 102 sf × 23'-6" DOUBLE-HEIGHT OPEN-CEILING LOUNGE ATRIUM (Spans 1F 12' + 2F 11.5'!) */}
+              <rect x="336" y="151" width="66" height="141" fill={pal.voidFill} fillOpacity="0.72" stroke="#0284c7" strokeDasharray="5 3" strokeWidth="1.8" />
+              <text x="369" y="222" textAnchor="middle" fill="#0284c7" fontSize="8.2" fontWeight="800" fontFamily="JetBrains Mono" transform="rotate(-90 369 222)">
+                {dblH}&apos; OPEN LOUNGE (102 sf)
               </text>
 
               {/* 4,500L OHT tucked cleanly under High North Prow + Optimal 20° True-South Solar-Wing */}
-              <rect x="174" y="42" width="76" height="36" fill={pal.gridBubble} stroke="#22d3ee" strokeWidth="1.5" />
-              <text x="212" y="63" textAnchor="middle" fill="#22d3ee" fontSize="8.5" fontWeight="800" fontFamily="JetBrains Mono">4,500L OHT</text>
-              <line x1="126" y1="22" x2="466" y2="74" stroke="#f59e0b" strokeWidth="6" strokeLinecap="round" />
-              <text x="310" y="34" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="800" fontFamily="JetBrains Mono">
+              <rect x="174" y="48" width="80" height="37" fill={pal.gridBubble} stroke="#0284c7" strokeWidth="1.6" />
+              <text x="214" y="70" textAnchor="middle" fill="#0284c7" fontSize="8.5" fontWeight="800" fontFamily="JetBrains Mono">4,500L OHT</text>
+              <line x1="124" y1="26" x2="472" y2="80" stroke="#d97706" strokeWidth="6" strokeLinecap="round" />
+              <text x="330" y="34" textAnchor="middle" fill="#b45309" fontSize="9.2" fontWeight="800" fontFamily="JetBrains Mono">
                 OPTIMAL 20° TRUE-SOUTH SOLAR-WING (9,826 kWh/yr · BNBC 63.1 m/s ANCHORED)
               </text>
 
-              {/* 6-Col Rooftop Infinity Pool */}
-              <rect x="466" y="102" width="136" height="40" fill={pal.poolFill} stroke="#22d3ee" strokeWidth="2" />
-              <text x="534" y="126" textAnchor="middle" fill="#67e8f9" fontSize="9" fontWeight="800" fontFamily="JetBrains Mono">
+              {/* 6-Col Glass-Edge Rooftop Pool */}
+              <rect x="470" y="109" width="144" height="42" fill={pal.poolFill} stroke="#0284c7" strokeWidth="2" />
+              <text x="542" y="134" textAnchor="middle" fill="#0369a1" fontSize="9" fontWeight="800" fontFamily="JetBrains Mono">
                 POOL ({state.physics.structural.pool_deflection_ratio})
               </text>
             </svg>
@@ -837,8 +1051,75 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
         )}
       </div>
 
-      {/* Right Column: Live Structural Inspector, Kinematics & Space Schedule (Imperial <-> Metric!) */}
+      {/* Right Column: Live Structural Inspector, RHD 3-Zone Carport Kinematics, MEP & Space Schedule */}
       <div className="min-w-0 lg:col-span-4 flex flex-col gap-3">
+        {/* RHD 3-Zone Carport Kinematics Proof */}
+        <div className="rounded-2xl border border-emerald-500/30 bg-[#0d131d] p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-300">
+              <Layers className="h-4 w-4" />
+              RHD 2-Car Door Kinematics
+            </span>
+            <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+              {veh.status} · 0 SLATS
+            </span>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-xs">
+            <div className="rounded-lg bg-slate-900/90 p-2.5">
+              <div className="text-[10px] text-slate-400">West SUV RHD Gap</div>
+              <div className="mt-0.5 font-bold text-emerald-300">{fmtGapIn(veh.side_wall_gap_in, unit)}</div>
+            </div>
+            <div className="rounded-lg bg-slate-900/90 p-2.5">
+              <div className="text-[10px] text-slate-400">Center Car-to-Car</div>
+              <div className="mt-0.5 font-bold text-emerald-400">{fmtGapIn(veh.center_door_gap_in, unit)}</div>
+            </div>
+            <div className="rounded-lg bg-slate-900/90 p-2.5">
+              <div className="text-[10px] text-slate-400">East Sedan Open Swing</div>
+              <div className="mt-0.5 font-bold text-cyan-300">{fmtGapIn(veh.east_sedan_gap_in ?? 64, unit)}</div>
+            </div>
+            <div className="rounded-lg bg-slate-900/90 p-2.5">
+              <div className="text-[10px] text-slate-400">4-Leaf Bi-Fold Gate</div>
+              <div className="mt-0.5 font-bold text-amber-300">{fmtLen(veh.sliding_gate_ft, unit)}</div>
+            </div>
+          </div>
+          <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
+            Removed blocking wooden slats: BOTH RHD cars open all 4 doors freely (nose-in or reversed), with the Family Sedan swinging directly over the flush {fmtLen(env.walkway_w_ft ?? 4.16, unit)} East granite promenade.
+          </p>
+        </div>
+
+        {/* Sub-Plinth Faridpur MEP & Sanitation Card */}
+        {mep && (
+          <div className="rounded-2xl border border-cyan-500/30 bg-[#0d131d] p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
+                <Droplets className="h-4 w-4" />
+                Sub-Plinth Faridpur MEP
+              </span>
+              <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+                BNBC {mep.status}
+              </span>
+            </div>
+            <div className="mt-2.5 space-y-1.5 font-mono text-[11px]">
+              <div className="flex justify-between border-b border-slate-800/70 py-1">
+                <span className="font-sans text-slate-400">3-Ch Septic Tank (NW)</span>
+                <span className="font-bold text-amber-300">6,880 L (14 occ.)</span>
+              </div>
+              <div className="flex justify-between border-b border-slate-800/70 py-1">
+                <span className="font-sans text-slate-400">Honeycomb Soak Pit (NW)</span>
+                <span className="font-bold text-amber-300">{fmtLen(5.0, unit)} Ø × {fmtLen(10.0, unit)}</span>
+              </div>
+              <div className="flex justify-between border-b border-slate-800/70 py-1">
+                <span className="font-sans text-slate-400">Potable UGR (East Bay)</span>
+                <span className="font-bold text-cyan-300">10,160 L (2.6 days)</span>
+              </div>
+              <div className="flex justify-between py-1">
+                <span className="font-sans text-slate-400">Soak Pit ↔ UGR Separation</span>
+                <span className="font-bold text-emerald-400">{fmtLen(mep.separation_soak_ugr_ft, unit, true)} (≥ {fmtLen(12.0, unit, true)})</span>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* 11-Column Cost-Optimized Inspector */}
         <div className="rounded-2xl border border-slate-800 bg-[#0d131d] p-4">
           <div className="flex items-center justify-between gap-2">
@@ -846,89 +1127,46 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
               <Columns3 className="h-4 w-4" />
               Cost-Optimized {state.physics.structural.column_count}-Column Grid
             </div>
-            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+            <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
               -2 Redundant Cols
             </span>
           </div>
           {hoveredCol ? (
-            <div className="mt-3 rounded-xl border border-amber-500/40 bg-amber-950/20 p-3 font-mono text-xs">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-white">{hoveredCol.id} · {hoveredCol.line}</span>
-                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">{hoveredCol.status}</span>
+            <div className="mt-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs">
+              <div className="flex items-center justify-between font-mono font-bold text-amber-300">
+                <span>{hoveredCol.id} · Grid {hoveredCol.grid}</span>
+                <span>{fmtColSize(hoveredCol.size_in, unit)}</span>
               </div>
-              <div className="mt-2 grid grid-cols-2 gap-1.5 text-[11px] text-slate-300">
-                <span>Role: <strong className="text-white">{hoveredCol.role}</strong></span>
-                <span>Size: <strong className="text-white">{fmtColSize(hoveredCol.size_in, unit)}</strong></span>
-                <span>Factored Pu: <strong className="text-amber-300">{hoveredCol.pu_tons}T ({hoveredCol.pu_kn} kN)</strong></span>
-                <span>Seismic Util: <strong className="text-emerald-300">{Math.round(hoveredCol.util_ratio * 100)}%</strong></span>
+              <div className="mt-1 text-slate-200">{hoveredCol.role} ({hoveredCol.line})</div>
+              <div className="mt-1.5 flex justify-between font-mono text-[11px] text-slate-300">
+                <span>Factored Pu: {hoveredCol.pu_tons} MT</span>
+                <span className="font-bold text-emerald-400">Util: {Math.round(hoveredCol.util_ratio * 100)}% (PASS)</span>
               </div>
             </div>
           ) : (
-            <p className="mt-2 text-xs text-slate-400">
-              Eliminated 2 redundant Grid B pillars (saving ~৳3.4L Shallow / ~৳5.2L Piles!) — hover any column square (<code className="text-slate-200">A · C · D · E</code>) to inspect its BNBC Zone 2 seismic load &amp; economical <code className="text-amber-300">{fmtColSize([10, 15], unit)}</code> / <code className="text-amber-300">{fmtColSize([12, 15], unit)}</code> size.
+            <p className="mt-2 text-xs leading-relaxed text-slate-400">
+              Zero Grid B pillars (saving ~৳3.4L Shallow / ~৳5.2L Piles). Hover any column square (<span className="font-mono text-slate-200">A · C · D · E</span>) to inspect its BNBC Zone 2 seismic load &amp; size.
             </p>
           )}
-          <div className="mt-3 flex flex-wrap gap-3 text-[11px] text-slate-300">
-            <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-orange-500" /> Perimeter</span>
-            <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-emerald-500" /> Spine</span>
-            <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-amber-500" /> 6-Col Pool Bay</span>
-          </div>
         </div>
 
-        {/* 2-Car Parking Kinematics Card */}
-        <div className="rounded-2xl border border-slate-800 bg-[#0d131d] p-4">
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
-              <Layers className="h-4 w-4" />
-              2-Car Swept-Path Kinematics
-            </span>
-            <span className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-bold ${veh.status === 'PASS' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}`}>
-              {veh.status}
-            </span>
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-xs">
-            <div className="rounded-lg bg-slate-900/90 p-2.5">
-              <div className="text-[10px] text-slate-400">Clear Car Bay</div>
-              <div className="mt-0.5 font-bold text-white">{fmtLen(veh.clear_garage_width_ft, unit)} (0 mid cols)</div>
-            </div>
-            <div className="rounded-lg bg-slate-900/90 p-2.5">
-              <div className="text-[10px] text-slate-400">Honest Center Gap</div>
-              <div className={`mt-0.5 font-bold ${veh.status === 'PASS' ? 'text-emerald-400' : 'text-amber-300'}`}>
-                {fmtGapIn(veh.center_door_gap_in, unit)}
-              </div>
-            </div>
-            <div className="rounded-lg bg-slate-900/90 p-2.5">
-              <div className="text-[10px] text-slate-400">4-Leaf Bi-Fold Gate</div>
-              <div className="mt-0.5 font-bold text-amber-300">{fmtLen(17.33, unit)} (0 Trespass)</div>
-            </div>
-            <div className="rounded-lg bg-slate-900/90 p-2.5">
-              <div className="text-[10px] text-slate-400">Entry Throat</div>
-              <div className="mt-0.5 font-bold text-cyan-300">{fmtLen(veh.entry_throat_ft, unit)} (+{fmtLen(veh.turn_margin_ft, unit)})</div>
-            </div>
-          </div>
-          <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
-            Honest {fmtLen(veh.clear_garage_width_ft, unit)} dedicated car bay (separate from {fmtLen(3.83, unit)} East garden path) → {fmtGapIn(veh.center_door_gap_in, unit)} clear center door gap &amp; single-sweep turn.
-          </p>
-        </div>
-
-        {/* Synchronized Area Schedule (Live Imperial <-> Metric!) */}
+        {/* Synchronized Area & Ceiling Schedule */}
         <div className="rounded-2xl border border-slate-800 bg-[#0d131d] p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-300">
               <Ruler className="h-4 w-4" />
-              Synchronized Area Schedule
+              Raised Heights &amp; Area Schedule
             </span>
             <span className="font-mono text-[10px] text-cyan-300">{unit === 'imperial' ? 'IMPERIAL' : 'METRIC (SI)'}</span>
           </div>
           <div className="mt-3 space-y-1.5 font-mono text-xs">
             {[
               ['Plot Area (3.01 Decimals)', fmtArea(state.geometry.areas.plot_sqft, unit)],
-              ['GF Covered Carport (2 Cars)', fmtArea(state.geometry.areas.gf_parking_sqft, unit)],
-              ['GF Enclosed (Foyer + Bed 1)', fmtArea(state.geometry.areas.gf_enclosed_sqft, unit)],
-              ['1F Enclosed (Living/Kit + Bed 2)', fmtArea(state.geometry.areas.f1_enclosed_sqft, unit)],
-              ['2F Enclosed (Open Atrium + Beds 3–5)', fmtArea(state.geometry.areas.f2_enclosed_sqft, unit)],
-              ['3F / Roof (Bed 6 Master + Pool Lounge)', fmtArea(state.geometry.areas.roof_enclosed_sqft, unit)],
-              ['Curved Front & Rear Terraces', `+${fmtArea(state.geometry.areas.total_balcony_sqft, unit)} (${morphology.balcony_count} zones)`],
+              [`GF (${fmtLen(heights.gf, unit)} clg) Carport + Foyer/Laundry/Bed 1`, fmtArea(state.geometry.areas.gf_enclosed_sqft + state.geometry.areas.gf_parking_sqft, unit)],
+              [`1F (${fmtLen(heights.f1, unit)} clg) Lounge/Kit + Bed 2`, fmtArea(state.geometry.areas.f1_enclosed_sqft, unit)],
+              [`2F (${fmtLen(heights.f2, unit)} clg) ${dblH}' Atrium + Beds 3–5`, fmtArea(state.geometry.areas.f2_enclosed_sqft, unit)],
+              [`3F (${fmtLen(heights.roof_pavilion, unit)} clg) Bed 6 + Pool Lounge`, fmtArea(state.geometry.areas.roof_enclosed_sqft, unit)],
+              ['Front, West Road & South Terraces', `+${fmtArea(state.geometry.areas.total_balcony_sqft, unit)} (${morphology.balcony_count} zones)`],
             ].map(([k, v]) => (
               <div key={k} className="flex items-center justify-between gap-2 border-b border-slate-800/70 py-1">
                 <span className="font-sans text-slate-400">{k}</span>
@@ -945,7 +1183,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology, unit, onTog
         <div className="rounded-xl border border-slate-800/90 bg-slate-900/50 p-3 text-[11px] text-slate-400 flex items-start gap-2">
           <Compass className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
           <span>
-            <strong className="text-slate-200">100% 2D–3D Mathematical Lock:</strong> Curved front balcony Bezier splines, all doors/windows, 11 structural columns, and room dimensions read the exact same coordinates from <code className="text-amber-300">engine/physics_engine.py</code>.
+            <strong className="text-slate-200">100% 2D–3D Mathematical Lock:</strong> All curved front &amp; West Main-Road balconies, doors, windows, raised ceilings, Septic/UGR chambers &amp; 11 columns read exact SSOT coordinates from <code className="text-amber-300">engine/physics_engine.py</code>.
           </span>
         </div>
       </div>

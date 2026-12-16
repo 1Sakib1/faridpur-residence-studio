@@ -2,8 +2,8 @@
   "meta": {
     "project_name": "The Monsoon Wave Residence · Faridpur",
     "studio_name": "Faridpur Residence Studio",
-    "version": "v10.0",
-    "gate": "Gate 8 · Professional CAD 2D + Metric Toggle, Real BNBC 63.1 m/s Wind Physics, Cost-Optimized 11-Col Frame, Sculpted Curved Front Balconies & Zero-Waste 21' Open Lounge",
+    "version": "v11.0",
+    "gate": "Gate 9 · Complete Re-Architecture: Sub-Plinth Septic/Soak/UGR MEP, Raised 11'–12' Ceilings, 23'-6\" Practical 102 sf Open-Lounge Atrium, RHD Unobstructed 2-Car Carport, Dedicated Laundry, Accurate 3-Zone Baths, West Main-Road Curved Balconies, White-Default CAD & Dual Photoreal/3D Gallery",
     "updated_iso": "2026-12-16",
     "location": {
       "name": "Chunaghata / Guhalakshmipur, Faridpur, Bangladesh",
@@ -24,8 +24,8 @@
     "main_road_offset_west_ft": 54.0,
     "main_road_width_ft": 16.0,
     "north_is_top": true,
-    "west_exposure": "Open neighboring land (~54 ft to connecting Main Road) — direct afternoon 295° WNW sun & NW Kalbaishakhi squalls",
-    "east_exposure": "Neighboring low-rise land — gentle morning sun & oblique SE breeze",
+    "west_exposure": "Facing the 16'-wide Connecting North-South Main Road (~54 ft West) — showcase sculptural West curved sunset balconies + terracotta jali arches that amaze passersby while cutting -62% afternoon WNW glare",
+    "east_exposure": "Neighboring low-rise land — cool morning sun, aligned 4' Ribbon Staircase with proportioned 4'-6\"×7'-6\" landing windows & stacked wet plumbing shaft",
     "south_exposure": "Neighboring land — prevailing SSE monsoon summer breeze (3.6 m/s @ 10m BMD Faridpur)"
   },
   "climate_faridpur": {
@@ -53,7 +53,7 @@
   },
   "vehicles": {
     "corolla_cross": {
-      "label": "Toyota Corolla Cross (Existing)",
+      "label": "Toyota Corolla Cross (RHD Existing)",
       "length_ft": 14.63,
       "width_ft": 5.99,
       "wheelbase_ft": 8.66,
@@ -61,7 +61,7 @@
       "color": "#e2e8f0"
     },
     "family_sedan": {
-      "label": "Family Sedan (Planned)",
+      "label": "Family Sedan (RHD Planned)",
       "length_ft": 15.19,
       "width_ft": 5.84,
       "wheelbase_ft": 8.86,
@@ -69,33 +69,64 @@
       "color": "#334e68"
     }
   },
+  "mep_sanitation": {
+    "design_occupants": 14,
+    "lpcd_faridpur": 140,
+    "septic_tank": {
+      "type": "3-Chamber Reinforced Concrete BNBC Septic Tank (Under NW Carport)",
+      "dims_ft": [9.0, 4.5, 6.0],
+      "capacity_liters": 6880,
+      "desludging_interval_yrs": 3.0,
+      "manholes": 2,
+      "vent_pipe_mm": 100
+    },
+    "soak_pit": {
+      "type": "Brick-Honeycomb Dispersion Soak Pit (Under NW Front Apron)",
+      "diameter_ft": 5.0,
+      "depth_ft": 10.0,
+      "gravel_fill_pct": 65
+    },
+    "ugr": {
+      "type": "Waterproofed Potable Underground Water Reservoir (Under East Carport/Promenade)",
+      "dims_ft": [8.5, 6.5, 6.5],
+      "capacity_liters": 10160,
+      "autonomy_days": 2.6
+    },
+    "oht": {
+      "type": "Overhead Potable Water Tank (Concealed Under High North Prow of 20°S Solar-Wing)",
+      "capacity_liters": 4500,
+      "pressure_head_ft": 12.5
+    },
+    "min_septic_ugr_separation_ft": 12.0,
+    "mep_subplinth_cost_lakh": 3.4
+  },
   "setbacks": {
     "pourashava": {
       "id": "pourashava",
       "label": "Faridpur Pourashava Baseline",
       "short_label": "Pourashava",
-      "description": "Cost-optimized 11-column seismic frame (saves ৳3.4L+ by eliminating 2 redundant Grid B pillars!), zero-waste 21'-0\" double-height open lounge heart, sculpted 5'-6\" curved crescent front balconies, 6 spacious suites (171–238 sf) + 6 real baths & honest 36.1\" car gap.",
+      "description": "Re-architected v11.0: Raised 11'/12'/11'-6\"/11' ceilings, genuine 102 sf 23'-6\" double-height lounge, West Main-Road sculptural curved balconies, unobstructed RHD 2-car carport (28\" West / 32\" Center / 64\" open East promenade — ZERO wooden slat obstruction!), dedicated GF Laundry + accurate 3-zone baths + 6,880L Septic Tank / Soak Pit / 10,160L UGR.",
       "north_ft": 3.0,
-      "west_ft": 1.5,
-      "east_ft": 1.5,
+      "west_ft": 2.0,
+      "east_ft": 1.67,
       "south_west_ft": 2.5,
-      "max_upper_cantilever_east_ft": 2.4,
+      "max_upper_cantilever_east_ft": 1.5,
       "max_upper_cantilever_north_ft": 5.5,
-      "max_upper_cantilever_west_ft": 1.2,
-      "wind_corridor_factor": 0.82
+      "max_upper_cantilever_west_ft": 2.0,
+      "wind_corridor_factor": 0.86
     },
     "bnbc": {
       "id": "bnbc",
       "label": "Strict BNBC 2020 National Code",
       "short_label": "Strict BNBC",
-      "description": "Strict national setbacks (5' front, 3' sides, 4' rear) on the economical 11-column frame: Phase 1 under ৳50L (Shallow Mat), +22% stronger side breeze corridors, sculpted 4'-6\" curved front terraces & staggered 2-car parking.",
+      "description": "Strict national setbacks (5' front, 3' sides, 4' rear) on the economical 11-column frame with raised 11'–12' ceilings, 23'-6\" double-height open lounge, West road-facing curved balconies, unobstructed RHD 2-car door swings & full Septic/Soak/UGR sanitation.",
       "north_ft": 5.0,
       "west_ft": 3.0,
       "east_ft": 3.0,
       "south_west_ft": 4.0,
-      "max_upper_cantilever_east_ft": 1.8,
+      "max_upper_cantilever_east_ft": 1.4,
       "max_upper_cantilever_north_ft": 4.5,
-      "max_upper_cantilever_west_ft": 1.0,
+      "max_upper_cantilever_west_ft": 2.2,
       "wind_corridor_factor": 1.0
     }
   },
@@ -104,10 +135,10 @@
     "fy_mpa": 500.0,
     "ec_mpa": 24870.0,
     "story_heights_ft": {
-      "gf": 10.5,
-      "f1": 10.5,
-      "f2": 10.5,
-      "roof_pavilion": 10.0,
+      "gf": 11.0,
+      "f1": 12.0,
+      "f2": 11.5,
+      "roof_pavilion": 11.0,
       "oht_tower": 9.5
     },
     "oht_capacity_liters": 4500,
@@ -138,57 +169,58 @@
     "system_cost_lakh": 6.4
   },
   "cost_rates_bdt": {
-    "concrete_per_sqft_structure": 1265,
-    "foundation_plinth_ugr_lakh": 11.2,
-    "finish_standard_per_sqft": 920,
-    "finish_balcony_per_sqft": 560,
+    "concrete_per_sqft_structure": 1295,
+    "foundation_plinth_ugr_lakh": 13.8,
+    "finish_standard_per_sqft": 940,
+    "finish_balcony_per_sqft": 570,
     "rooftop_pool_lump_lakh": 11.5,
     "front_gates_lump_lakh": 3.5,
     "oht_tower_lump_lakh": 2.4,
-    "dry_zen_skylight_lump_lakh": 2.4,
+    "dry_zen_skylight_lump_lakh": 2.2,
     "bored_piling_contingency_lakh": 9.8,
     "phase1_target_lakh": 50.0
   },
   "morphologies": [
     {
       "id": "monsoon_wave",
-      "code": "V10",
-      "name": "The Monsoon Wave Residence (v10.0)",
-      "tagline": "Cost-optimized 11-column frame, zero-waste 21'-0\" double-height open-lounge heart, smooth curved crescent front balconies matching reference photo, pro CAD 2D w/ Metric toggle & verified BNBC 63.1 m/s wind physics",
-      "anti_box_principle": "Combines zero-waste spatial efficiency with sculptural iconicity: replaces 2 unnecessary Grid B pillars with an economical 11-column seismic frame (16'-7\" clean perimeter spans, 6-col rooftop pool bay), integrates a smart 50 sf double-height chandelier light-slot merged with the 57 sf aligned 4' Ribbon/Harp stairwell (= 107 sf soaring 21'-0\" open-lounge volume with ZERO sacrificed bedrooms!), sweeps smooth crescent Bezier curved concrete balconies across the front hugging the 60-course brick wave, and locks every door, window, curve and column identically across 2D CAD and 3D WebGL.",
-      "formwork_premium_pct": 0.05,
-      "west_overhang_ft": 3.5,
-      "east_overhang_ft": 3.8,
+      "code": "V11",
+      "name": "The Monsoon Wave Residence (v11.0)",
+      "tagline": "Complete Architectural Re-Engineering: Raised 11'–12' Ceilings, 102 sf 23'-6\" Practical Double-Height Lounge, West Main-Road Sculptural Curved Balconies, Full Septic/Soak/UGR MEP, Dedicated Laundry, RHD Unobstructed 2-Car Carport & Dual Photoreal/3D Studio",
+      "anti_box_principle": "Flips the entire service core to the East flank (aligned 4' Ribbon Stair with proportioned 4'-6\"×7'-6\" landing windows + stacked 3-zone bathroom wet shaft) so 100% of the West Main-Road facade transforms into an iconic showpiece of curved concrete sunset balconies & breathing terracotta jali arches facing passersby! Eliminates the blocking wooden carport slat screen for unobstructed RHD driver door clearance on every side of both cars, raises all floor ceilings (11' GF, 12' 1F, 11'-6\" 2F, 11' 3F) to create a truly practical 102 sf × 23'-6\" double-height living atrium, integrates a dedicated GF Laundry room, accurate 3-zone bathrooms, and complete BNBC sub-plinth sanitation (6,880L Septic Tank + 5' Soak Pit + 10,160L UGR).",
+      "formwork_premium_pct": 0.055,
+      "west_overhang_ft": 3.6,
+      "east_overhang_ft": 2.4,
       "north_overhang_ft": 5.5,
-      "west_wall_u": 0.52,
+      "west_wall_u": 0.48,
       "glazing_shgc": 0.34,
-      "wwr_west": 0.11,
-      "wwr_east": 0.36,
+      "wwr_west": 0.24,
+      "wwr_east": 0.22,
       "wwr_north": 0.38,
-      "wwr_south": 0.32,
-      "atrium_type": "Zero-Waste 21'-0\" Double-Height Open-Lounge Chandelier Slot (50 sf) Merged with 4' Ribbon Stairwell (57 sf) + 30' West Window & Storm-Louvered Roof Skylight",
-      "atrium_area_sqft": 107,
-      "stack_height_ft": 34.0,
-      "cross_vent_cp_delta": 0.58,
+      "wwr_south": 0.34,
+      "atrium_type": "Practical 102 sf (9'-8\" × 10'-6\") 23'-6\" Double-Height Open-Ceiling Lounge Atrium + 2F Frameless Glass Sky-Gallery + 62 sf Aligned East Ribbon Stair Stack",
+      "atrium_area_sqft": 102,
+      "stack_height_ft": 38.5,
+      "cross_vent_cp_delta": 0.62,
       "column_count": 11,
       "pool_bay_columns": 6,
       "max_cantilever_ft": 5.5,
-      "pool_size_ft": [16.0, 8.0],
-      "balcony_count": 8,
-      "extra_balcony_sqft_base": 580,
+      "pool_size_ft": [14.5, 8.0],
+      "balcony_count": 11,
+      "extra_balcony_sqft_base": 640,
       "enclosed_area_factor": 0.98,
       "roof_canopy_type": "Optimal 20° True-South Shadow-Free Mono-Plane Teak-Soffit 6.38 kW Solar-Wing (BNBC 63.1 m/s Cyclone Anchored, 0% OHT Shade)",
       "color_accent": "#ea580c",
       "strengths": [
-        "Cost-Optimized 11-Column Seismic Frame (Eliminated 2 Redundant Grid B Pillars!): Saves ~৳3.4L on shallow foundation (~৳5.2L on piles), unlocks column-free 16'-7\" East glass walls & removes the mid-walkway pillar while retaining full 6-col rooftop pool stiffness (L/632)",
-        "Smart Zero-Waste 21'-0\" Open-Ceiling Lounge: Compact 50 sf chandelier atrium slot directly above the 1F TV Lounge heart merges seamlessly with the 57 sf aligned 4' Ribbon Stairwell (= 107 sf continuous double-height drama + real thermal stack chimney) while keeping ALL 6 bedrooms genuinely spacious (171–238 sf) + 6 real baths!",
-        "Smooth Half-Moon Sculpted Curved Front Balconies (Identical Bezier Math in 2D CAD & 3D!): Alternating 5'-6\" sweeping crescent bowls (East-sweeping on 1F & 2F, opposite West-sweeping on 3F) matching your reference photo with haunched ribs (L/348 PASS), teak soffits & frameless bronze-glass rails",
-        "Real Faridpur Wind & Weather Physics (BNBC 2020 Table 6.2.8): Corrected Faridpur basic wind speed to 63.1 m/s (227.2 km/h -> 1.62 kPa roof velocity pressure) and replaced guesswork airflow with exact ASHRAE Power-Law boundary layer (2.15 m/s local @ 7.5m) + actual CAD openable window/door areas",
-        "Architectural-Grade 2D CAD Drawings + Global Metric (m / m²) & Imperial (ft / sf) Toggle: Real 10\"/5\" poché walls, 90° door swings, sliding window tracks, full room furniture & bathroom fixtures, exterior dimension chains, scale bar & printable white-sheet mode"
+        "100% Realistic Sub-Plinth Faridpur MEP & Sanitation: 6,880 L 3-Chamber BNBC Septic Tank (NW carport) + 5'-0\" Ø Brick-Honeycomb Soak Pit (NW front apron) + 10,160 L Potable UGR (East bay, >12' clean-water separation) + Inspection Chambers & Pump Alcove",
+        "Unobstructed Right-Hand-Drive (RHD) 2-Car Ergonomics: Removed blocking wooden slat screen — Corolla Cross has 28.0\" clear West RHD driver clearance, 32.0\" Center gap, and Family Sedan opens unobstructed over 64\" open East stepping-stone promenade (ALL 4 doors of BOTH cars clear nose-in or reversed!)",
+        "Grand Raised Ceilings & Practical 102 sf 23'-6\" Open-Ceiling Lounge: 11'-0\" GF, 12'-0\" 1F, 11'-6\" 2F, 11'-0\" 3F create a genuine 9'-8\" × 10'-6\" (102 sf) × 23'-6\" soaring living atrium over the 1F TV lounge with a wrap-around 2F Glass Sky-Gallery — zero tiny slits!",
+        "West Main-Road Landmark Facade: Moved aligned 4' Ribbon Staircase (with modest 4'-6\"×7'-6\" landing windows) and stacked 3-zone bathroom shaft to the East side, liberating the West Main-Road facade for breathtaking cantilevered curved concrete sunset balconies & terracotta jali arches that amaze passersby!",
+        "Complete Real-Family Program: Dedicated GF Laundry & Ironing Room (41 sf w/ washer, dryer, tub & chute from 2F) + 6 genuinely spacious Bedrooms (149–203 sf pure rooms) + 6 Accurate 3-Zone Bathrooms (44–68 sf each: Glass Shower + WC + Vanity) + 2 Guest Powder Rooms!",
+        "White-Default Architectural CAD 2D Blueprints (Imperial & Metric) + Dual Photoreal Photography & 3D Studio Gallery tested fluidly across Phone, Tablet, Laptop & Ultrawide screens!"
       ],
       "tradeoffs": [
-        "Spanning Grid A to Grid C cleanly without Grid B pillars requires slightly deeper 12\"×20\" perimeter beams along the 16'-7\" North bay — still dramatically cheaper and cleaner than pouring 2 extra columns and foundations",
-        "Strict BNBC 3'-0\" side setbacks keep Phase 1 comfortably under your ৳50 Lakh target (~৳48.8L Shallow Mat) with a slightly tighter 28.6\" car door gap compared to Pourashava's 36.1\" gap (~৳54.1L)"
+        "Raising all four floor heights by +3'-6\" total (11'/12'/11'-6\"/11') + adding complete sub-plinth Septic Tank, Soak Pit & 10,160L UGR increases concrete & MEP volume modestly (+৳3.8L vs v10.0), offset by retaining the economical 11-column seismic frame (zero redundant Grid B pillars)",
+        "Strict BNBC 3'-0\" side setbacks narrow the enclosed core by 2'-4\" compared to Pourashava while keeping Phase 1 Shallow Mat right near ৳52L with full sub-plinth MEP included"
       ]
     }
   ]

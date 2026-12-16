@@ -114,9 +114,9 @@ export function App() {
 
   const navItems: [StudioTab, string, string, React.FC<{ className?: string }>][] = [
     ['home', 'Home', 'Home', Home],
-    ['gallery', 'Visual Gallery (8)', 'Gallery', ImageIcon],
+    ['gallery', 'Photoreal & 3D (14)', 'Gallery', ImageIcon],
     ['3d', 'Interactive 3D Studio', '3D', Box],
-    ['plans', '2D Plans & Parking', 'Plans', LayoutGrid],
+    ['plans', 'White CAD & MEP', 'CAD', LayoutGrid],
     ['science', 'Science & BOQ Audit', 'Audit', FlaskConical],
     ['research', 'Site Research Atlas', 'Atlas', BookOpen],
     ['review', pinnedRules.length > 0 ? `Assess & Refine (${pinnedRules.length})` : 'Assess & Refine', 'Refine', MessageSquarePlus],
@@ -126,7 +126,7 @@ export function App() {
     <div className="min-h-screen bg-[#080c12] text-slate-100 pb-20 md:pb-0">
       {/* Compact Smartphone-First / Executive Desktop Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0b1018]/95 backdrop-blur-md">
-        <div className="mx-auto max-w-[1440px] px-3 py-2 sm:px-4 sm:py-3">
+        <div className="mx-auto max-w-[1680px] px-3 py-2 sm:px-5 lg:px-8 sm:py-3">
           <div className="flex items-center justify-between gap-2 sm:gap-3">
             {/* Brand Title */}
             <button onClick={() => navigate('home')} className="flex min-w-0 items-center gap-2.5 text-left group">
@@ -227,8 +227,8 @@ export function App() {
         </div>
       </header>
 
-      {/* Main Content Workspace */}
-      <main className="mx-auto max-w-[1440px] px-3 py-3 sm:px-4 sm:py-5">
+      {/* Dynamic Fluid Workspace (Adapts smoothly across Phone, Tablet, Laptop & Ultrawide!) */}
+      <main className="mx-auto max-w-[1680px] px-3 py-3 sm:px-5 lg:px-8 sm:py-5">
         {/* Mobile Soil Toggle Strip (compact, non-sticky so it never eats viewport!) */}
         <div className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-slate-800/90 bg-slate-900/60 px-3 py-1.5 md:hidden">
           <span className="text-[10px] font-medium text-slate-400 truncate">Faridpur · 3.01 Dec · 6 Beds · Pool</span>
@@ -308,7 +308,7 @@ export function App() {
       </main>
 
       <footer className="mt-6 border-t border-slate-800/80 bg-[#0b1018] py-4 text-[11px] text-slate-500">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4">
+        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-2 px-3 sm:px-5 lg:px-8">
           <span>
             {DATA.meta.project_name} ({DATA.meta.version}) · Single Source of Truth: <code className="text-slate-400">spec/design_spec.json</code> → <code className="text-slate-400">engine/physics_engine.py</code>
           </span>

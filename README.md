@@ -1,13 +1,18 @@
-# The Monsoon Wave Residence · Faridpur (`v10.0`)
+# The Monsoon Wave Residence · Faridpur (`v11.0`)
 
-Interactive 3D studio, **professional architectural CAD 2D floor plans (with live Imperial `ft-in / sf` ↔ Metric `m / m²` toggle & white printable blueprint mode)**, verified BNBC 2020 wind & building-science audit, and Faridpur Site Research Atlas for a **3.01-decimal (`24'-4" × 52'-0"/55'-8"` · `7.42 m × 15.85/16.97 m`)** North-facing duplex residence in **Chunaghata / Guhalakshmipur, Faridpur, Bangladesh (`23.618°N, 89.842°E`)**.
+**Live Interactive Studio:** https://1sakib1.github.io/faridpur-residence-studio/
 
-- **Live Studio:** https://1sakib1.github.io/faridpur-residence-studio/
+Complete ground-up architectural, structural, bioclimatic, and MEP engineering studio for a **3.01-decimal (`24'-4" × 52'-0"/55'-8"`) North-facing residential plot** in **Chunaghata / Guhalakshmipur, Faridpur, Bangladesh (`23.618° N, 89.842° E`)**.
 
-## Key `v10.0` Engineering & Architectural Breakthroughs
-1. **Professional Architectural CAD 2D Drawings + Live Metric (`m / m²`) Toggle:** Real `10"`/`5"` poché walls, `90°` door swing arcs, multi-track sliding window cuts, complete bedroom/kitchen/sanitary CAD blocks, exterior dimension chains, structural grid bubbles, North compass, scale bar & printable white blueprint mode — 100% locked to the 3D geometry.
-2. **Real Verified Faridpur Wind & Weather Physics:** Corrected BNBC 2020 Table 6.2.8 basic wind speed for Faridpur to **`63.1 m/s` (`227.2 km/h` → `1.62 kPa` roof velocity pressure)** and computed passive cross-ventilation via **ASHRAE Ch. 24 Power-Law boundary layer (`3.6 m/s @ 10m SSE 170° → 2.15 m/s @ 7.5m`)** with directional cosine projection (`cos 10°` South vs `cos 80°` East) summed over actual CAD openable windows (`7.4–8.2 ACH`).
-3. **Cost-Optimized 11-Column Seismic Frame:** Eliminated 2 redundant Grid B pillars (clean `16'-7"` A→C spans on `12"×20"` perimeter beams) and optimized columns to `10"×15"` / `12"×15"` (`55%` BNBC Zone 2 utilization), cutting Phase 1 cost by `~৳3.0–3.4L` (`৳55.3L` Pourashava / **`৳48.8L` Strict BNBC — under `৳50L`!**).
-4. **Smart Zero-Waste `21'-0"` Double-Height Open-Ceiling Lounge:** Compact `52 sf` (`4.8 m²`) chandelier light-slot above the `1F` TV Lounge heart merges seamlessly with the `57 sf` aligned `4'` Ribbon Stairwell (`= 109 sf` soaring double-height drama + Glass Sky-Bridge + real stack chimney) while keeping all 6 bedrooms spacious (`171–238 sf`) + 6 realistic bathrooms.
-5. **Smooth Half-Moon Sculpted Curved Front Balconies:** Shared 36-point cubic-Bezier contours rendered identically in 2D CAD and 44-segment 3D WebGL bowls.
-6. **Smartphone-First UI:** Verified programmatically at `390×844` iPhone viewport with `0px` horizontal overflow across all 7 tabs.
+## Key `v11.0` Engineering Breakthroughs
+- **Complete Sub-Plinth Faridpur Sanitation & Water MEP:** `6,880 L` 3-Chamber BNBC Septic Tank (NW carport), `5'-0"` Ø Brick-Honeycomb Soak Pit (NW apron), `10,160 L` Potable UGR (East bay, `>12'` safe separation), Inspection Chambers (`IC-1..3`) & under-stair hydro-pump alcove.
+- **Unobstructed RHD 2-Car Carport Ergonomics:** Removed the blocking wooden slat wall so ALL 4 doors of both Right-Hand-Drive cars open cleanly (`28.0"` West Corolla Cross driver gap · `32.0"` Center gap · `64.0"` unobstructed East Family Sedan swing over the flush granite promenade).
+- **Grand Raised Ceilings & Practical `102 sf` `23'-6"` Double-Height Lounge:** `11'-0"` GF, `12'-0"` 1F, `11'-6"` 2F, `11'-0"` 3F ceilings creating a genuine `9'-8" × 10'-6"` (`102 sf`) × `23'-6"` soaring living atrium with a `2F` Frameless Glass Sky-Gallery Overlook Bridge.
+- **Sculptural West Main-Road Landmark Facade:** Flipped the aligned `4'-0"` East Ribbon/Harp Staircase (with modest proportioned `4'-6"×7'-6"` landing windows) and stacked 3-zone bathroom shaft to the East side — opening 100% of the West Main-Road facade to 3 stacked cantilevered curved concrete sunset balconies & rhythmic perforated terracotta brick jali arches.
+- **Complete Real-Family Program:** Dedicated `42 sf` GF Laundry & Utility Room (washer, dryer, tub + `2F` chute), 6 genuinely spacious bedrooms (`149–203 sf`), 6 accurate 3-zone bathrooms (`44–68 sf` each: glass walk-in shower + WC + vanity) + 2 guest powder rooms.
+- **White-Default Architectural CAD 2D Blueprints (`ft / m`) + Dual Photoreal & 3D Gallery:** 6 hyper-realistic architectural photographs alongside 8 exact CAD-locked 3D geometry plates, responsive dynamically across Phone (`390px`), Tablet (`768px`), Laptop (`1280px`) & Ultrawide (`1920px`).
+
+## Single Source of Truth Architecture
+```text
+spec/design_spec.json  ──►  engine/physics_engine.py  ──►  web/src/data/studio_data.json  ──►  White CAD 2D + Live 3D WebGL
+```

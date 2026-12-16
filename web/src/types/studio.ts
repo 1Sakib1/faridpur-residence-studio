@@ -23,8 +23,19 @@ export interface CadWindow {
   y: number;
   len: number;
   orient: 'H' | 'V';
-  kind: 'slider' | 'curtain' | 'louver';
+  kind: 'slider' | 'curtain' | 'louver' | 'casement';
   operable: boolean;
+}
+
+export interface MepLayout {
+  septic_tank: { x: number; y: number; w: number; h: number; capacity_l: number; chambers: number; label: string };
+  soak_pit: { cx: number; cy: number; r: number; depth_ft: number; label: string };
+  ugr: { x: number; y: number; w: number; h: number; capacity_l: number; label: string };
+  pump_alcove: { x: number; y: number; w: number; h: number; label: string };
+  inspection_chambers: { id: string; x: number; y: number }[];
+  separation_septic_ugr_ft: number;
+  separation_soak_ugr_ft: number;
+  status: 'PASS' | 'WARN';
 }
 
 export interface CurvedBalconyGeom {
@@ -86,12 +97,18 @@ export interface DesignState {
       x_west_ft: number;
       x_east_ft: number;
       x_spine_ft: number;
+      x_stair_west_ft?: number;
       x_stair_east_ft?: number;
       x_void_start_ft?: number;
+      y_void_end_ft?: number;
+      y_bed3_end_ft?: number;
+      y_bath3_end_ft?: number;
       y_master_end_ft?: number;
       walkway_x_ft?: number;
       walkway_w_ft?: number;
+      carport_west_inner_ft?: number;
       front_balcony_depth_ft?: number;
+      west_balcony_depth_ft?: number;
       width_ft: number;
       y_north_grid_a_ft: number;
       y_grid_b_ft: number;
@@ -103,8 +120,11 @@ export interface DesignState {
       pool_long_span_ft: number;
       pool_trans_span_max_ft: number;
       canyon_span_ft: number;
+      story_heights_ft?: { gf: number; f1: number; f2: number; roof_pavilion: number; oht_tower: number };
+      double_height_lounge_ft?: number;
     };
     columns: ColumnSpec[];
+    mep?: MepLayout;
     areas: {
       plot_sqft: number;
       gf_parking_sqft: number;
@@ -129,6 +149,9 @@ export interface DesignState {
         f1_front: CurvedBalconyGeom;
         f2_front: CurvedBalconyGeom;
         f3_front: CurvedBalconyGeom;
+        west_1f?: CurvedBalconyGeom;
+        west_2f?: CurvedBalconyGeom;
+        west_3f?: CurvedBalconyGeom;
         se_rear: CurvedBalconyGeom;
       };
       openings: Record<'gf' | 'f1' | 'f2' | 'roof', { doors: CadDoor[]; windows: CadWindow[] }>;
@@ -231,6 +254,7 @@ export interface DesignState {
       wicket_gate_ft: number;
       side_wall_gap_in: number;
       center_door_gap_in: number;
+      east_sedan_gap_in?: number;
       entry_throat_ft: number;
       turn_margin_ft: number;
       parking_layout: {

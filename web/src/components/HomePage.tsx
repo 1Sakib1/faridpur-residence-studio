@@ -36,76 +36,79 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const { solar, ventilation, structural, vehicles, boq } = state.physics;
   const atlas = data.research_atlas;
+  const mep = state.geometry.mep;
+  const heights = state.geometry.envelope.story_heights_ft ?? { gf: 11.0, f1: 12.0, f2: 11.5, roof_pavilion: 11.0, oht_tower: 9.5 };
+  const dblH = state.geometry.envelope.double_height_lounge_ft ?? 23.5;
   const p1Cost = usePiling ? boq.phase1_piled_lakh : boq.phase1_shallow_lakh;
   const totCost = usePiling ? boq.total_piled_lakh : boq.total_shallow_lakh;
   const frontD = state.geometry.envelope.front_balcony_depth_ft ?? 5.5;
 
-  const v10Autopsy = [
+  const v11Autopsy = [
     {
-      flaw: 'Basic Box 2D Plans — Missing Doors, Windows, Furniture & Metric Units',
-      fix: 'Rebuilt 2D Plans into true architectural CAD sheets with global Imperial (ft-in / sf) <-> Metric (m / m²) toggle, 10"/5" solid poché walls, 90° door swings, sliding glass window tracks, complete bedroom/kitchen/sanitary CAD blocks, exterior dimension chains, scale bar & printable white blueprint mode.',
-      proof: 'Pro CAD + ft/m',
+      flaw: 'RHD Family Sedan Driver Door Blocked by Wooden Slat Wall & Tight SUV Side Wall',
+      fix: 'Removed the blocking wooden slat screen along the carport completely! Corolla Cross gets 28.0" clear West RHD driver swing, 32.0" Center gap, and Family Sedan opens completely unobstructed over 64.0" open flush East granite promenade — ALL 4 doors of BOTH cars clear nose-in or reversed!',
+      proof: `28" / ${fmtGapIn(vehicles.center_door_gap_in, unit)} / 64"`,
     },
     {
-      flaw: 'Wrong Faridpur Wind & Weather Mathematics (56.1 m/s vs Real BNBC 63.1 m/s)',
-      fix: 'Verified BNBC 2020 Table 6.2.8 Faridpur basic wind speed = 63.1 m/s (227.2 km/h -> 1.62 kPa roof velocity pressure, +21% corrected!) and replaced ventilation estimates with ASHRAE Ch. 24 Power-Law boundary layer (3.6 m/s @ 10m SSE 170° -> 2.15 m/s @ 7.5m) + directional cosine projection (cos 10° S vs cos 80° E) over actual CAD openable window areas.',
-      proof: `63.1 m/s · ${ventilation.ach_total} ACH`,
+      flaw: 'Missing Real Faridpur Sanitation (Septic Tank, Soak Pit, UGR & Inspection Chambers)',
+      fix: 'Engineered full BNBC sub-plinth sanitation: 6,880 L 3-Chamber RCC Septic Tank under NW Carport, 5\'-0" Ø Brick-Honeycomb Soak Pit under NW Front Apron, 10,160 L Potable UGR under East bay (>12\' safe separation), Inspection Chambers (IC-1..3) & under-stair hydro-pump alcove.',
+      proof: `6.9kL Septic · 10.2kL UGR`,
     },
     {
-      flaw: 'Unnecessary Extra Pillars Inflating Foundation & Structure Cost',
-      fix: 'Audited the 13-column grid and eliminated 2 redundant Grid B pillars (16\'-7" A->C span carried economically by 12"×20" perimeter beams) + optimized columns to 10"×15" / 12"×15" (55% BNBC Zone 2 seismic util) — cutting ~৳3.0–3.4L on Shallow Mat & ~৳5.2L on Bored Piles (Strict BNBC Phase 1 = ৳48.8L, under ৳50L!).',
-      proof: `11 Cols · ৳${p1Cost}L P1`,
+      flaw: 'Low 10\'-6" Ceilings & Tiny Impractical 4\'-7" Open-Lounge Slit',
+      fix: 'Raised every single floor ceiling (11\'-0" GF, 12\'-0" GRAND 1F, 11\'-6" 2F, 11\'-0" 3F) and expanded the open-ceiling lounge into a genuinely practical 102 sf (9\'-8" × 10\'-6") × 23\'-6" soaring double-height living atrium with a wrap-around 2F frameless Glass Sky-Gallery!',
+      proof: `12' 1F · 23.5' Atrium`,
     },
     {
-      flaw: 'Open-Ceiling Lounge Was Missing — Needed Smart Zero-Waste Solution',
-      fix: 'Engineered a compact 52 sf (4.8 m²) 21\'-0" double-height chandelier light-slot right above the 1F TV Lounge heart merged with the 57 sf aligned 4\' Ribbon Stairwell (= 109 sf soaring open volume + thermal stack chimney + 2F Glass Sky-Bridge) while keeping ALL 6 bedrooms spacious (171–238 sf) + 6 real bathrooms!',
-      proof: '109 sf 21\' Atrium',
+      flaw: 'Unappealing West Facade (Oversized 30\' Stair Window & Toilet Stack Facing Main Road)',
+      fix: 'Flipped the aligned 4\' Ribbon Staircase (now with modest proportioned 4\'-6"×7\'-6" landing windows) and stacked 3-zone bathroom shaft to the East side — liberating 100% of the West Main-Road facade for 3 cantilevered sculptural curved concrete sunset balconies & terracotta jali arches to amaze passersby!',
+      proof: 'West Landmark Facade',
     },
     {
-      flaw: 'Front Curved Balconies Needed True Half-Moon Sculpted Curves Locked 2D↔3D',
-      fix: 'Generated exact 36-point smooth cubic-Bezier crescent balcony contours in physics_engine.py (sweeping East-crescent bowls on 1F & 2F, opposite West-crescent on 3F — matching your reference photo!) consumed identically by BOTH 2D CAD and 3D WebGL.',
-      proof: `${fmtLen(frontD, unit)} Curved`,
+      flaw: 'Missing Laundry Room, Inaccurate Bathrooms, Dark-Default CAD & Missing Photoreal Gallery',
+      fix: 'Added dedicated 42 sf GF Laundry & Utility Room (washer, dryer, tub + 2F laundry chute), rebuilt all 6 bathrooms as true 3-zone suites (44–68 sf: glass walk-in shower + WC + vanity) + 2 guest powder rooms, set White Architectural Blueprint as default CAD mode, made layout dynamic across all screen widths, and restored 6 hyper-realistic architectural photos!',
+      proof: 'Laundry · White CAD · 6 Photos',
     },
   ];
 
   const floorWalkthrough = [
     {
-      level: `Ground Floor · +${fmtLen(3.0, unit)} Flood Plinth`,
-      title: `Uncongested ${fmtArea(246, unit)} Foyer · Honest ${fmtLen(vehicles.clear_garage_width_ft, unit)} Carport · Bed 1 Suite`,
+      level: `Ground Floor · +${fmtLen(3.0, unit)} Plinth · ${fmtLen(heights.gf, unit)} Ceiling`,
+      title: 'Unobstructed RHD Carport · Septic/Soak/UGR · Dedicated Laundry · Bed 1',
       bullets: [
-        `Cost-optimized 11-column frame eliminates the mid-walkway Grid B pillar, pairing an honest ${fmtLen(vehicles.clear_garage_width_ft, unit)} 2-car carport (${fmtGapIn(vehicles.center_door_gap_in, unit)} verified door gap) with a dedicated ${fmtLen(3.83, unit)} East stepping-stone promenade behind vertical teak slats`,
-        `Straight double-leaf glass portal opens directly into the ${fmtArea(246, unit)} Grand Reception Foyer facing the aligned 18-riser Ribbon/Harp staircase`,
-        `Step-free Parents Bed 1 (${fmtArea(171, unit)} bed + ${fmtArea(50, unit)} walk-in wardrobe + ${fmtArea(46, unit)} Ensuite Bath 1 + ${fmtArea(85, unit)} curved SE garden veranda)`,
+        `ZERO wooden slat obstruction: Corolla Cross (${fmtGapIn(vehicles.side_wall_gap_in, unit)} West RHD driver gap) + Family Sedan (${fmtGapIn(vehicles.center_door_gap_in, unit)} Center gap & ${fmtGapIn(vehicles.east_sedan_gap_in ?? 64, unit)} open East promenade swing)`,
+        `Complete sub-plinth sanitation: 6,880 L 3-Chamber Septic Tank + 5'-0" Ø Soak Pit (NW) cleanly separated by ${fmtLen(mep?.separation_soak_ugr_ft ?? 14.8, unit, true)} from the 10,160 L Potable UGR (East)`,
+        `Grand Reception Foyer + Dedicated 42 sf GF Laundry & Ironing Room (washer, dryer, tub) + Guest Powder + Step-Free Parents Bed 1 (${fmtArea(152, unit)}) w/ accurate 3-zone Bath 1 (${fmtArea(48, unit)})`,
       ],
       accent: 'border-orange-500/40',
     },
     {
-      level: `First Floor · +${fmtLen(13.5, unit)} Social Heart`,
-      title: `${fmtLen(frontD, unit)} Curved Crescent Front Terrace · ${fmtArea(600, unit)} Open TV/Dining/Kitchen · Bed 2`,
+      level: `First Floor · +${fmtLen(14.0, unit)} Elev · ${fmtLen(heights.f1, unit)} GRAND Ceiling`,
+      title: `${dblH}' Double-Height Living Heart · West Road Balcony · 11' Show Kitchen · Bed 2`,
       bullets: [
-        `Smooth cubic-Bezier ${fmtLen(frontD, unit)} curved concrete front balcony bowl hugging the 60-course terracotta brick wave with warm Burma-teak soffit, frameless bronze-glass rail & outdoor seating`,
-        `${fmtArea(354, unit)} Formal Living & 75" TV Lounge soaring 21'-0" upward at the chandelier atrium heart into ${fmtArea(246, unit)} Open Dining & 11' Waterfall Show Kitchen`,
-        `Private South Family Suite (Bed 2: ${fmtArea(171, unit)} + ${fmtArea(50, unit)} dressing + ${fmtArea(46, unit)} Bath 2) opening onto the curved SE Monsoon Balcony`,
+        `Palace-like ${fmtLen(heights.f1, unit)} main-floor ceiling expanding into a genuine ${fmtArea(102, unit)} × ${dblH}' soaring double-height TV living atrium beneath a 5-globe brass chandelier`,
+        `Continuous ${fmtArea(553, unit)} Living, Dining & 11' Waterfall Show Kitchen opening onto BOTH the ${fmtLen(frontD, unit)} curved front crescent terrace AND the NEW cantilevered West Main-Road curved sunset balcony!`,
+        `Guest Powder + Quiet South-West Family Suite Bed 2 (${fmtArea(152, unit)}) w/ vertically stacked 3-zone Ensuite Bath 2 (${fmtArea(48, unit)}) & Walk-in Wardrobe`,
       ],
       accent: 'border-amber-500/40',
     },
     {
-      level: `Second Floor · +${fmtLen(24.0, unit)} Zero-Waste Open Atrium & 3 Suites`,
-      title: '21\'-0" Open-Lounge Atrium & Sky-Bridge · Bed 3 Master · Bed 4 · Bed 5 (3 Baths)',
+      level: `Second Floor · +${fmtLen(26.0, unit)} Elev · ${fmtLen(heights.f2, unit)} Ceiling`,
+      title: `Practical ${fmtArea(102, unit)} Open Atrium + Glass Bridge · Beds 3, 4 & 5 · 3 Accurate Baths`,
       bullets: [
-        `Smart ${fmtArea(52, unit)} open-to-below chandelier light-slot merges seamlessly with the ${fmtArea(57, unit)} 4' Ribbon Stairwell (= ${fmtArea(109, unit)} continuous double-height drama + thermal stack relief) bordered by a frameless Glass Sky-Bridge`,
-        `Bed 3 Front Master (${fmtArea(172, unit)} King room + ${fmtArea(38, unit)} dressing + ${fmtArea(46, unit)} double-vanity Spa Bath 3) opening to the sweeping 2F curved crescent front balcony`,
-        `Bed 4 East Breeze Suite (${fmtArea(194, unit)} pure rectangle + ${fmtArea(46, unit)} Bath 4) & Bed 5 South Monsoon Suite (${fmtArea(171, unit)} + ${fmtArea(50, unit)} Ensuite Bath 5)`,
+        `Practical ${fmtArea(102, unit)} (${fmtLen(9.67, unit)} × ${fmtLen(10.5, unit)}) open-to-below atrium bordered by a sleek frameless Glass Sky-Gallery Overlook Bridge straight off the aligned East Ribbon Staircase`,
+        `Bed 3 West Main-Road Master (${fmtArea(149, unit)} + ${fmtArea(44, unit)} 3-zone Bath 3 + curved front & West balconies) + 2F Linen & Laundry Chute aligned straight above GF Laundry!`,
+        `Bed 4 West Main-Road Suite (${fmtArea(158, unit)} w/ curved West balcony + dedicated ${fmtArea(48, unit)} 3-zone Bath 4) & Bed 5 SW Monsoon Suite (${fmtArea(152, unit)} + ${fmtArea(48, unit)} Ensuite Bath 5)`,
       ],
       accent: 'border-emerald-500/40',
     },
     {
-      level: `3F / Sky Resort · +${fmtLen(34.5, unit)} & Optimal 20°S Solar`,
-      title: `Bed 6 Sky Penthouse Master · ${fmtArea(246, unit)} Pool Lounge · Glass Pool & 63.1 m/s Solar-Wing`,
+      level: `3F / Sky Resort · +${fmtLen(37.5, unit)} Elev · ${fmtLen(heights.roof_pavilion, unit)} Ceiling`,
+      title: `Bed 6 Sky Penthouse (${fmtArea(203, unit)}) · Sky Pool Lounge · Glass Pool & 20°S Solar`,
       bullets: [
-        `Bed 6 Grand Sky Penthouse (${fmtArea(238, unit)} bed + ${fmtArea(64, unit)} dressing + ${fmtArea(52, unit)} Spa Bath 6) opening onto the opposite West-sweeping ${fmtLen(frontD, unit)} Sunset Terrace`,
-        `${fmtArea(246, unit)} Sky Pool Lounge & Wet Bar stepping straight onto the 6-col glass-edge infinity pool (${structural.pool_deflection_ratio} crack-proof stiffness)`,
-        `Optimal 20° True-South Mono-Plane Solar-Wing (${solar.annual_pv_kwh.toLocaleString()} kWh/yr · ৳${solar.annual_savings_bdt.toLocaleString()}/yr) bolted for BNBC 63.1 m/s (1.62 kPa) cyclonic wind with 4,500L OHT tucked cleanly underneath (0% shade)`,
+        `Bed 6 Grand Sky Penthouse (${fmtArea(203, unit)} bed + ${fmtArea(60, unit)} Walk-In + ${fmtArea(68, unit)} Double-Vanity Luxury Spa Bath 6) opening onto the 3F opposite-curved front & West Sky Sunset Terrace`,
+        `Covered Sky Pool Lounge & Wet Bar + Pool Changing/Shower stepping onto the 14'-6" × 8'-0" glass-edge infinity pool (${structural.pool_deflection_ratio} 6-col bay, acrylic West & South horizon edges!)`,
+        `Optimal 20° True-South Mono-Plane Solar-Wing (${solar.annual_pv_kwh.toLocaleString()} kWh/yr · BNBC 63.1 m/s cyclone-anchored) hiding the 4,500L OHT cleanly underneath with 0% shade`,
       ],
       accent: 'border-sky-500/40',
     },
@@ -113,36 +116,36 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="space-y-5 sm:space-y-6">
-      {/* FULL-BLEED v10.0 GOLDEN-HOUR HERO */}
+      {/* FULL-BLEED v11.0 PHOTOREALISTIC ARCHITECTURAL HERO */}
       <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0c121c] shadow-2xl">
         <div className="grid lg:grid-cols-12">
-          <div className="relative min-w-0 min-h-[240px] sm:min-h-[380px] lg:col-span-7 lg:min-h-[540px] overflow-hidden bg-slate-950">
+          <div className="relative min-w-0 min-h-[250px] sm:min-h-[380px] lg:col-span-7 lg:min-h-[540px] overflow-hidden bg-slate-950">
             <img
-              src="./photos/v10_01_hero_wave.png"
-              alt="The Monsoon Wave Residence v10.0 Golden Hour Architecture"
+              src="./photos/v11_photo_01_front_hero.jpg"
+              alt="The Monsoon Wave Residence v11.0 Hyper-Realistic Architectural Exterior"
               className="h-full w-full object-cover object-center transition duration-700 hover:scale-[1.02]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c121c] via-transparent to-[#0c121c]/20 lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#0c121c]" />
             <div className="absolute left-3 top-3 sm:left-4 sm:top-4 flex flex-wrap gap-1.5 sm:gap-2">
-              <span className="rounded-lg bg-orange-500 px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[10px] sm:text-[11px] font-extrabold text-slate-950 shadow">
-                v10.0 · 11-COL + PRO CAD + METRIC
+              <span className="rounded-lg bg-amber-500 px-2.5 py-1 font-mono text-[10px] sm:text-[11px] font-extrabold text-slate-950 shadow">
+                v11.0 · COMPLETE RE-ARCHITECTURE
               </span>
-              <span className="rounded-lg border border-white/15 bg-slate-950/80 px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[10px] sm:text-[11px] font-semibold text-amber-300 backdrop-blur-md">
-                BNBC 63.1 m/s Wind · 20°S Solar
+              <span className="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] sm:text-[11px] font-semibold text-amber-300 backdrop-blur-md">
+                Photoreal + White CAD + Full MEP
               </span>
             </div>
             <div className="hidden sm:flex absolute bottom-4 left-4 flex-wrap gap-2">
               <button
                 onClick={() => onNavigate('plans')}
-                className="flex items-center gap-1.5 rounded-xl border border-cyan-400/60 bg-slate-950/90 px-3.5 py-2 text-xs font-bold text-cyan-300 backdrop-blur-md hover:bg-cyan-500 hover:text-slate-950 transition"
+                className="flex items-center gap-1.5 rounded-xl border border-white/40 bg-white/95 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-lg hover:bg-amber-400 transition"
               >
-                <LayoutGrid className="h-4 w-4" /> Open Pro CAD 2D (ft / m)
+                <LayoutGrid className="h-4 w-4" /> Open White Pro CAD (Septic + RHD)
               </button>
               <button
-                onClick={() => onNavigate('3d', 'stairs')}
-                className="flex items-center gap-1.5 rounded-xl border border-emerald-400/50 bg-slate-950/90 px-3.5 py-2 text-xs font-bold text-emerald-300 backdrop-blur-md hover:bg-emerald-500 hover:text-slate-950 transition"
+                onClick={() => onNavigate('gallery')}
+                className="flex items-center gap-1.5 rounded-xl border border-amber-400/60 bg-slate-950/90 px-3.5 py-2 text-xs font-bold text-amber-300 backdrop-blur-md hover:bg-amber-500 hover:text-slate-950 transition"
               >
-                <Eye className="h-4 w-4" /> Inspect 21&apos; Atrium &amp; Ribbon Stairs
+                <Eye className="h-4 w-4" /> 6 Photoreal Views + 8 3D Plates
               </button>
             </div>
           </div>
@@ -157,21 +160,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                 The Monsoon Wave Residence
               </h2>
               <p className="mt-1 text-xs sm:text-sm font-medium text-amber-200/90">
-                Pro Architectural CAD (ft/m) · Curved Front Balconies · Zero-Waste 21&apos; Open Lounge · 11-Col Cost Frame
+                Raised 11&apos;–12&apos; Ceilings · 23.5&apos; Open Lounge · West Road Balconies · Full Septic/UGR MEP
               </p>
               <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                Engineered in <strong className="text-white">v10.0</strong> with 100% 2D–3D mathematical parity: <strong className="text-emerald-300">smooth Bezier curved front balconies</strong> matching your reference photo, a smart <strong className="text-amber-300">zero-waste 21&apos;-0&quot; double-height open-lounge chandelier atrium</strong> (keeping all 6 bedrooms spacious!), an economical <strong className="text-sky-300">11-column seismic frame</strong> (-2 redundant pillars!), verified <strong className="text-cyan-300">BNBC 63.1 m/s Faridpur wind physics</strong>, and full architectural <strong className="text-white">CAD 2D plans with live Metric/Imperial toggle</strong>.
+                Completely re-engineered from the ground up in <strong className="text-white">v11.0</strong>: real <strong className="text-amber-300">6,880 L Septic Tank, Soak Pit &amp; 10,160 L UGR</strong>, unobstructed <strong className="text-emerald-300">RHD 2-car door clearance</strong> (removed blocking wooden slats!), <strong className="text-sky-300">practical 102 sf × 23&apos;-6&quot; double-height living atrium</strong>, <strong className="text-orange-300">West Main-Road sculptural curved balconies</strong> facing passersby, dedicated <strong className="text-violet-300">GF Laundry</strong>, 6 accurate 3-zone baths, <strong className="text-white">White-default CAD blueprints</strong>, and <strong className="text-amber-200">6 hyper-realistic architectural photos</strong>.
               </p>
 
               <div className="mt-3.5 flex flex-wrap gap-1.5 font-mono text-[10px]">
                 {[
-                  'Pro CAD 2D (Doors, Windows & m/ft)',
-                  '11-Col Economical Frame (-2 Cols)',
-                  'Zero-Waste 21\' Open-Lounge Atrium',
-                  `Smooth ${fmtLen(frontD, unit)} Curved Front Bowls`,
-                  `BNBC 63.1 m/s Wind · ${ventilation.ach_total} ACH`,
-                  `Honest ${fmtGapIn(vehicles.center_door_gap_in, unit)} Car Gap`,
-                  '20°S Solar (9,826 kWh)',
+                  '6,880L Septic + Soak + 10.2kL UGR',
+                  'RHD Carport (0 Slats · 28"/32"/64")',
+                  '11\'/12\'/11.5\'/11\' Raised Ceilings',
+                  '102 sf × 23.5\' Practical Atrium',
+                  'West Main-Road Curved Balconies',
+                  'GF Laundry + 6 Accurate 3-Zone Baths',
+                  'White CAD (ft/m) + 6 Photoreal Views',
                 ].map((tag) => (
                   <span key={tag} className="rounded-md border border-slate-700/80 bg-slate-900/90 px-2 py-1 text-slate-200">
                     {tag}
@@ -187,30 +190,30 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2.5 sm:py-3 text-xs font-extrabold text-slate-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 transition"
                 >
                   <LayoutGrid className="h-4 w-4" />
-                  Pro CAD 2D (ft/m)
+                  White CAD Plans
                 </button>
                 <button
-                  onClick={() => onNavigate('3d', 'hero')}
+                  onClick={() => onNavigate('gallery')}
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/50 bg-emerald-500/10 px-3 py-2.5 sm:py-3 text-xs font-bold text-emerald-200 hover:bg-emerald-500/20 transition"
                 >
-                  <Box className="h-4 w-4" />
-                  Live 3D Studio
+                  <ImageIcon className="h-4 w-4" />
+                  Photoreal Gallery
                 </button>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <button
-                  onClick={() => onNavigate('science')}
+                  onClick={() => onNavigate('3d', 'west')}
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-semibold text-slate-200 hover:border-amber-400 hover:text-amber-200 transition"
                 >
-                  <Wind className="h-3.5 w-3.5 text-cyan-400" />
-                  Wind &amp; Cost Audit
+                  <Box className="h-3.5 w-3.5 text-amber-400" />
+                  3D West Facade
                 </button>
                 <button
-                  onClick={() => onNavigate('gallery')}
-                  className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-semibold text-slate-200 hover:border-amber-400 hover:text-amber-200 transition"
+                  onClick={() => onNavigate('science')}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-semibold text-slate-200 hover:border-cyan-400 hover:text-cyan-200 transition"
                 >
-                  <ImageIcon className="h-3.5 w-3.5 text-amber-400" />
-                  All 8 Visual Plates
+                  <Wind className="h-3.5 w-3.5 text-cyan-400" />
+                  Physics &amp; BOQ
                 </button>
               </div>
             </div>
@@ -218,17 +221,17 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* LIVE CALCULATED ENGINEERING SCOREBOARD (RESPONDS TO ft/m TOGGLE!) */}
-      <section className="grid grid-cols-2 gap-2.5 sm:gap-3 sm:grid-cols-4 lg:grid-cols-8">
+      {/* LIVE CALCULATED ENGINEERING SCOREBOARD (DYNAMIC FLUID GRID!) */}
+      <section className="grid grid-cols-2 gap-2.5 sm:gap-3 sm:grid-cols-4 xl:grid-cols-8">
         {[
-          { lbl: 'Enclosed Area', val: fmtArea(state.geometry.areas.total_enclosed_sqft, unit), sub: `+${fmtArea(state.geometry.areas.total_balcony_sqft, unit)} terraces`, tone: 'text-emerald-400' },
-          { lbl: 'Curved Front', val: fmtLen(frontD, unit), sub: 'Identical 2D ↔ 3D', tone: 'text-amber-300' },
-          { lbl: '21\' Open Atrium', val: fmtArea(109, unit), sub: '52 sf slot + 57 sf stair', tone: 'text-sky-300' },
-          { lbl: 'Cost Columns', val: `${structural.column_count} Cols`, sub: `${Math.round(structural.column_utilization * 100)}% Zone 2 util`, tone: 'text-rose-300' },
-          { lbl: 'BNBC Wind / ACH', val: '63.1 m/s', sub: `1.62 kPa · ${ventilation.ach_total} ACH`, tone: 'text-cyan-300' },
-          { lbl: 'Optimal 20°S PV', val: `${solar.annual_pv_kwh.toLocaleString()}`, sub: 'kWh/yr · 0% shade', tone: 'text-orange-400' },
-          { lbl: 'Honest Car Gap', val: fmtGapIn(vehicles.center_door_gap_in, unit), sub: `${vehicles.status} · 0 overlap`, tone: 'text-emerald-400' },
-          { lbl: 'Phase 1 Est.', val: `৳${p1Cost}L`, sub: `Total ৳${totCost}L`, tone: 'text-white' },
+          { lbl: 'Raised Ceilings', val: '11\'–12\'', sub: `${dblH}' double-height lounge`, tone: 'text-amber-300' },
+          { lbl: 'Open Atrium', val: fmtArea(102, unit), sub: 'Practical 9.7\'×10.5\' void', tone: 'text-sky-300' },
+          { lbl: 'Sub-Plinth MEP', val: '6.9kL / 10.2kL', sub: 'Septic + Soak + UGR', tone: 'text-cyan-300' },
+          { lbl: 'RHD Car Doors', val: `${fmtGapIn(vehicles.center_door_gap_in, unit)}`, sub: `28" W · 64" open E`, tone: 'text-emerald-400' },
+          { lbl: 'West Heat Cut', val: `-${solar.west_heat_reduction_pct}%`, sub: 'Curved West Jali Balcs', tone: 'text-orange-400' },
+          { lbl: 'Cost Columns', val: `${structural.column_count} Cols`, sub: `Pool ${structural.pool_deflection_ratio}`, tone: 'text-rose-300' },
+          { lbl: 'BNBC Wind / ACH', val: '63.1 m/s', sub: `1.62 kPa · ${ventilation.ach_total} ACH`, tone: 'text-emerald-300' },
+          { lbl: 'Phase 1 Est.', val: `৳${p1Cost}L`, sub: `Incl. MEP · Tot ৳${totCost}L`, tone: 'text-white' },
         ].map((kpi) => (
           <div key={kpi.lbl} className="rounded-xl sm:rounded-2xl border border-slate-800 bg-[#0d131d] p-3 sm:p-3.5">
             <div className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400">{kpi.lbl}</div>
@@ -238,28 +241,79 @@ export const HomePage: React.FC<HomePageProps> = ({
         ))}
       </section>
 
-      {/* TRANSPARENT ENGINEERING AUTOPSY: EVERY v9.0 FLAW FIXED IN v10.0 */}
+      {/* 4-CARD PHOTOREALISTIC ARCHITECTURAL SHOWCASE STRIP */}
+      <section className="rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="flex items-center gap-2 text-sm sm:text-base font-bold text-white">
+              <Sparkles className="h-4 w-4 text-amber-400 shrink-0" />
+              Hyper-Realistic v11.0 Architectural Photography (Matched 1:1 to Plans &amp; 3D)
+            </h3>
+            <p className="text-xs text-slate-400">
+              Explore all 6 photorealistic renders alongside 8 exact CAD-locked 3D geometry plates in the upgraded Dual Visual Gallery.
+            </p>
+          </div>
+          <button
+            onClick={() => onNavigate('gallery')}
+            className="flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/20"
+          >
+            Open All 14 Visual Plates <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            { img: './photos/v11_photo_02_west_mainroad.jpg', badge: 'WEST ROAD LANDMARK', title: 'Sculptural West Main-Road Facade', cap: 'Curved concrete balconies + terracotta jali arches' },
+            { img: './photos/v11_photo_03_double_height_lounge.jpg', badge: '23.5\' OPEN LOUNGE', title: '102 sf Double-Height Living & Sky-Bridge', cap: '12\' 1F + 11.5\' 2F chandelier atrium & kitchen' },
+            { img: './photos/v11_photo_04_carport_entry_mep.jpg', badge: 'RHD 0-SLAT CARPORT', title: 'Unobstructed 2-Car Arrival & Promenade', cap: 'All 4 RHD doors clear + Septic/UGR hatches' },
+            { img: './photos/v11_photo_06_rooftop_pool_solar.jpg', badge: 'ROOFTOP SKY RESORT', title: 'Glass Infinity Pool & 20°S Solar-Wing', cap: '9,826 kWh/yr solar + concealed 4,500L OHT' },
+          ].map((card) => (
+            <div
+              key={card.title}
+              onClick={() => onNavigate('gallery')}
+              className="group cursor-pointer overflow-hidden rounded-xl border border-slate-800 bg-slate-950 transition hover:border-amber-500/60"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                <img
+                  src={card.img}
+                  alt={card.title}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <span className="absolute left-2 top-2 rounded bg-amber-500 px-1.5 py-0.5 font-mono text-[9px] font-extrabold text-slate-950 shadow">
+                  {card.badge}
+                </span>
+              </div>
+              <div className="p-3">
+                <div className="text-xs font-bold text-white group-hover:text-amber-300 transition">{card.title}</div>
+                <div className="mt-0.5 text-[11px] text-slate-400">{card.cap}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* TRANSPARENT ENGINEERING AUTOPSY: EVERY v10.0 FLAW FIXED IN v11.0 */}
       <section className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/15 to-[#0d131d] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="flex items-center gap-2 text-sm sm:text-base font-bold text-white">
               <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-              Transparent Engineering Autopsy: Every Flaw Audited &amp; Solved in v10.0
+              Complete v11.0 Engineering Autopsy: Every Missing Real-World Detail Fixed
             </h3>
             <p className="mt-0.5 text-xs text-slate-400">
-              Every upgrade backed by BNBC 2020 Table 6.2.8, ASHRAE Ch. 24 aerodynamics, cost optimization &amp; true 2D–3D coordinate parity.
+              Every single structural, ergonomic, sanitation, ceiling height &amp; facade critique audited and resolved mathematically.
             </p>
           </div>
           <button
             onClick={() => onNavigate('plans')}
             className="flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-bold text-cyan-300 hover:bg-cyan-500/25"
           >
-            Inspect Pro CAD 2D Plans <ArrowRight className="h-3.5 w-3.5" />
+            Inspect White CAD Plans <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
         <div className="mt-4 space-y-2.5 md:hidden">
-          {v10Autopsy.map((row) => (
+          {v11Autopsy.map((row) => (
             <div key={row.flaw} className="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="text-xs font-bold text-rose-300">{row.flaw}</div>
@@ -274,13 +328,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           <table className="w-full min-w-[680px] text-left text-xs">
             <thead>
               <tr className="border-b border-slate-800 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                <th className="py-2 pr-3">v9.0 Flaw Identified</th>
-                <th className="py-2 px-3 text-emerald-300">v10.0 Reasoned Engineering Solution</th>
-                <th className="py-2 pl-3 text-right">Verified Result</th>
+                <th className="py-2 pr-3">v10.0 Flaw Identified</th>
+                <th className="py-2 px-3 text-emerald-300">v11.0 Reasoned Engineering Solution</th>
+                <th className="py-2 pl-3 text-right">Verified Spec</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/70">
-              {v10Autopsy.map((row) => (
+              {v11Autopsy.map((row) => (
                 <tr key={row.flaw}>
                   <td className="py-2.5 pr-3 font-semibold text-rose-200">{row.flaw}</td>
                   <td className="py-2.5 px-3 text-slate-200">{row.fix}</td>
@@ -292,71 +346,20 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 4-CARD SHOWSTOPPER VISUAL PREVIEW STRIP */}
+      {/* REORGANIZED 4-STORY LIVING PROGRAM */}
       <section className="rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="flex items-center gap-2 text-sm sm:text-base font-bold text-white">
-              <Sparkles className="h-4 w-4 text-amber-400 shrink-0" />
-              Exact-Plan v10.0 Architectural Plates (8 Plan-Locked Views)
-            </h3>
+            <h3 className="text-sm sm:text-base font-bold text-white">Re-Architected 4-Level Program (Raised Ceilings · Laundry · 6 Beds &amp; 3-Zone Baths)</h3>
             <p className="text-xs text-slate-400">
-              Smooth half-moon curved front balconies matching your photo, zero-waste 21&apos; open lounge atrium, 11-column cost frame &amp; optimal 20°S solar roof.
-            </p>
-          </div>
-          <button
-            onClick={() => onNavigate('gallery')}
-            className="flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/20"
-          >
-            Open All 8 Plates <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
-
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { img: './photos/v10_02_front_wave_gate.png', badge: 'CURVED FRONT BOWLS', title: 'Smooth Crescent Curved Front Balconies', cap: '44-seg Bezier concrete bowls + brick wave' },
-            { img: './photos/v10_03_gf_foyer_living.png', badge: '21\' OPEN ATRIUM', title: 'GF Foyer, 1F TV Salon & 21\' Chandelier Void', cap: 'Smart 52 sf void + 600 sf unbroken living' },
-            { img: './photos/v10_05_dollhouse_2f.png', badge: '2F SKY-BRIDGE', title: '2F Dollhouse · Atrium Slot & 3 Real Suites', cap: 'Glass Sky-Bridge + Bed 3, Bed 4, Bed 5' },
-            { img: './photos/v10_07_optimal_solar_pool.png', badge: '63.1 m/s SOLAR', title: 'Optimal 20°S Solar-Wing & Glass Pool', cap: '9,826 kWh/yr · 1.62 kPa wind-anchored' },
-          ].map((card) => (
-            <div
-              key={card.title}
-              onClick={() => onNavigate('gallery')}
-              className="group cursor-pointer overflow-hidden rounded-xl border border-slate-800 bg-slate-950 transition hover:border-amber-500/60"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
-                <img
-                  src={card.img}
-                  alt={card.title}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-                <span className="absolute left-2 top-2 rounded bg-slate-950/85 border border-amber-400/50 px-1.5 py-0.5 font-mono text-[9px] font-extrabold text-amber-300">
-                  {card.badge}
-                </span>
-              </div>
-              <div className="p-3">
-                <div className="text-xs font-bold text-white group-hover:text-amber-300 transition">{card.title}</div>
-                <div className="mt-0.5 text-[11px] text-slate-400">{card.cap}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 4-STORY LIVING PROGRAM */}
-      <section className="rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 className="text-sm sm:text-base font-bold text-white">4-Level Zero-Waste Program (11 Columns · 21&apos; Open Lounge · 6 Suites &amp; Baths)</h3>
-            <p className="text-xs text-slate-400">
-              Toggle <code className="text-cyan-300">ft | m</code> in the top bar anytime to view every single dimension and room area in Metric or Imperial.
+              Toggle <code className="text-cyan-300">ft | m</code> in the top bar anytime to convert every room, setback, and door clearance between Imperial and Metric.
             </p>
           </div>
           <button
             onClick={() => onNavigate('plans')}
             className="flex items-center gap-1 text-xs font-bold text-emerald-400 hover:text-emerald-300"
           >
-            Open Pro CAD 2D Sheets <ArrowRight className="h-3.5 w-3.5" />
+            Open White CAD Sheets <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
@@ -383,7 +386,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="min-w-0 lg:col-span-7 rounded-2xl border border-emerald-500/25 bg-emerald-950/12 p-4 sm:p-5">
           <div className="flex items-center gap-2 text-sm font-bold text-emerald-300">
             <ShieldCheck className="h-4 w-4" />
-            Core Architectural &amp; Physics Breakthroughs in v10.0
+            Core Architectural &amp; Physics Breakthroughs in v11.0
           </div>
           <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-200">
             {morphology.strengths.map((s, idx) => (
@@ -416,7 +419,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => onNavigate('science')}
               className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400 transition"
             >
-              <Droplets className="h-3.5 w-3.5 text-sky-400" /> Wind, Solar &amp; BOQ
+              <Droplets className="h-3.5 w-3.5 text-sky-400" /> MEP, Wind &amp; BOQ
             </button>
             <button
               onClick={() => onNavigate('3d', 'mainroad')}

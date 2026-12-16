@@ -74,7 +74,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm sm:text-base font-bold text-white">
-              Setback Baseline Comparison · The Monsoon Wave Residence (v10.0: 11-Col Pourashava vs. Strict BNBC 2020)
+              Setback Baseline Comparison · The Monsoon Wave Residence (v11.0: Raised 11&apos;–12&apos;, Full MEP &amp; 11-Col Frame)
             </h2>
             <p className="text-xs text-slate-400">
               Click any row to load that exact calculated model into the 3D &amp; 2D Studio. All values computed live by{' '}
