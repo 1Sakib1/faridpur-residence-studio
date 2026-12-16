@@ -23,7 +23,15 @@ const ROOM_STYLE: Record<RoomRect['kind'], { fill: string; stroke: string; text:
 };
 
 export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
-  const [view, setView] = useState<PlanView>('gf');
+  const [view, setView] = useState<PlanView>(() => {
+    try {
+      const p = new URLSearchParams(window.location.search).get('floor') as PlanView | null;
+      if (p && (['gf', 'f1', 'f2', 'roof', 'section'] as const).includes(p)) return p;
+    } catch {
+      // ignore
+    }
+    return 'gf';
+  });
   const [showSweptPath, setShowSweptPath] = useState<boolean>(true);
   const [hoveredCol, setHoveredCol] = useState<ColumnSpec | null>(null);
 
@@ -48,9 +56,9 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                ['gf', 'Ground · 2-Car & Bed 1 (213 sf)'],
-                ['f1', '1F · 660 sf Great Room & Bed 2'],
-                ['f2', '2F · 292 sf Master & 2 Suites'],
+                ['gf', 'Ground · Carport, Garden & Bed 1'],
+                ['f1', '1F · 560 sf Great Room & Bed 2'],
+                ['f2', '2F · Master, Gallery & Beds 4–5'],
                 ['roof', 'Roof · Pool, 4,500L OHT & Bed 6'],
                 ['section', 'Longitudinal Section'],
               ] as [PlanView, string][]
@@ -145,11 +153,12 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
               {activeRooms.map((r) => {
                 const st = ROOM_STYLE[r.kind];
                 const isParking = r.kind === 'parking';
-                const isNarrowEast = r.w <= 3.0;
-                const isSpineBox = r.w > 3.0 && r.w < 7.0;
+                const isNarrowStrip = r.w <= 3.7;
+                const isStair = r.id.includes('stair');
+                const isSpineBox = !isNarrowStrip && r.w < 7.5;
                 const labelY = isParking ? py(r.y + 1.0) : py(r.y + r.h / 2) - 4;
                 const dimY = isParking ? py(r.y + 1.9) : py(r.y + r.h / 2) + 8;
-                const maxChars = isSpineBox ? 11 : 30;
+                const maxChars = isSpineBox ? 14 : 30;
                 const shortLabel = r.label.length > maxChars ? r.label.slice(0, maxChars - 1) + '…' : r.label;
                 const areaSqft = Math.round(r.w * r.h);
                 return (
@@ -159,41 +168,109 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                       y={py(r.y)}
                       width={Math.max(4, r.w * S)}
                       height={Math.max(4, r.h * S)}
-                      rx={r.kind === 'balcony' ? 5 : 3}
+                      rx={r.kind === 'balcony' ? 12 : 3}
                       fill={st.fill}
                       stroke={st.stroke}
                       strokeWidth="1.5"
                     />
-                    {isNarrowEast ? (
+                    {/* Real Architectural Switchback Staircase Treads + Mid-Landing + UP Arrow! */}
+                    {isStair && (
+                      <g opacity="0.88">
+                        <line
+                          x1={px(r.x + r.w * 0.5)}
+                          y1={py(r.y + 0.3)}
+                          x2={px(r.x + r.w * 0.5)}
+                          y2={py(r.y + r.h - 3.0)}
+                          stroke="#fbbf24"
+                          strokeWidth="1.5"
+                        />
+                        {Array.from({ length: 9 }).map((_, idx) => {
+                          const ty = py(r.y + 0.4 + idx * ((r.h - 3.4) / 9));
+                          return (
+                            <g key={idx}>
+                              <line x1={px(r.x + 0.25)} y1={ty} x2={px(r.x + r.w * 0.5 - 0.15)} y2={ty} stroke="#f59e0b" strokeWidth="1" />
+                              <line x1={px(r.x + r.w * 0.5 + 0.15)} y1={ty} x2={px(r.x + r.w - 0.25)} y2={ty} stroke="#f59e0b" strokeWidth="1" />
+                            </g>
+                          );
+                        })}
+                        <line
+                          x1={px(r.x + 0.2)}
+                          y1={py(r.y + r.h - 3.0)}
+                          x2={px(r.x + r.w - 0.2)}
+                          y2={py(r.y + r.h - 3.0)}
+                          stroke="#fbbf24"
+                          strokeWidth="1.4"
+                        />
+                        <text
+                          x={px(r.x + r.w * 0.5)}
+                          y={py(r.y + r.h - 1.2)}
+                          textAnchor="middle"
+                          fill="#fde68a"
+                          fontSize="7.4"
+                          fontWeight="800"
+                          fontFamily="JetBrains Mono"
+                        >
+                          STAIR (UP ↑)
+                        </text>
+                      </g>
+                    )}
+                    {/* 1F 10.5' Quartz Waterfall Kitchen Island Symbol */}
+                    {r.id === 'f1_kitchen' && (
+                      <g opacity="0.85">
+                        <rect
+                          x={px(r.x + 1.4)}
+                          y={py(r.y + 2.0)}
+                          width={2.8 * S}
+                          height={9.8 * S}
+                          rx="3"
+                          fill="#f8fafc"
+                          fillOpacity="0.16"
+                          stroke="#fbbf24"
+                          strokeWidth="1.2"
+                        />
+                        <text
+                          x={px(r.x + 2.8)}
+                          y={py(r.y + 7.0)}
+                          textAnchor="middle"
+                          fill="#fde68a"
+                          fontSize="6.6"
+                          fontWeight="700"
+                          transform={`rotate(-90 ${px(r.x + 2.8)} ${py(r.y + 7.0)})`}
+                        >
+                          10.5&apos; ISLAND
+                        </text>
+                      </g>
+                    )}
+                    {isNarrowStrip ? (
                       <text
                         x={px(r.x + r.w / 2)}
                         y={py(r.y + r.h / 2)}
                         textAnchor="middle"
                         fill={st.text}
-                        fontSize="7.2"
+                        fontSize="7.0"
                         fontWeight="700"
                         transform={`rotate(90 ${px(r.x + r.w / 2)} ${py(r.y + r.h / 2)})`}
                       >
-                        {r.label.slice(0, 20)} ({r.w.toFixed(1)}&apos;)
+                        {r.label.slice(0, 24)} ({r.w.toFixed(1)}&apos;)
                       </text>
-                    ) : (
+                    ) : !isStair ? (
                       <>
                         <text
-                          x={px(r.x + r.w / 2)}
+                          x={px(r.x + r.w / 2 + (r.id === 'f1_kitchen' ? 2.1 : 0))}
                           y={labelY}
                           textAnchor="middle"
                           fill={st.text}
-                          fontSize={isSpineBox ? 6.6 : 8.6}
+                          fontSize={isSpineBox ? 6.8 : r.id === 'f1_kitchen' ? 7.6 : 8.5}
                           fontWeight="700"
                         >
-                          {shortLabel}
+                          {r.id === 'f1_kitchen' ? 'Open Dining + Show Kitchen' : shortLabel}
                         </text>
                         <text
-                          x={px(r.x + r.w / 2)}
+                          x={px(r.x + r.w / 2 + (r.id === 'f1_kitchen' ? 2.1 : 0))}
                           y={dimY}
                           textAnchor="middle"
                           fill="#94a3b8"
-                          fontSize={isSpineBox ? 6.4 : 7.5}
+                          fontSize={isSpineBox ? 6.5 : 7.5}
                           fontFamily="JetBrains Mono"
                         >
                           {isSpineBox
@@ -201,7 +278,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                             : `${r.w.toFixed(1)}' × ${r.h.toFixed(1)}' (${areaSqft} sf)`}
                         </text>
                       </>
-                    )}
+                    ) : null}
                   </g>
                 );
               })}
@@ -407,10 +484,10 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
 
               {/* 4 Floor Slabs (GF, 1F, 2F, Roof) */}
               {[
-                { y: 360, lbl: "GF (+3'-0\" Flood Plinth) · 2-Car Gallery + 152 sf Foyer + 213 sf Bed 1" },
-                { y: 282, lbl: "1F (+13'-6\") · 660 sf Open Great Room (Living + 11' Island) + 213 sf Bed 2" },
-                { y: 204, lbl: "2F (+24'-0\") · 292 sf Palatial Master + 210 sf Bed 4 + 213 sf Bed 5" },
-                { y: 126, lbl: "ROOF (+34'-6\") · 6-Col Pool Bay + 4,500L OHT (+44'-6\") + 296 sf Bed 6" },
+                { y: 360, lbl: "GF (+3'-0\" Plinth) · Curved Carport + East Garden Walk + Stairs + Bed 1" },
+                { y: 282, lbl: "1F (+13'-6\") · 560 sf Open Great Room (Living + 10.5' Island) + Bed 2" },
+                { y: 204, lbl: "2F (+24'-0\") · 267 sf Master + Private 3.2' Gallery + Beds 4 & 5" },
+                { y: 126, lbl: "ROOF (+34'-6\") · 6-Col Pool (L/802) + 4,500L OHT (+44'-6\") + Bed 6" },
               ].map((sl, idx) => (
                 <g key={idx}>
                   <rect x="108" y={sl.y} width="528" height="8" rx="3" fill="#e2e8f0" />
@@ -418,7 +495,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                 </g>
               ))}
 
-              {/* Compact 5'-6" West Linear Staircase + Clerestory Thermal Stack */}
+              {/* Aligned 7'-0" Mid-West Switchback Stair Core + Skylight Stack */}
               <rect
                 x="355"
                 y="134"
@@ -429,8 +506,8 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                 stroke="#34d399"
                 strokeDasharray="5 3"
               />
-              <text x="394" y="255" textAnchor="middle" fill="#6ee7b7" fontSize="9.2" fontWeight="700" fontFamily="JetBrains Mono">
-                5&apos;-6&quot; WEST STAIR STACK
+              <text x="394" y="255" textAnchor="middle" fill="#6ee7b7" fontSize="8.8" fontWeight="700" fontFamily="JetBrains Mono">
+                7&apos;-0&quot; SWITCHBACK STAIR
               </text>
 
               {/* Integrated 4,500L Overhead Water Tank Penthouse Tower above West Stair Core */}

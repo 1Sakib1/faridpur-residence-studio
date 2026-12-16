@@ -6,11 +6,11 @@ import {
   Camera,
   CheckCircle2,
   DoorOpen,
+  Eye,
   Layers,
   Pause,
   Play,
   ShieldCheck,
-  SlidersHorizontal,
   Sun,
   Wind,
 } from 'lucide-react';
@@ -22,7 +22,7 @@ import {
   SeasonId,
   SeasonSunPath,
 } from '../types/studio';
-import { buildArchVilla, BuiltVillaHandles, PLINTH_Y } from '../three/buildArchVilla';
+import { buildMonsoonWaveHouse, BuiltVillaHandles, PLINTH_Y } from '../three/buildMonsoonWaveHouse';
 import { createTropicalEnvMap } from '../three/textures';
 
 interface Viewport3DProps {
@@ -33,17 +33,21 @@ interface Viewport3DProps {
   initialCam?: CameraPreset;
   cleanCaptureMode?: boolean;
   initialHour?: number;
+  initialSlice?: FloorSlice;
+  initialCutaway?: boolean;
 }
 
 export const CAMERA_PRESETS: Record<
   CameraPreset,
   { label: string; pos: [number, number, number]; target: [number, number, number] }
 > = {
-  hero: { label: '3/4 Hero Street', pos: [54, 28, -94], target: [0, 22, 0] },
-  mainroad: { label: 'Main Road → 8\' Lane', pos: [-98, 48, -90], target: [-16, 14, 6] },
-  street: { label: "Bi-Fold Gate Eye-Level", pos: [14, 11, -72], target: [0, 17, -2] },
-  east: { label: 'East Balconies', pos: [78, 28, 6], target: [0, 22, 2] },
-  west: { label: 'West Brick Jali', pos: [-82, 30, -8], target: [0, 22, 2] },
+  hero: { label: '3/4 Hero Wave', pos: [54, 27, -102], target: [0, 24, 0] },
+  street: { label: 'Front Wave & Gate', pos: [5, 18, -94], target: [0, 24, -2] },
+  stairs: { label: 'Inside & 3D Stairs', pos: [48, 30, -24], target: [-2, 18, 4] },
+  dollhouse: { label: '3D Floor Dollhouse', pos: [38, 62, -40], target: [0, 14, 2] },
+  mainroad: { label: 'Main Road → 8\' Lane', pos: [-96, 48, -92], target: [-16, 16, 6] },
+  east: { label: 'East Balconies', pos: [76, 28, 6], target: [0, 22, 2] },
+  west: { label: 'West Brick Jali', pos: [-80, 30, -8], target: [0, 22, 2] },
   roof: { label: 'Roof Pool, OHT & Solar', pos: [46, 66, 54], target: [0, 36, 6] },
   top: { label: 'Site + Main Road Plan', pos: [-22, 145, 0.1], target: [-22, 0, 2] },
 };
@@ -83,7 +87,9 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   usePiling,
   initialCam = 'hero',
   cleanCaptureMode = false,
-  initialHour = 15.25,
+  initialHour = 15.5,
+  initialSlice = 'all',
+  initialCutaway = false,
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const handlesRef = useRef<BuiltVillaHandles | null>(null);
@@ -97,17 +103,16 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   const [seasonId, setSeasonId] = useState<SeasonId>('apr_peak');
   const [hour, setHour] = useState<number>(initialHour);
   const [isPlayingSun, setIsPlayingSun] = useState<boolean>(false);
-  const [floorSlice, setFloorSlice] = useState<FloorSlice>('all');
+  const [floorSlice, setFloorSlice] = useState<FloorSlice>(initialSlice);
+  const [cutaway, setCutaway] = useState<boolean>(initialCutaway || initialCam === 'stairs');
   const [xray, setXray] = useState<boolean>(false);
   const [showWind, setShowWind] = useState<boolean>(false);
   const [gateOpen, setGateOpen] = useState<boolean>(true);
-  const [louversOpen, setLouversOpen] = useState<boolean>(false);
   const [activeCam, setActiveCam] = useState<CameraPreset>(initialCam);
 
   const gateOpenRef = useRef<boolean>(gateOpen);
   gateOpenRef.current = gateOpen;
-  const louversOpenRef = useRef<boolean>(louversOpen);
-  louversOpenRef.current = louversOpen;
+  const louversOpenRef = useRef<boolean>(false);
 
   const currentSun = useMemo(() => interpolateSun(sunPaths[seasonId], hour), [sunPaths, seasonId, hour]);
 
@@ -257,7 +262,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     const scene = sceneRef.current;
     if (!scene) return;
     if (handlesRef.current) scene.remove(handlesRef.current.root);
-    const built = buildArchVilla(state, cleanCaptureMode);
+    const built = buildMonsoonWaveHouse(state, cleanCaptureMode);
     // Initialize bi-fold gate immediately to its open/closed folded pose (100% inside plot!)
     const initOpen = gateOpenRef.current ? 1.0 : 0.0;
     for (const bg of built.biFoldGates) {
@@ -277,6 +282,10 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     h.floorGroups.f2.visible = floorSlice === 'all' || floorSlice === 'roof' || floorSlice === 'f2';
     h.floorGroups.roof.visible = floorSlice === 'all' || floorSlice === 'roof';
 
+    for (const shell of h.cutawayShells) {
+      shell.visible = !cutaway;
+    }
+
     h.structuralGroup.visible = xray;
     for (const mat of h.enclosureMaterials) {
       mat.transparent = xray;
@@ -285,7 +294,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       mat.needsUpdate = true;
     }
     h.windGroup.visible = showWind;
-  }, [floorSlice, xray, showWind, state]);
+  }, [floorSlice, cutaway, xray, showWind, state]);
 
   useEffect(() => {
     const sunLight = sunLightRef.current;
@@ -320,6 +329,16 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
 
   const jumpCamera = (preset: CameraPreset) => {
     setActiveCam(preset);
+    if (preset === 'stairs') {
+      setCutaway(true);
+      setFloorSlice('all');
+    } else if (preset === 'dollhouse') {
+      setCutaway(false);
+      setFloorSlice('f1');
+    } else if (preset === 'hero' || preset === 'street' || preset === 'mainroad' || preset === 'east' || preset === 'west' || preset === 'roof') {
+      setCutaway(false);
+      setFloorSlice('all');
+    }
     const cam = cameraRef.current;
     const ctrl = controlsRef.current;
     if (!cam || !ctrl) return;
@@ -347,18 +366,18 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         {/* Top-Left Badge */}
         <div className="pointer-events-none absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/80 bg-slate-950/85 px-4 py-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center gap-2">
-            <span className="rounded-md bg-amber-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
-              v6.0 MONOLITH ARCH
+            <span className="rounded-md bg-orange-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
+              v7.0 WAVE + FULL 3D STAIRS
             </span>
             <h2 className="text-sm font-bold text-white">{morphology.name}</h2>
           </div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-            21&apos; carved travertine arch portal · 66% sculpted masonry / 34% wide sliding glass doors &amp; windows · 5&apos;-6&quot; West stair spine unlocking 292 sf Master &amp; 660 sf 1F Great Room · 4-leaf bi-fold gate · 4,500L OHT tower.
+            Reinforced sweeping red-brick jali wave · curved concrete carport + East garden path · folded butterfly Solar-Wing · click <strong className="text-amber-300">Inside &amp; 3D Stairs</strong> or <strong className="text-cyan-300">Floor Slicer</strong> to inspect all 4 stair flights &amp; furnished interiors!
           </p>
         </div>
 
-        {/* Top-Right Camera Presets (including Main Road -> 8' Lane!) */}
-        <div className="absolute right-4 top-4 flex flex-wrap justify-end gap-1.5 max-w-xs sm:max-w-lg">
+        {/* Top-Right Camera Presets */}
+        <div className="absolute right-4 top-4 flex flex-wrap justify-end gap-1.5 max-w-xs sm:max-w-xl">
           {(Object.keys(CAMERA_PRESETS) as CameraPreset[]).map((key) => (
             <button
               key={key}
@@ -366,6 +385,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur-md transition ${
                 activeCam === key
                   ? 'border-amber-400 bg-amber-500/25 text-amber-100'
+                  : key === 'stairs' || key === 'dollhouse'
+                  ? 'border-emerald-500/60 bg-emerald-950/80 text-emerald-200 hover:border-emerald-300'
                   : key === 'mainroad'
                   ? 'border-cyan-500/60 bg-cyan-950/75 text-cyan-200 hover:border-cyan-300'
                   : 'border-slate-700/80 bg-slate-950/75 text-slate-300 hover:border-slate-500 hover:text-white'
@@ -400,9 +421,18 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
 
           <div className="flex flex-wrap gap-1.5">
             <button
+              onClick={() => setCutaway((v) => !v)}
+              className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                cutaway ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
+              }`}
+            >
+              <Eye className="h-3.5 w-3.5" /> Inside &amp; Stairs Cutaway: {cutaway ? 'ON' : 'OFF'}
+            </button>
+
+            <button
               onClick={() => setXray((v) => !v)}
               className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
-                xray ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
+                xray ? 'border-amber-400 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
               }`}
             >
               <ShieldCheck className="h-3.5 w-3.5" /> X-Ray (13 Cols + OHT)
@@ -424,15 +454,6 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               }`}
             >
               <DoorOpen className="h-3.5 w-3.5" /> Bi-Fold Gate: {gateOpen ? 'Folded Open' : 'Closed'}
-            </button>
-
-            <button
-              onClick={() => setLouversOpen((v) => !v)}
-              className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
-                louversOpen ? 'border-amber-400/70 bg-amber-500/15 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
-              }`}
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5" /> Teak Louvers: {louversOpen ? 'Open' : 'Shaded'}
             </button>
           </div>
 

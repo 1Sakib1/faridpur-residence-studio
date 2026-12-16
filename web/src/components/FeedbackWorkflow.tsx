@@ -96,7 +96,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
     const sbName = data.setbacks[preferredSetback].label;
 
     const lines = [
-      `=== FARIDPUR RESIDENCE STUDIO · CLIENT REFINEMENT BRIEF (v6.0 -> v6.1) ===`,
+      `=== FARIDPUR RESIDENCE STUDIO · CLIENT REFINEMENT BRIEF (v7.0 -> v7.1) ===`,
       `Selected Base Morphology: ${mName} (${preferredMorph})`,
       `Hybrid Feature Borrowed From: ${hName}`,
       `Preferred Setback Baseline: ${sbName}`,
@@ -135,7 +135,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
         JSON.stringify(
           {
             from_version: data.meta.version,
-            target_version: 'v6.1',
+            target_version: 'v7.1',
             preferred_morphology: preferredMorph,
             hybrid_from: hybridFrom,
             preferred_setback: preferredSetback,
@@ -152,7 +152,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'faridpur_v6_review_brief.json';
+    a.download = 'faridpur_v7_review_brief.json';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -160,28 +160,28 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
   const gates = [
     {
       num: 'Gate 1',
-      ver: 'v3.0–v5.0 ✓',
-      title: 'Site Research Atlas, Bi-Fold Gate & OHT Baseline',
+      ver: 'v3.0–v6.0 ✓',
+      title: 'Faridpur Research Atlas, Bi-Fold Gate & OHT Baseline',
       desc: 'Completed Faridpur bioclimatic Research Atlas, 4-leaf inward bi-fold gate, 4,500L roof water tank tower, and Main Road 3D context.',
       active: false,
     },
     {
       num: 'Gate 2',
-      ver: 'v6.0 (Current)',
-      title: 'Spacious Side-Spine Plan + Monolith Arch + Plan-Locked Photos',
-      desc: 'Zero-based Side-Spine floor plan (292 sf Master, 660 sf Great Room, 210+ sf suites), 21\' carved arch portal, ~34% sliding glass & 8 geometry-locked photos.',
+      ver: 'v7.0 (Current)',
+      title: 'Monsoon Wave Exterior + Fail-Proof Plan + Real 3D Stairs',
+      desc: 'BNBC-anchored sweeping brick wave, curved concrete carport, folded Solar-Wing, zero-pass-through 6-bed plan & full 3D stairs/interiors.',
       active: true,
     },
     {
       num: 'Gate 3',
-      ver: 'v6.1 (Next)',
-      title: 'Interior Furnishings, MEP & Phase 1 BOQ Freeze',
-      desc: 'Fine-tune bathroom layouts, wardrobe joinery, AC tonnage per suite, rainwater piping, 6.38 kW solar wiring, and itemized Phase 1 (~৳50L) quantities.',
+      ver: 'v7.1 (Next)',
+      title: '1:1 Plan-Locked ArchDaily Photo Pass + Interior Joinery',
+      desc: 'Convert all 8 approved v7.0 exact 3D views into ArchDaily photographs and lock wardrobe, kitchen & MEP schedules.',
       active: false,
     },
     {
       num: 'Gate 4',
-      ver: 'v6.2',
+      ver: 'v7.2',
       title: 'BNBC Working Drawings & Licensed Stamp Package',
       desc: 'After your 25m SPT soil report, lock final footing/piling schedule and export permit-ready structural & architectural working drawings.',
       active: false,
@@ -322,7 +322,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
 
           {/* Pin Specific Refinement Instructions */}
           <div className="rounded-2xl border border-slate-800 bg-[#0d131d] p-5 space-y-3">
-            <div className="text-sm font-bold text-white">Step 2 · Pin Specific Refinement Requests for v6.1</div>
+            <div className="text-sm font-bold text-white">Step 2 · Pin Specific Refinement Requests for v7.1</div>
             <div className="grid gap-2 sm:grid-cols-3">
               <select
                 value={newZone}
@@ -427,7 +427,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
               </div>
             </div>
             <p className="mt-1.5 text-xs text-slate-400">
-              Paste this brief directly in chat. I will update <code className="text-amber-300">spec/design_spec.json</code>, re-run the Python physics engine, commit <strong className="text-white">v6.1</strong> to GitHub, and show you the exact Before vs. After science deltas.
+              Paste this brief directly in chat. I will update <code className="text-amber-300">spec/design_spec.json</code>, re-run the Python physics engine, commit <strong className="text-white">v7.1</strong> to GitHub, and show you the exact Before vs. After science deltas.
             </p>
             <pre className="mt-3 flex-1 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-3.5 font-mono text-[11px] leading-relaxed text-slate-300 whitespace-pre-wrap">
               {reviewBriefText}

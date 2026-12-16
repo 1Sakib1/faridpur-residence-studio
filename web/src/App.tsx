@@ -13,6 +13,7 @@ import {
 import studioJson from './data/studio_data.json';
 import {
   CameraPreset,
+  FloorSlice,
   MorphologyId,
   ResearchAtlasData,
   SetbackId,
@@ -40,7 +41,7 @@ function getInitialParam<T extends string>(key: string, allowed: readonly T[], f
 }
 
 export function App() {
-  const morphId: MorphologyId = 'monolith_arch';
+  const morphId: MorphologyId = 'monsoon_wave';
   const [setbackId, setSetbackId] = useState<SetbackId>(() =>
     getInitialParam('sb', ['pourashava', 'bnbc'] as const, 'pourashava')
   );
@@ -49,7 +50,7 @@ export function App() {
     getInitialParam('tab', ['home', 'gallery', 'research', '3d', 'plans', 'science', 'review'] as const, 'home')
   );
   const [activeCam, setActiveCam] = useState<CameraPreset>(() =>
-    getInitialParam('cam', ['hero', 'mainroad', 'street', 'east', 'west', 'roof', 'top'] as const, 'hero')
+    getInitialParam('cam', ['hero', 'mainroad', 'street', 'east', 'west', 'roof', 'stairs', 'dollhouse', 'top'] as const, 'hero')
   );
   const [pinnedRules, setPinnedRules] = useState<ResearchAtlasData['design_rules']>([]);
 
@@ -57,14 +58,21 @@ export function App() {
   const activeState = DATA.states[stateKey];
   const activeMorph = DATA.morphologies[0];
 
-  // Clean UI-free exact 3D camera geometry capture mode (?shot=hero|mainroad|street|east|west|roof&hour=15.5)
+  // Clean UI-free exact 3D camera geometry capture mode (?shot=...&hour=15.5&slice=all|f1|f2|gf&cutaway=1)
   const shotParam = (() => {
     try {
       const sp = new URLSearchParams(window.location.search);
       const s = sp.get('shot') as CameraPreset | null;
-      const hr = parseFloat(sp.get('hour') || '15.25');
-      if (s && (['hero', 'mainroad', 'street', 'east', 'west', 'roof', 'top'] as const).includes(s)) {
-        return { cam: s, hour: Number.isFinite(hr) ? hr : 15.25 };
+      const hr = parseFloat(sp.get('hour') || '15.5');
+      const sl = (sp.get('slice') || 'all') as FloorSlice;
+      const cw = sp.get('cutaway') === '1';
+      if (s && (['hero', 'mainroad', 'street', 'east', 'west', 'roof', 'stairs', 'dollhouse', 'top'] as const).includes(s)) {
+        return {
+          cam: s,
+          hour: Number.isFinite(hr) ? hr : 15.5,
+          slice: (['all', 'roof', 'f2', 'f1', 'gf'] as const).includes(sl) ? sl : 'all',
+          cutaway: cw,
+        };
       }
     } catch {
       // ignore
@@ -82,6 +90,8 @@ export function App() {
         initialCam={shotParam.cam}
         cleanCaptureMode
         initialHour={shotParam.hour}
+        initialSlice={shotParam.slice}
+        initialCutaway={shotParam.cutaway}
       />
     );
   }
@@ -165,7 +175,7 @@ export function App() {
             {(
               [
                 ['home', 'Home', Home],
-                ['gallery', 'Visual Gallery (6)', ImageIcon],
+                ['gallery', 'Visual Gallery (8)', ImageIcon],
                 ['research', 'Site Research Atlas', BookOpen],
                 ['3d', 'Interactive 3D Studio', Box],
                 ['plans', '2D Plans & Parking', LayoutGrid],

@@ -1,9 +1,9 @@
 {
   "meta": {
-    "project_name": "The Monolith Arch House · Faridpur",
+    "project_name": "The Monsoon Wave House · Faridpur",
     "studio_name": "Faridpur Residence Studio",
-    "version": "v6.0",
-    "gate": "Gate 4 · Maximized-Space Side-Spine Plan + Iconic Arch Architecture + Plan-Locked Photorealism",
+    "version": "v7.0",
+    "gate": "Gate 5 · Sculptural Sweeping Brick Wave + Fail-Proof Reorganized Plan + Full 3D Interior & Stairs",
     "updated_iso": "2026-12-16",
     "location": {
       "name": "Chunaghata / Guhalakshmipur, Faridpur, Bangladesh",
@@ -149,43 +149,43 @@
   },
   "morphologies": [
     {
-      "id": "monolith_arch",
-      "code": "V6",
-      "name": "The Monolith Arch House (v6.0)",
-      "tagline": "Brand-new maximized-space side-spine floor plan (+280 sf Master, 660 sf Great Room, 215+ sf bedrooms) wrapped in iconic sculptural travertine arches, balanced 34% sliding glass doors & 100% plan-locked photorealism",
-      "anti_box_principle": "Eliminates wasted central voids by pushing a sleek 3'-6\" single-run floating staircase & wet core into a razor-efficient 5'-6\" West thermal-buffer spine — reclaiming massive 15'-to-20'-wide rooms on every floor, expressed externally through a monumental 21-ft carved double-height travertine arch portal, asymmetric stepped concrete eyebrows, balanced 34% sliding glass doors with teak louvers, 4-leaf inward bi-fold gate & integrated 4,500L roof water tank.",
-      "formwork_premium_pct": 0.03,
-      "west_overhang_ft": 3.2,
-      "east_overhang_ft": 3.6,
-      "north_overhang_ft": 3.8,
-      "west_wall_u": 0.54,
+      "id": "monsoon_wave",
+      "code": "V7",
+      "name": "The Monsoon Wave House (v7.0)",
+      "tagline": "Sweeping reinforced terracotta brick wave + curved board-formed concrete carport + folded butterfly teak Solar-Wing + fail-proof reorganized 6-bed plan with full 3D switchback stairs & interiors",
+      "anti_box_principle": "Combines a monolithic curved board-formed concrete carport shell and East tropical garden path with sweeping rounded concrete planter balconies wrapped by a BNBC-anchored diagonal perforated red-brick jali wave (vertical 12mm steel tie-rods + bed-joint ladder mesh on every RCC slab) and a folded butterfly teak-soffit 6.38 kW Solar-Wing. Inside, a 100% aligned Mid-West 7'-0\" switchback staircase & vertical wet core unlocks zero pass-through bedrooms, a 267 sf Master + Spa, 560 sf 1F Open Great Room, and full 3D interior/stair visibility.",
+      "formwork_premium_pct": 0.045,
+      "west_overhang_ft": 3.5,
+      "east_overhang_ft": 3.4,
+      "north_overhang_ft": 4.2,
+      "west_wall_u": 0.52,
       "glazing_shgc": 0.34,
       "wwr_west": 0.08,
       "wwr_east": 0.34,
       "wwr_north": 0.36,
       "wwr_south": 0.32,
-      "atrium_type": "Compact Under-Stair Dry Zen Pebble Court + Linear West Staircase Clerestory Stack Exhaust (Zero Wasted Bedroom Floor Area)",
-      "atrium_area_sqft": 24,
-      "stack_height_ft": 35.5,
-      "cross_vent_cp_delta": 0.76,
+      "atrium_type": "Aligned 4-Story Switchback Stairwell Stack Chimney + Operable Monsoon Roof Skylight + Under-Stair Bone-Dry Pebble Zen Niche",
+      "atrium_area_sqft": 28,
+      "stack_height_ft": 36.5,
+      "cross_vent_cp_delta": 0.80,
       "column_count": 13,
       "pool_bay_columns": 6,
-      "max_cantilever_ft": 3.6,
+      "max_cantilever_ft": 3.8,
       "pool_size_ft": [16.0, 8.0],
       "balcony_count": 8,
-      "extra_balcony_sqft_base": 465,
-      "enclosed_area_factor": 0.99,
-      "roof_canopy_type": "Sculpted Curved-Soffit Floating Solar-Wing Unified with 4,500L Integrated Overhead Water Tank Tower",
-      "color_accent": "#d97706",
+      "extra_balcony_sqft_base": 475,
+      "enclosed_area_factor": 0.98,
+      "roof_canopy_type": "Folded Origami Butterfly Teak-Soffit 6.38 kW Bifacial Solar-Wing + Integrated 4,500L Architectural OHT Tower",
+      "color_accent": "#ea580c",
       "strengths": [
-        "Brand-new Side-Spine floor plan reclaims +265 sq ft of real indoor living space: 280 sf Master Suite, 660 sf uninterrupted 1F Living+Dining+11-ft Island Kitchen Great Room, and 195–218 sf secondary bedrooms!",
-        "Unmistakably iconic, non-generic aesthetic: monumental 21-ft carved travertine arch portal + asymmetric floating terracotta & concrete shadow frames + warm Burma teak soffits",
-        "Goldilocks 34% glazing ratio: wide 8'-to-10' recessed black-aluminum sliding windows & balcony glass doors for airy luxury — without glass-aquarium heat, cost, or privacy loss",
-        "100% Plan-Locked Photography: every exterior & aerial photograph is rendered directly from the exact v6.0 3D model camera geometry (exact 24' width, arch, balconies, bi-fold gate, OHT, pool & Main Road!)"
+        "Iconic sculptural beauty made 100% BNBC fail-proof: sweeping perforated red-brick jali wave rests directly on continuous curved RCC balcony slabs with concealed 12mm vertical tie-rods every 4'-0\" — earthquake & 202 km/h cyclone safe!",
+        "Completely reorganized, zero pass-through room plan: aligned 7'-0\" Mid-West dog-legged switchback staircase (gentle 7\" risers for parents) + single vertical plumbing shaft directly under the 4,500L OHT tower",
+        "True 3D Interior + Staircase Architecture: slice any floor in Live 3D to see every step of all 4 stair flights, interior partitions, beds, 10'-6\" waterfall kitchen island, fluted-glass spice scullery & bathrooms",
+        "Curved board-formed concrete 2-car carport (0 center pillars) + East tropical stepping-stone pedestrian garden walkway + 4-leaf inward sequential bi-fold gate (0.0\" neighbor trespass)"
       ],
       "tradeoffs": [
-        "Slightly higher Phase 1 floor area (+265 sf more spacious rooms!) keeps Pourashava Phase 1 at ~৳53.2L (Strict BNBC drops Phase 1 to ~৳48.8L, under ৳50L)",
-        "Curved concrete arch soffit formwork adds a modest +3.0% formwork allowance — easily achieved with simple timber-rib plywood arch centering by skilled Faridpur masons"
+        "Curved concrete carport edge & rounded planter balcony formwork adds a transparent +4.5% formwork allowance (~৳1.3L) — easily achieved with flexible ply bent over timber ribs",
+        "Pourashava Phase 1 estimates ~৳53.8L Shallow Mat (~৳49.2L under Strict BNBC, under ৳50L target; +৳11.5L if 25m SPT soil report mandates alluvial bored piles)"
       ]
     }
   ]

@@ -150,8 +150,8 @@ def generate_structural_and_spatial_model(
     y_e_west = site["west_depth_ft"] - setback["south_west_ft"]  # 49.0 (Pourashava) or 48.0 (BNBC)
     y_e_east = plot_south_y(x_e, site) - setback["south_west_ft"]  # skewed rear follow
 
-    # Compact 5'-6" West Service & Single-Run Floating Stair Spine -> RECLAIMS 15'-4" WIDE SPACIOUS ROOMS!
-    x_spine = round(x_w + min(5.6, build_w * 0.28), 2)
+    # Aligned 7'-0" Mid-West Switchback Staircase & Vertical Wet Core -> 100% BNBC Fail-Proof Shear & Plumbing Spine!
+    x_spine = round(x_w + min(7.0, build_w * 0.34), 2)
 
     is_split = morph["id"] == "split_pavilions"
     if not is_split:
@@ -226,59 +226,64 @@ def generate_structural_and_spatial_model(
     total_builtup_sqft = int(total_enclosed_sqft + gf_parking + total_balcony_sqft)
 
     c_mid_x = x_spine
-    east_w = round(x_e - c_mid_x, 2)  # ~15'-3" WIDE rooms on Pourashava!
-    west_w = round(c_mid_x - x_w, 2)  # ~5'-7" compact West stair/wet thermal buffer!
+    east_w = round(x_e - c_mid_x, 2)  # ~13'-10" wide East living/bedroom wing
+    west_w = round(c_mid_x - x_w, 2)  # ~7'-0" BNBC-compliant double-flight switchback stair & vertical wet core!
+    gal_w = 3.2                       # 3'-3" private 2F gallery landing (ZERO pass-through bedrooms!)
 
-    # BRAND-NEW v6.0 MAXIMIZED-SPACE FLOOR PLANS (Reclaimed Center + Compact 5'-6" West Service Spine!)
-    # Ground Floor (+3'-0" Flood Plinth): 2-Car Gallery + Grand Foyer/Under-Stair Zen + HUGE 15'x14' Bed 1 Suite
-    y_bed1_top = round(y_e - 14.0, 2)
+    # BRAND-NEW v7.0 ARCHITECTURALLY FAIL-PROOF REORGANIZED FLOOR PLANS
+    # Exact aligned West Stair Core across ALL 4 floors: x = x_w -> x_spine (7'-0"), y = 24.8 -> 35.6 (10'-10")!
+    y_st0 = round(y_c, 2)           # ~24.6 ft
+    y_st1 = round(y_e - 13.4, 2)    # ~35.2 ft (stair bay = 10.6 ft long x 7.0 ft wide!)
+    y_front_end = round(y_a + 13.6, 2)  # ~20.4 ft (Full-width front Living Salon / Palatial Master!)
+
+    # Ground Floor (+3'-0" Flood Plinth): Curved Concrete Carport + East Tropical Stepping-Stone Path + Stair Core + Bed 1 Suite
     gf_rooms = [
-        {"id": "gf_apron", "label": "1:8 Flood Ramp (+3' Plinth) & 12kL Cistern Below", "x": x_w, "y": 0.6, "w": core_w, "h": y_a - 0.6, "kind": "exterior"},
-        {"id": "gf_parking", "label": f"Column-Free Drive-In Gallery (2 Cars · {parking_clear_span_ft}' Clear)", "x": x_w, "y": y_a, "w": core_w, "h": y_c - y_a, "kind": "parking"},
-        {"id": "gf_stair", "label": "Linear West Stair + Under-Stair Zen", "x": x_w, "y": y_c, "w": west_w, "h": y_bed1_top - y_c, "kind": "service"},
-        {"id": "gf_foyer", "label": "Grand Entry Foyer & Powder Lounge", "x": c_mid_x, "y": y_c, "w": east_w, "h": y_bed1_top - y_c, "kind": "living"},
-        {"id": "gf_bath1", "label": "Bath 1 + Utility", "x": x_w, "y": y_bed1_top, "w": west_w, "h": y_e - y_bed1_top, "kind": "service"},
-        {"id": "gf_bed1", "label": "Bedroom 1 (Spacious Parents Suite · 215+ sf)", "x": c_mid_x, "y": y_bed1_top, "w": east_w, "h": y_e - y_bed1_top, "kind": "bedroom"},
-        {"id": "gf_deck", "label": "SE Private Garden Veranda", "x": x_w + 1.5, "y": y_e, "w": core_w - 1.5, "h": 3.8, "kind": "balcony"},
+        {"id": "gf_apron", "label": "1:8 Ramp (+3' Plinth) + 4-Leaf Bi-Fold Gate (0\" Trespass)", "x": x_w, "y": 0.6, "w": core_w - 3.6, "h": y_a - 0.6, "kind": "exterior"},
+        {"id": "gf_garden_walk", "label": "East Tropical Stepping-Stone Garden Path & Wicket", "x": x_e - 3.6, "y": 0.6, "w": 3.6, "h": y_st0 - 0.6, "kind": "zen"},
+        {"id": "gf_parking", "label": f"Curved Concrete 2-Car Carport ({parking_clear_span_ft}' Clear)", "x": x_w, "y": y_a, "w": core_w - 3.6, "h": y_st0 - y_a, "kind": "parking"},
+        {"id": "gf_stair", "label": "Switchback Staircase (UP) + Dry Zen Niche", "x": x_w, "y": y_st0, "w": west_w, "h": y_st1 - y_st0, "kind": "service"},
+        {"id": "gf_foyer", "label": "Grand Entry Foyer & Family Arrival Lounge", "x": c_mid_x, "y": y_st0, "w": east_w, "h": y_st1 - y_st0, "kind": "living"},
+        {"id": "gf_bath1", "label": "Parents Bath 1 + Utility", "x": x_w, "y": y_st1, "w": west_w, "h": y_e - y_st1, "kind": "service"},
+        {"id": "gf_bed1", "label": "Bedroom 1 · Spacious Parents Suite", "x": c_mid_x, "y": y_st1, "w": east_w, "h": y_e - y_st1, "kind": "bedroom"},
+        {"id": "gf_deck", "label": "Curved SE Private Garden Veranda", "x": x_w + 1.4, "y": y_e, "w": core_w - 1.4, "h": 3.8, "kind": "balcony"},
     ]
 
-    # First Floor (+13'-6"): ONE MASSIVE 660 sq ft Uninterrupted Great Room (Living + Dining + 11' Island Kitchen) + HUGE Bed 2!
-    y_f1_living_end = round(y_a + 13.5, 2)
-    y_f1_kitchen_end = round(y_e - 14.0, 2)
+    # First Floor (+13'-6"): 560 sf Open Great Room (Living + 10.5' Island Kitchen) + Fluted Spice Scullery + Stair + Bed 2 Ensuite
     f1_rooms = [
-        {"id": "f1_arch_veranda", "label": "Carved 21' Double-Height Arched North Veranda", "x": x_w, "y": y_a - 3.8, "w": core_w, "h": 3.8, "kind": "balcony"},
-        {"id": "f1_living", "label": "Grand Open Living Salon (20'×13.5' · 10' Glass Sliders)", "x": x_w, "y": y_a, "w": core_w, "h": y_f1_living_end - y_a, "kind": "living"},
-        {"id": "f1_scullery", "label": "Spice Scullery + Linear Stair", "x": x_w, "y": y_f1_living_end, "w": west_w, "h": y_f1_kitchen_end - y_f1_living_end, "kind": "service"},
-        {"id": "f1_kitchen", "label": "Open Dining + 11' Waterfall Island Kitchen (15.2'×14.8')", "x": c_mid_x, "y": y_f1_living_end, "w": east_w, "h": y_f1_kitchen_end - y_f1_living_end, "kind": "kitchen"},
-        {"id": "f1_ebalc", "label": "East Breakfast & Breeze Terrace", "x": x_e, "y": y_f1_living_end - 1.0, "w": setback["max_upper_cantilever_east_ft"], "h": (y_f1_kitchen_end - y_f1_living_end) + 2.0, "kind": "balcony"},
-        {"id": "f1_bath2", "label": "Bath 2 + Powder", "x": x_w, "y": y_f1_kitchen_end, "w": west_w, "h": y_e - y_f1_kitchen_end, "kind": "service"},
-        {"id": "f1_bed2", "label": "Bedroom 2 (Spacious Family / Study Suite · 215+ sf)", "x": c_mid_x, "y": y_f1_kitchen_end, "w": east_w, "h": y_e - y_f1_kitchen_end, "kind": "bedroom"},
-        {"id": "f1_sbalc", "label": "SE Shaded Breeze Balcony", "x": x_w + 1.5, "y": y_e, "w": core_w - 1.5, "h": 3.8, "kind": "balcony"},
+        {"id": "f1_wave_balc", "label": "Curved Concrete Garden Balcony (Behind Brick Wave)", "x": x_w, "y": y_a - 3.8, "w": core_w, "h": 3.8, "kind": "balcony"},
+        {"id": "f1_living", "label": "Grand Full-Width Open Living Salon (20.8'×13.6')", "x": x_w, "y": y_a, "w": core_w, "h": y_front_end - y_a, "kind": "living"},
+        {"id": "f1_scullery", "label": "Enclosed Spice Scullery", "x": x_w, "y": y_front_end, "w": west_w, "h": y_st0 - y_front_end, "kind": "service"},
+        {"id": "f1_stair", "label": "Switchback Staircase (UP/DN)", "x": x_w, "y": y_st0, "w": west_w, "h": y_st1 - y_st0, "kind": "service"},
+        {"id": "f1_kitchen", "label": "Open Dining + 10.5' Waterfall Show Kitchen", "x": c_mid_x, "y": y_front_end, "w": east_w, "h": y_st1 - y_front_end, "kind": "kitchen"},
+        {"id": "f1_ebalc", "label": "Curved East Coffee Balcony", "x": x_e, "y": y_front_end, "w": setback["max_upper_cantilever_east_ft"], "h": y_st1 - y_front_end, "kind": "balcony"},
+        {"id": "f1_bath2", "label": "Bath 2 + Guest Powder", "x": x_w, "y": y_st1, "w": west_w, "h": y_e - y_st1, "kind": "service"},
+        {"id": "f1_bed2", "label": "Bedroom 2 · Spacious Family / Guest Suite", "x": c_mid_x, "y": y_st1, "w": east_w, "h": y_e - y_st1, "kind": "bedroom"},
+        {"id": "f1_sbalc", "label": "Curved SE Monsoon Breeze Balcony", "x": x_w + 1.4, "y": y_e, "w": core_w - 1.4, "h": 3.8, "kind": "balcony"},
     ]
 
-    # Second Floor (+24'-0"): 3 GENUINELY HUGE HOTEL-SCALE BEDROOMS (280 sf Master + 200 sf Bed 4 + 215 sf Bed 5)!
-    y_master_end = round(y_a + 14.0, 2)
-    y_bed4_end = round(y_e - 14.0, 2)
+    # Second Floor (+24'-0"): ZERO PASS-THROUGH BEDROOMS! Private 3'-3" Gallery links Palatial Master + Bed 4 + Bed 5!
     f2_rooms = [
-        {"id": "f2_nbalc", "label": "Master Arched Sky Veranda (Teak Louvers)", "x": x_w, "y": y_a - 3.8, "w": core_w, "h": 3.8, "kind": "balcony"},
-        {"id": "f2_bed3", "label": "Bedroom 3 · PALATIAL MASTER SUITE (20'×14' · 280 sf!)", "x": x_w, "y": y_a, "w": core_w, "h": y_master_end - y_a, "kind": "bedroom"},
-        {"id": "f2_bath34", "label": "Master Spa Bath, Walk-in & Linear Stair", "x": x_w, "y": y_master_end, "w": west_w, "h": y_bed4_end - y_master_end, "kind": "service"},
-        {"id": "f2_bed4", "label": "Bedroom 4 · Spacious East Suite (15.2'×14.2' · 215 sf!)", "x": c_mid_x, "y": y_master_end, "w": east_w, "h": y_bed4_end - y_master_end, "kind": "bedroom"},
-        {"id": "f2_ebalc", "label": "East Cantilevered Morning Balcony", "x": x_e, "y": y_master_end, "w": setback["max_upper_cantilever_east_ft"], "h": y_bed4_end - y_master_end, "kind": "balcony"},
-        {"id": "f2_bath5", "label": "Bath 4 & 5 Wet Core", "x": x_w, "y": y_bed4_end, "w": west_w, "h": y_e - y_bed4_end, "kind": "service"},
-        {"id": "f2_bed5", "label": "Bedroom 5 · Spacious South Suite (15.2'×14.0' · 213 sf!)", "x": c_mid_x, "y": y_bed4_end, "w": east_w, "h": y_e - y_bed4_end, "kind": "bedroom"},
-        {"id": "f2_sbalc", "label": "SE Monsoon Breeze Balcony", "x": x_w + 1.5, "y": y_e, "w": core_w - 1.5, "h": 3.8, "kind": "balcony"},
+        {"id": "f2_nbalc", "label": "Curved Master Sky-Garden Balcony (Brick Wave)", "x": x_w, "y": y_a - 3.8, "w": core_w, "h": 3.8, "kind": "balcony"},
+        {"id": "f2_bed3", "label": "Bedroom 3 · PALATIAL MASTER SUITE (20.8'×13.6')", "x": x_w, "y": y_a, "w": core_w, "h": y_front_end - y_a, "kind": "bedroom"},
+        {"id": "f2_master_bath", "label": "Master Walk-In + Spa Bath", "x": x_w, "y": y_front_end, "w": west_w, "h": y_st0 - y_front_end, "kind": "service"},
+        {"id": "f2_stair", "label": "Switchback Staircase (UP/DN)", "x": x_w, "y": y_st0, "w": west_w, "h": y_st1 - y_st0, "kind": "service"},
+        {"id": "f2_gallery", "label": "Private Gallery", "x": c_mid_x, "y": y_front_end, "w": gal_w, "h": y_st1 - y_front_end, "kind": "exterior"},
+        {"id": "f2_bed4", "label": "Bedroom 4 · East Breeze Suite", "x": round(c_mid_x + gal_w, 2), "y": y_front_end, "w": round(east_w - gal_w, 2), "h": y_st1 - y_front_end, "kind": "bedroom"},
+        {"id": "f2_ebalc", "label": "Curved East Morning Balcony", "x": x_e, "y": y_front_end, "w": setback["max_upper_cantilever_east_ft"], "h": y_st1 - y_front_end, "kind": "balcony"},
+        {"id": "f2_bath45", "label": "Bath 4 + Bath 5 Wet Core", "x": x_w, "y": y_st1, "w": west_w, "h": y_e - y_st1, "kind": "service"},
+        {"id": "f2_bed5", "label": "Bedroom 5 · Spacious South Suite", "x": c_mid_x, "y": y_st1, "w": east_w, "h": y_e - y_st1, "kind": "bedroom"},
+        {"id": "f2_sbalc", "label": "Curved SE Monsoon Balcony", "x": x_w + 1.4, "y": y_e, "w": core_w - 1.4, "h": 3.8, "kind": "balcony"},
     ]
 
-    # Roof Level (+34'-6"): Spacious 19'×14' Bed 6 + Integrated 4,500L OHT Tower + Stair Skylight + 16'×8' Glass-Edge Pool!
+    # Roof Sky-Resort (+34'-6" & +44'-6" OHT): Bed 6 Sky Pavilion + Aligned Stairhead/OHT Tower + Skylight + 16'×8' Glass Pool!
     pool_w = min(morph["pool_size_ft"][0], round(core_w - 2.2, 1))
     pool_l = min(morph["pool_size_ft"][1], round(y_e - y_d - 1.4, 1))
     roof_rooms = [
-        {"id": "rf_terrace", "label": "North Sunset Sky Terrace", "x": x_w, "y": y_a - 2.6, "w": core_w, "h": 5.0, "kind": "balcony"},
-        {"id": "rf_bed6", "label": "Bedroom 6 · Spacious Sky Pavilion (19'×14' + Clerestory)", "x": x_w, "y": y_a + 2.4, "w": core_w, "h": 14.2, "kind": "bedroom"},
-        {"id": "rf_oht", "label": "4,500L Integrated Overhead Water Tank Tower (+44'-6\")", "x": x_w, "y": y_c, "w": west_w + 1.4, "h": y_d - y_c, "kind": "service"},
-        {"id": "rf_skylight", "label": "Operable Monsoon Stair Clerestory Skylight", "x": c_mid_x + 1.6, "y": y_c, "w": east_w - 2.0, "h": 5.2, "kind": "skylight"},
-        {"id": "rf_pool_deck", "label": "Composite Teak Pool Lounge & Shaded BBQ Pergola", "x": c_mid_x + 1.6, "y": y_c + 5.2, "w": east_w - 1.6, "h": (y_d - y_c) - 4.0, "kind": "balcony"},
+        {"id": "rf_terrace", "label": "Curved Sunset Sky-Garden Terrace", "x": x_w, "y": y_a - 2.6, "w": core_w, "h": 4.8, "kind": "balcony"},
+        {"id": "rf_bed6", "label": "Bedroom 6 · Sky Studio Pavilion + Bath (20.8'×13.6')", "x": x_w, "y": y_a + 2.2, "w": core_w, "h": 13.6, "kind": "bedroom"},
+        {"id": "rf_oht", "label": "Stairhead + 4,500L Integrated OHT Tower (+44'-6\")", "x": x_w, "y": y_st0, "w": west_w, "h": y_st1 - y_st0, "kind": "service"},
+        {"id": "rf_skylight", "label": "Operable Stair Skylight", "x": c_mid_x, "y": y_st0, "w": round(east_w * 0.52, 2), "h": 5.4, "kind": "skylight"},
+        {"id": "rf_pool_deck", "label": "Composite Teak Pool Lounge & BBQ Deck", "x": c_mid_x, "y": y_st0 + 5.4, "w": east_w, "h": round(y_d + 1.2 - (y_st0 + 5.4), 2), "kind": "balcony"},
         {"id": "rf_pool", "label": f"Glass-Edge Rooftop Infinity Pool ({pool_w}'×{pool_l}'×4' · 6-Col Bay)", "x": x_e - pool_w - 0.6, "y": y_d + 1.2, "w": pool_w, "h": pool_l, "kind": "pool"},
     ]
 
@@ -1134,6 +1139,16 @@ def run_engine() -> None:
         "states": states,
         "comparison_matrix": summary_matrix,
         "changelog": [
+            {
+                "version": "v7.0",
+                "date": spec["meta"]["updated_iso"],
+                "gate": "Gate 5 · Sweeping Reinforced Brick Wave + Reorganized Zero-Pass-Through Plan + Full 3D Stairs & Interiors",
+                "notes": [
+                    "Evolved your favorite sweeping terracotta brick wave + curved board-formed concrete carport + East tropical garden walkway + folded butterfly teak Solar-Wing into a 100% BNBC Seismic Zone 2 & 202 km/h cyclone fail-proof structure (brick wave sits solidly on continuous curved RCC balcony slabs anchored with concealed 12mm steel vertical tie-rods every 4'-0\").",
+                    "Completely reorganized every room around a 100% aligned 7'-0\" Mid-West dog-legged switchback staircase (gentle 7\" risers for parents) + single vertical wet plumbing shaft directly beneath the 4,500L OHT tower — achieving zero pass-through bedrooms and L/802 rooftop pool stiffness!",
+                    "Replaced solid exterior shells in Live 3D with full real interior 3D architecture: slice any floor or click 'Inside & Stairs Cutaway' to see every individual step of all 4 stair flights, interior walls, door openings, beds, 10.5-ft waterfall kitchen island, fluted-glass spice scullery & bathrooms."
+                ]
+            },
             {
                 "version": "v6.0",
                 "date": spec["meta"]["updated_iso"],

@@ -1,38 +1,38 @@
 {
   "comparison_matrix": [
     {
-      "key": "monolith_arch__pourashava",
-      "code": "V6",
-      "name": "The Monolith Arch House (v6.0)",
+      "key": "monsoon_wave__pourashava",
+      "code": "V7",
+      "name": "The Monsoon Wave House (v7.0)",
       "setback": "Pourashava",
-      "enclosed_sqft": 2483,
-      "balcony_sqft": 465,
-      "west_heat_red_pct": 57.6,
-      "ac_tonnage_tr": 5.17,
-      "ach": 6.8,
-      "pool_deflection": "L/713",
+      "enclosed_sqft": 2457,
+      "balcony_sqft": 475,
+      "west_heat_red_pct": 60.2,
+      "ac_tonnage_tr": 5.12,
+      "ach": 7.1,
+      "pool_deflection": "L/802",
       "parking_gap_in": 40.3,
       "parking_status": "PASS",
-      "phase1_shallow_lakh": 53.5,
-      "total_shallow_lakh": 108.9,
-      "overall_score": 88.3
+      "phase1_shallow_lakh": 53.6,
+      "total_shallow_lakh": 109.2,
+      "overall_score": 89.1
     },
     {
-      "key": "monolith_arch__bnbc",
-      "code": "V6",
-      "name": "The Monolith Arch House (v6.0)",
+      "key": "monsoon_wave__bnbc",
+      "code": "V7",
+      "name": "The Monsoon Wave House (v7.0)",
       "setback": "Strict BNBC",
-      "enclosed_sqft": 2180,
-      "balcony_sqft": 391,
-      "west_heat_red_pct": 57.6,
-      "ac_tonnage_tr": 4.81,
-      "ach": 9.8,
-      "pool_deflection": "L/739",
+      "enclosed_sqft": 2156,
+      "balcony_sqft": 399,
+      "west_heat_red_pct": 60.2,
+      "ac_tonnage_tr": 4.77,
+      "ach": 10.2,
+      "pool_deflection": "L/799",
       "parking_gap_in": 25.9,
       "parking_status": "WARN",
-      "phase1_shallow_lakh": 49.0,
-      "total_shallow_lakh": 100.3,
-      "overall_score": 89.2
+      "phase1_shallow_lakh": 49.1,
+      "total_shallow_lakh": 100.5,
+      "overall_score": 90.0
     }
   ]
 }
