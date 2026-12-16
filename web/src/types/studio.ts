@@ -46,6 +46,7 @@ export interface RoomRect {
   y: number;
   w: number;
   h: number;
+  area_sqft?: number;
   kind: 'exterior' | 'parking' | 'service' | 'zen' | 'living' | 'bedroom' | 'balcony' | 'kitchen' | 'skylight' | 'pool';
 }
 
@@ -58,6 +59,10 @@ export interface DesignState {
       x_west_ft: number;
       x_east_ft: number;
       x_spine_ft: number;
+      x_stair_east_ft?: number;
+      walkway_x_ft?: number;
+      walkway_w_ft?: number;
+      front_balcony_depth_ft?: number;
       width_ft: number;
       y_north_grid_a_ft: number;
       y_grid_b_ft: number;

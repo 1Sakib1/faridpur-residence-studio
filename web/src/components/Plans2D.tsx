@@ -51,22 +51,22 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
   return (
     <div className="grid gap-4 lg:grid-cols-12">
       {/* Left Interactive Exact-Scale SVG Canvas */}
-      <div className="lg:col-span-8 rounded-2xl border border-slate-800 bg-[#0d131d] p-4 shadow-xl">
+      <div className="min-w-0 lg:col-span-8 rounded-2xl border border-slate-800 bg-[#0d131d] p-3 sm:p-4 shadow-xl">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {(
               [
-                ['gf', 'Ground · Carport, Garden & Bed 1 (230 sf)'],
-                ['f1', '1F · 21\' Open TV Lounge, Island & Bed 2'],
-                ['f2', '2F · Open Void, Mezzanine & Beds 3–4'],
-                ['roof', '3F / Roof · Bed 5 (311 sf), Bed 6 & Pool'],
-                ['section', 'Longitudinal Section'],
+                ['gf', 'GF · Foyer & Bed 1'],
+                ['f1', '1F · 600 sf Living & Bed 2'],
+                ['f2', '2F · Full Beds 3–5'],
+                ['roof', '3F · Master 6 & Pool'],
+                ['section', 'Section'],
               ] as [PlanView, string][]
             ).map(([k, lbl]) => (
               <button
                 key={k}
                 onClick={() => setView(k)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
                   view === k
                     ? 'bg-amber-500 text-slate-950'
                     : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white'
@@ -153,15 +153,16 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
               {activeRooms.map((r) => {
                 const st = ROOM_STYLE[r.kind];
                 const isParking = r.kind === 'parking';
-                const isNarrowStrip = r.w <= 3.7;
-                const isStair = r.id.includes('stair');
+                const isNarrowStrip = r.w <= 3.9;
+                const isStair = r.id.includes('stair') || r.id === 'rf_oht';
                 const isVoid = r.id === 'f2_void';
-                const isSpineBox = !isNarrowStrip && r.w < 7.5;
+                const isSpineBox = !isNarrowStrip && r.w < 8.2;
                 const labelY = isParking ? py(r.y + 1.0) : py(r.y + r.h / 2) - 4;
                 const dimY = isParking ? py(r.y + 1.9) : py(r.y + r.h / 2) + 8;
-                const maxChars = isSpineBox ? 14 : 30;
-                const shortLabel = r.label.length > maxChars ? r.label.slice(0, maxChars - 1) + '…' : r.label;
-                const areaSqft = Math.round(r.w * r.h);
+                const maxChars = isSpineBox ? 16 : 30;
+                const cleanTitle = r.label.replace(/\s*\(\d+\s*sf\)$/i, '');
+                const shortLabel = cleanTitle.length > maxChars ? cleanTitle.slice(0, maxChars - 1) + '…' : cleanTitle;
+                const areaSqft = r.area_sqft ?? Math.round(r.w * r.h);
                 return (
                   <g key={r.id}>
                     <rect
@@ -196,27 +197,27 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                         />
                       </g>
                     )}
-                    {/* Sculptural Folded-Steel Ribbon/Harp Staircase + Glowing 30'-0" LONG WEST WINDOW! */}
+                    {/* Aligned 4'-0" Sculptural Straight Ribbon/Harp Staircase + Glowing 30'-0" LONG WEST WINDOW! */}
                     {isStair && (
-                      <g opacity="0.92">
-                        {/* Glowing 30'-0" Long Vertical Window along West Edge! */}
-                        <line x1={px(r.x + 0.15)} y1={py(r.y + 0.8)} x2={px(r.x + 0.15)} y2={py(r.y + r.h - 0.8)} stroke="#38bdf8" strokeWidth="4.2" />
-                        {Array.from({ length: 13 }).map((_, idx) => {
-                          const ty = py(r.y + 0.8 + idx * ((r.h - 2.4) / 13));
+                      <g opacity="0.95">
+                        <line x1={px(r.x + 0.15)} y1={py(r.y + 0.5)} x2={px(r.x + 0.15)} y2={py(r.y + r.h - 0.5)} stroke="#38bdf8" strokeWidth="4.2" />
+                        {Array.from({ length: 16 }).map((_, idx) => {
+                          const ty = py(r.y + 0.6 + idx * ((r.h - 1.2) / 16));
                           return (
-                            <line key={idx} x1={px(r.x + 1.1)} y1={ty} x2={px(r.x + r.w - 0.35)} y2={ty} stroke="#f87171" strokeWidth="1.4" />
+                            <line key={idx} x1={px(r.x + 0.5)} y1={ty} x2={px(r.x + r.w - 0.25)} y2={ty} stroke="#f87171" strokeWidth="1.35" />
                           );
                         })}
                         <text
-                          x={px(r.x + r.w * 0.56)}
-                          y={py(r.y + r.h - 0.7)}
+                          x={px(r.x + r.w * 0.54)}
+                          y={py(r.y + r.h * 0.5)}
                           textAnchor="middle"
-                          fill="#fca5a5"
-                          fontSize="6.7"
+                          fill="#fecaca"
+                          fontSize="6.8"
                           fontWeight="800"
                           fontFamily="JetBrains Mono"
+                          transform={`rotate(-90 ${px(r.x + r.w * 0.54)} ${py(r.y + r.h * 0.5)})`}
                         >
-                          RIBBON STAIR + 30&apos; WIN
+                          4&apos; RIBBON STAIR ↑ (30&apos; WIN)
                         </text>
                       </g>
                     )}
@@ -557,7 +558,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
       </div>
 
       {/* Right Column: Live Structural Inspector, Kinematics & Space Schedule */}
-      <div className="lg:col-span-4 flex flex-col gap-3">
+      <div className="min-w-0 lg:col-span-4 flex flex-col gap-3">
         {/* Column Hover Inspector */}
         <div className="rounded-2xl border border-slate-800 bg-[#0d131d] p-4">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
@@ -636,12 +637,12 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
           <div className="mt-3 space-y-1.5 font-mono text-xs">
             {[
               ['Plot Area (3.01 Decimals)', `${state.geometry.areas.plot_sqft} sq ft`],
-              ['GF Covered Parking (2 Cars)', `${state.geometry.areas.gf_parking_sqft} sq ft`],
-              ['GF Enclosed (Bed 1 + Lobby)', `${state.geometry.areas.gf_enclosed_sqft} sq ft`],
-              ['1F Enclosed (21\' Lounge + Kitchen + Bed 2)', `${state.geometry.areas.f1_enclosed_sqft} sq ft`],
-              ['2F Enclosed (Void + Mezzanine + Beds 3–4)', `${state.geometry.areas.f2_enclosed_sqft} sq ft`],
-              ['3F / Roof Enclosed (Bed 5 Master + Bed 6)', `${state.geometry.areas.roof_enclosed_sqft} sq ft`],
-              ['Organic Curved Balconies & Sky-Gardens', `+${state.geometry.areas.total_balcony_sqft} sq ft (${morphology.balcony_count} zones)`],
+              ['GF Covered Carport (2 Cars)', `${state.geometry.areas.gf_parking_sqft} sq ft`],
+              ['GF Enclosed (246 sf Foyer + Bed 1)', `${state.geometry.areas.gf_enclosed_sqft} sq ft`],
+              ['1F Enclosed (600 sf Living/Kitchen + Bed 2)', `${state.geometry.areas.f1_enclosed_sqft} sq ft`],
+              ['2F Enclosed (Reclaimed Full Floor: Beds 3–5)', `${state.geometry.areas.f2_enclosed_sqft} sq ft`],
+              ['3F / Roof (Bed 6 Master + Sky Lounge)', `${state.geometry.areas.roof_enclosed_sqft} sq ft`],
+              ['Extended 5\'-6" Front + Rear Terraces', `+${state.geometry.areas.total_balcony_sqft} sq ft (${morphology.balcony_count} zones)`],
             ].map(([k, v]) => (
               <div key={k} className="flex items-center justify-between border-b border-slate-800/70 py-1">
                 <span className="font-sans text-slate-400">{k}</span>

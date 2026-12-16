@@ -108,56 +108,67 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navItems: [StudioTab, string, string, React.FC<{ className?: string }>][] = [
+    ['home', 'Home', 'Home', Home],
+    ['gallery', 'Visual Gallery (8)', 'Gallery', ImageIcon],
+    ['3d', 'Interactive 3D Studio', '3D', Box],
+    ['plans', '2D Plans & Parking', 'Plans', LayoutGrid],
+    ['science', 'Science & BOQ Audit', 'Audit', FlaskConical],
+    ['research', 'Site Research Atlas', 'Atlas', BookOpen],
+    ['review', pinnedRules.length > 0 ? `Assess & Refine (${pinnedRules.length})` : 'Assess & Refine', 'Refine', MessageSquarePlus],
+  ];
+
   return (
-    <div className="min-h-screen bg-[#080c12] text-slate-100">
-      {/* Streamlined Executive Architectural Header */}
+    <div className="min-h-screen bg-[#080c12] text-slate-100 pb-20 md:pb-0">
+      {/* Compact Smartphone-First / Executive Desktop Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0b1018]/95 backdrop-blur-md">
-        <div className="mx-auto max-w-[1440px] px-4 py-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="mx-auto max-w-[1440px] px-3 py-2 sm:px-4 sm:py-3">
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
             {/* Brand Title */}
-            <button onClick={() => navigate('home')} className="flex items-center gap-3 text-left group">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 shadow-lg shadow-amber-500/20">
-                <Compass className="h-5 w-5" />
+            <button onClick={() => navigate('home')} className="flex min-w-0 items-center gap-2.5 text-left group">
+              <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 shadow-lg shadow-amber-500/20">
+                <Compass className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="text-base font-extrabold tracking-tight text-white group-hover:text-amber-300 transition">
-                    {DATA.meta.project_name}
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <h1 className="truncate text-sm sm:text-base font-extrabold tracking-tight text-white group-hover:text-amber-300 transition">
+                    <span className="sm:hidden">Monsoon Wave</span>
+                    <span className="hidden sm:inline">{DATA.meta.project_name}</span>
                   </h1>
-                  <span className="rounded-md bg-amber-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-300">
+                  <span className="shrink-0 rounded-md bg-amber-500/20 px-1.5 sm:px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold text-amber-300">
                     {DATA.meta.version}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="hidden sm:block text-[11px] text-slate-400 truncate">
                   {DATA.meta.location.name} · 3.01 Decimals · 6 Beds · 2 Cars · Rooftop Pool · 6.38 kW Solar
                 </p>
               </div>
             </button>
 
             {/* Global Engineering Baselines: Setback & Foundation Soil */}
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center rounded-xl border border-slate-700/80 bg-slate-900/90 p-1">
-                <span className="hidden px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 sm:inline">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <div className="flex items-center rounded-xl border border-slate-700/80 bg-slate-900/90 p-0.5 sm:p-1">
+                <span className="hidden px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 lg:inline">
                   Setback
                 </span>
                 {(['pourashava', 'bnbc'] as SetbackId[]).map((sb) => (
                   <button
                     key={sb}
                     onClick={() => setSetbackId(sb)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                    className={`rounded-lg px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition ${
                       setbackId === sb
                         ? 'bg-amber-500 text-slate-950 shadow'
                         : 'text-slate-300 hover:text-white'
                     }`}
                   >
-                    {DATA.setbacks[sb].short_label}
+                    {sb === 'pourashava' ? 'Pourashava' : 'BNBC'}
                   </button>
                 ))}
               </div>
 
               <button
                 onClick={() => setUsePiling((v) => !v)}
-                className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                className={`hidden md:flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                   usePiling
                     ? 'border-amber-400/70 bg-amber-500/15 text-amber-200'
                     : 'border-slate-700/80 bg-slate-900/90 text-slate-300 hover:text-white'
@@ -170,19 +181,9 @@ export function App() {
             </div>
           </div>
 
-          {/* Primary Navigation Bar */}
-          <nav className="mt-3 flex flex-wrap gap-1 rounded-xl border border-slate-800 bg-slate-950/85 p-1">
-            {(
-              [
-                ['home', 'Home', Home],
-                ['gallery', 'Visual Gallery (8)', ImageIcon],
-                ['research', 'Site Research Atlas', BookOpen],
-                ['3d', 'Interactive 3D Studio', Box],
-                ['plans', '2D Plans & Parking', LayoutGrid],
-                ['science', 'Science & BOQ Audit', FlaskConical],
-                ['review', pinnedRules.length > 0 ? `Assess & Refine (${pinnedRules.length})` : 'Assess & Refine', MessageSquarePlus],
-              ] as [StudioTab, string, React.FC<{ className?: string }>][]
-            ).map(([id, label, Icon]) => {
+          {/* Desktop Primary Navigation Bar (Mobile uses clean bottom thumb dock!) */}
+          <nav className="mt-3 hidden md:flex flex-wrap gap-1 rounded-xl border border-slate-800 bg-slate-950/85 p-1">
+            {navItems.map(([id, label, , Icon]) => {
               const active = tab === id;
               const highlight = id === 'gallery' || id === 'research';
               return (
@@ -207,7 +208,22 @@ export function App() {
       </header>
 
       {/* Main Content Workspace */}
-      <main className="mx-auto max-w-[1440px] px-4 py-5">
+      <main className="mx-auto max-w-[1440px] px-3 py-3 sm:px-4 sm:py-5">
+        {/* Mobile Soil Toggle Strip (compact, non-sticky so it never eats viewport!) */}
+        <div className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-slate-800/90 bg-slate-900/60 px-3 py-1.5 md:hidden">
+          <span className="text-[10px] font-medium text-slate-400 truncate">Faridpur · 3.01 Dec · 6 Beds · Pool</span>
+          <button
+            onClick={() => setUsePiling((v) => !v)}
+            className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-0.5 text-[10px] font-semibold transition ${
+              usePiling
+                ? 'border-amber-400/70 bg-amber-500/15 text-amber-200'
+                : 'border-slate-700 bg-slate-950 text-slate-300'
+            }`}
+          >
+            <ShieldAlert className="h-3 w-3 text-amber-400" />
+            {usePiling ? 'Piles (+৳11.5L)' : 'Shallow Mat'}
+          </button>
+        </div>
         {tab === 'home' && (
           <HomePage
             data={DATA}
@@ -270,7 +286,7 @@ export function App() {
         )}
       </main>
 
-      <footer className="mt-8 border-t border-slate-800/80 bg-[#0b1018] py-4 text-[11px] text-slate-500">
+      <footer className="mt-6 border-t border-slate-800/80 bg-[#0b1018] py-4 text-[11px] text-slate-500">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4">
           <span>
             {DATA.meta.project_name} ({DATA.meta.version}) · Single Source of Truth: <code className="text-slate-400">spec/design_spec.json</code> → <code className="text-slate-400">engine/physics_engine.py</code>
@@ -280,6 +296,30 @@ export function App() {
           </span>
         </div>
       </footer>
+
+      {/* Smartphone Fixed Bottom Thumb Navigation Dock (< md) */}
+      <nav
+        aria-label="Mobile Navigation"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-800/95 bg-[#0a0f17]/95 backdrop-blur-lg md:hidden"
+      >
+        <div className="grid grid-cols-7 px-1 py-1.5">
+          {navItems.map(([id, , shortLabel, Icon]) => {
+            const active = tab === id;
+            return (
+              <button
+                key={id}
+                onClick={() => navigate(id)}
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-lg py-1 transition ${
+                  active ? 'bg-amber-400/15 text-amber-300' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Icon className={`h-4 w-4 ${active ? 'text-amber-400' : ''}`} />
+                <span className="text-[9.5px] font-bold leading-none tracking-tight">{shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }

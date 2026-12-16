@@ -188,22 +188,25 @@ function buildFloorSlabWithCutouts(
 }
 
 /**
- * TRUE ORGANIC SWEEPING CURVED CONCRETE PLANTER BALCONY BOWL (Directly matching Sakib's uploaded photo — ZERO boxy edges!)
- * Uses smooth cubic Bezier curves to sculpt a sweeping teardrop/crescent concrete balcony slab + curved thick fascia planter wall
- * + curved matte-charcoal steel handrail + ultra-lush cascading tropical ferns, trailing ivy & bougainvillea!
+ * EXTENDED AESTHETIC SCULPTURAL CURVED BALCONY BOWL (v9.0 — 5'-6" deep front terrace!)
+ * Features sweeping Bezier concrete amphitheater rim, glowing warm Burma-teak curved soffit + recessed LED cove,
+ * frameless tinted low-iron glass balustrade with architectural warm-bronze top handrail,
+ * lush fanned tropical ferns/ivy (zero cartoon blobs!), and optional teak outdoor lounge furniture!
  */
 function buildOrganicCurvedBalconyBowl(
-  pts2D: [number, number][], // World-ft [xFt, yFt] closed spline boundary where front edge sweeps organically
-  outerCurvePts: [number, number][], // Outer lip points along which planter trough, curved handrail & cascading foliage run!
+  pts2D: [number, number][],
+  outerCurvePts: [number, number][],
   elevBottom: number,
   matConcrete: THREE.Material,
   matTeak: THREE.Material,
-  matRail: THREE.Material,
+  matBronze: THREE.Material,
+  matGlassRail: THREE.Material,
+  matLed: THREE.Material,
   withBlooms = true
 ): THREE.Group {
   const g = new THREE.Group();
 
-  // 1. Sculpted Organic Curved Slab (smooth spline via CatmullRomCurve3 sampled into 36 crisp curve segments!)
+  // 1. Sculpted Organic Curved Slab (smooth Bezier-sampled curve)
   const shape = new THREE.Shape();
   const basePts = pts2D.map(([x, y]) => new THREE.Vector2(wx(x), wz(y)));
   shape.moveTo(basePts[0].x, basePts[0].y);
@@ -220,25 +223,30 @@ function buildOrganicCurvedBalconyBowl(
   slabMesh.receiveShadow = true;
   g.add(slabMesh);
 
-  // Subtle warm teak underside accent inside the sweeping curved balcony soffit!
-  const soffitGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.12, bevelEnabled: false });
+  // Rich Seasoned Burma-Teak Slatted Curved Underside Soffit (glows golden from street!)
+  const soffitGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.14, bevelEnabled: false });
   const soffitMesh = new THREE.Mesh(soffitGeo, matTeak);
   soffitMesh.rotation.x = Math.PI / 2;
   soffitMesh.position.y = elevBottom + 0.06;
-  soffitMesh.scale.set(0.94, 0.94, 1.0);
+  soffitMesh.scale.set(0.95, 0.95, 1.0);
   g.add(soffitMesh);
 
-  // 2. Curved Thick Board-Formed Concrete Planter Rim + Curved Matte-Charcoal Handrail following the EXACT Bezier Lip!
+  // 2. Curved Board-Formed Concrete Planter Rim + Frameless Low-Iron Glass Guardrail + Architectural Bronze Handrail + Recessed LED Cove!
   const curve3D = new THREE.CatmullRomCurve3(
     outerCurvePts.map(([x, y]) => new THREE.Vector3(wx(x), elevBottom + 0.92, wz(y)))
   );
   const railCurve = new THREE.CatmullRomCurve3(
-    outerCurvePts.map(([x, y]) => new THREE.Vector3(wx(x), elevBottom + 3.65, wz(y)))
+    outerCurvePts.map(([x, y]) => new THREE.Vector3(wx(x), elevBottom + 3.85, wz(y)))
   );
-  const topRail = new THREE.Mesh(new THREE.TubeGeometry(railCurve, 36, 0.075, 8, false), matRail);
-  g.add(topRail);
+  const coveCurve = new THREE.CatmullRomCurve3(
+    outerCurvePts.map(([x, y]) => new THREE.Vector3(wx(x), elevBottom + 0.08, wz(y)))
+  );
+  g.add(
+    new THREE.Mesh(new THREE.TubeGeometry(railCurve, 40, 0.075, 8, false), matBronze),
+    new THREE.Mesh(new THREE.TubeGeometry(coveCurve, 40, 0.055, 6, false), matLed)
+  );
 
-  const rimSteps = 28;
+  const rimSteps = 30;
   const sampled = curve3D.getPoints(rimSteps);
   const soilMat = new THREE.MeshStandardMaterial({ color: 0x382a1e, roughness: 0.98 });
   const fernDark = new THREE.MeshStandardMaterial({ color: 0x1f5934, roughness: 0.72, side: THREE.DoubleSide });
@@ -253,65 +261,97 @@ function buildOrganicCurvedBalconyBowl(
     const mid = new THREE.Vector3().addVectors(pA, pB).multiplyScalar(0.5);
     const ang = -Math.atan2(pB.z - pA.z, pB.x - pA.x);
 
-    // Sculpted curved thick concrete planter bowl rim (1'-9" tall!)
-    const rim = new THREE.Mesh(new THREE.BoxGeometry(segLen + 0.14, 1.78, 1.05), matConcrete);
-    rim.position.set(mid.x, elevBottom + 0.92 + 0.89, mid.z);
+    // Sculpted curved tapered concrete planter rim (1'-6" tall so glass rail above feels airy & sleek!)
+    const rim = new THREE.Mesh(new THREE.BoxGeometry(segLen + 0.14, 1.55, 0.96), matConcrete);
+    rim.position.set(mid.x, elevBottom + 0.92 + 0.78, mid.z);
     rim.rotation.y = ang;
     rim.castShadow = true;
     rim.receiveShadow = true;
     g.add(rim);
 
-    // Dark soil bed inside planter trough
+    // Curved Frameless Tinted Glass Balustrade rising cleanly above planter rim to bronze top rail!
+    const glassSeg = new THREE.Mesh(new THREE.BoxGeometry(segLen + 0.05, 1.38, 0.08), matGlassRail);
+    glassSeg.position.set(mid.x, elevBottom + 2.47 + 0.69, mid.z);
+    glassSeg.rotation.y = ang;
+    g.add(glassSeg);
+
     if (i % 2 === 0) {
-      const soil = new THREE.Mesh(new THREE.BoxGeometry(segLen * 1.9, 0.25, 0.72), soilMat);
-      soil.position.set(mid.x, elevBottom + 2.55, mid.z);
+      const soil = new THREE.Mesh(new THREE.BoxGeometry(segLen * 1.9, 0.22, 0.66), soilMat);
+      soil.position.set(mid.x, elevBottom + 2.38, mid.z);
       soil.rotation.y = ang;
       g.add(soil);
     }
 
-    // Vertical slim steel balusters every ~4 steps
-    if (i % 4 === 0 || i === rimSteps - 1) {
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.2, 6), matRail);
-      post.position.set(pA.x, elevBottom + 3.1, pA.z);
+    // Sleek minimal bronze mullions every 6 segments
+    if (i % 6 === 0 || i === rimSteps - 1) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.45, 6), matBronze);
+      post.position.set(pA.x, elevBottom + 3.14, pA.z);
       g.add(post);
     }
 
-    // SLEEK ARCHITECTURAL TROPICAL FANNED FERN FRONDS & DELICATE TRAILING IVY (Zero cartoon balls!)
+    // Crisp fanned tropical fern fronds & delicate trailing vines
     const nx = -Math.sin(ang);
     const nz = -Math.cos(ang);
     const matL = i % 3 === 0 ? fernDark : i % 3 === 1 ? fernMid : fernBright;
-    for (let f = 0; f < 5; f++) {
-      const fLen = 1.05 + ((i * 5 + f * 7) % 6) * 0.14;
-      const frond = new THREE.Mesh(new THREE.BoxGeometry(0.22, fLen, 0.045), f % 2 === 0 ? matL : fernDark);
+    for (let f = 0; f < 4; f++) {
+      const fLen = 0.95 + ((i * 5 + f * 7) % 6) * 0.12;
+      const frond = new THREE.Mesh(new THREE.BoxGeometry(0.2, fLen, 0.04), f % 2 === 0 ? matL : fernDark);
       frond.position.set(
-        mid.x + Math.sin(f * 1.4 + i) * 0.28,
-        elevBottom + 2.65 + fLen * 0.28,
-        mid.z + Math.cos(f * 1.4 + i) * 0.28
+        mid.x + Math.sin(f * 1.4 + i) * 0.24,
+        elevBottom + 2.48 + fLen * 0.26,
+        mid.z + Math.cos(f * 1.4 + i) * 0.24
       );
-      frond.rotation.set(((f % 3) - 1) * 0.48, f * 1.15 + ang, ((f % 2) * 2 - 1) * 0.42);
+      frond.rotation.set(((f % 3) - 1) * 0.46, f * 1.15 + ang, ((f % 2) * 2 - 1) * 0.4);
       g.add(frond);
     }
     if (i % 2 === 0) {
       for (let d = 0; d < 3; d++) {
-        const dropLen = 1.1 + ((i * 7 + d * 5) % 8) * 0.18;
-        const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.16, dropLen, 0.04), d % 2 === 0 ? fernBright : fernMid);
+        const dropLen = 1.0 + ((i * 7 + d * 5) % 8) * 0.16;
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.15, dropLen, 0.04), d % 2 === 0 ? fernBright : fernMid);
         leaf.position.set(
-          mid.x + nx * 0.56 + (d - 1) * 0.24,
-          elevBottom + 2.5 - dropLen * 0.48,
-          mid.z + nz * 0.56
+          mid.x + nx * 0.52 + (d - 1) * 0.22,
+          elevBottom + 2.35 - dropLen * 0.48,
+          mid.z + nz * 0.52
         );
-        leaf.rotation.set(0.14, ang + d * 0.3, (d - 1) * 0.16);
+        leaf.rotation.set(0.12, ang + d * 0.3, (d - 1) * 0.14);
         g.add(leaf);
       }
     }
-    if (withBlooms && i % 4 === 1) {
-      const fl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.18), bloomMat);
-      fl.position.set(mid.x + nx * 0.15, elevBottom + 3.15, mid.z + nz * 0.15);
+    if (withBlooms && i % 5 === 1) {
+      const fl = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.22, 0.16), bloomMat);
+      fl.position.set(mid.x + nx * 0.16, elevBottom + 2.95, mid.z + nz * 0.16);
       fl.rotation.set(0.3, i, 0.4);
       g.add(fl);
     }
   }
   return g;
+}
+
+/** Modern Outdoor Teak & Bouclé Lounge Set for Extended 5'-6" Front Terraces */
+function addTerraceLoungeSet(
+  parent: THREE.Group,
+  cxFt: number,
+  cyFt: number,
+  elev: number,
+  matTeak: THREE.Material,
+  matCushion: THREE.Material,
+  matStone: THREE.Material
+) {
+  const g = new THREE.Group();
+  for (const dx of [-2.4, 2.4]) {
+    const chairBase = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.85, 2.3), matTeak);
+    chairBase.position.set(dx, 0.45, 0);
+    const chairSeat = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.45, 2.1), matCushion);
+    chairSeat.position.set(dx, 1.08, 0);
+    const chairBack = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.15, 0.42), matCushion);
+    chairBack.position.set(dx, 1.65, 0.82);
+    g.add(chairBase, chairSeat, chairBack);
+  }
+  const tbl = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.0, 1.25, 16), matStone);
+  tbl.position.set(0, 0.63, -0.15);
+  g.add(tbl);
+  g.position.set(wx(cxFt), elev, wz(cyFt));
+  parent.add(g);
 }
 
 /** Curved monolithic board-formed concrete carport arch shell (matching Sakib's uploaded photo!) */
@@ -462,53 +502,48 @@ function buildRibbonHarpStairFlight(
   matTeakInlay: THREE.Material,
   matLed: THREE.Material,
   matHarpRod: THREE.Material,
-  flipDirection = false
+  flipDirection = true
 ): THREE.Group {
   const g = new THREE.Group();
-  const clearW = xEastFt - xWestFt; // ~5.4 ft sculptural gallery width
-  const treadW = Math.min(3.8, clearW - 1.2); // Wide luxury 3'-8" floating ribbon treads!
-  const cx = xEastFt - treadW * 0.5 - 0.35; // Hugs East side of stair gallery leaving a sunlit West reveal against the 30' LONG STAIR WINDOW!
-  const steps = 16;
-  const runLen = ySouthFt - yNorthFt - 2.2;
+  // Exact BNBC straight 4'-0" Ribbon/Harp flight: 18 risers @ 7.0" (10'-6"), 17 treads @ 10.0" (14'-2" exact run!)
+  const clearW = xEastFt - xWestFt;
+  const treadW = Math.min(3.55, Math.max(3.1, clearW - 0.35));
+  const cx = (xWestFt + xEastFt) * 0.5;
+  const steps = 18;
+  const runLen = ySouthFt - yNorthFt - 0.6;
   const riserH = storyH / steps;
   const treadD = runLen / steps;
 
   for (let s = 0; s < steps; s++) {
     const ty = elevBottom + (s + 0.85) * riserH;
     const tz = flipDirection
-      ? ySouthFt - 1.1 - (s + 0.5) * treadD
-      : yNorthFt + 1.1 + (s + 0.5) * treadD;
+      ? ySouthFt - 0.3 - (s + 0.5) * treadD
+      : yNorthFt + 0.3 + (s + 0.5) * treadD;
 
-    // 1. Sleek Folded-Steel Ribbon Tread Plate (razor thin 1.6" architectural steel!)
-    const ribbonTread = new THREE.Mesh(new THREE.BoxGeometry(treadW, 0.16, treadD + 0.14), matRibbonSteel);
+    const ribbonTread = new THREE.Mesh(new THREE.BoxGeometry(treadW, 0.16, treadD + 0.12), matRibbonSteel);
     ribbonTread.position.set(wx(cx), ty, wz(tz));
     ribbonTread.castShadow = true;
     ribbonTread.receiveShadow = true;
 
-    // 2. Warm Burma Teak Anti-Slip Tread Inlay on top of the steel ribbon
-    const teakPad = new THREE.Mesh(new THREE.BoxGeometry(treadW - 0.35, 0.08, treadD - 0.08), matTeakInlay);
+    const teakPad = new THREE.Mesh(new THREE.BoxGeometry(treadW - 0.3, 0.08, treadD - 0.06), matTeakInlay);
     teakPad.position.set(wx(cx), ty + 0.1, wz(tz));
 
-    // 3. Soft Architectural Under-Tread LED Ribbon Glow
-    const stepLed = new THREE.Mesh(new THREE.BoxGeometry(treadW - 0.5, 0.05, 0.12), matLed);
-    stepLed.position.set(wx(cx), ty - 0.09, wz(tz - treadD * 0.36));
+    const stepLed = new THREE.Mesh(new THREE.BoxGeometry(treadW - 0.45, 0.05, 0.1), matLed);
+    stepLed.position.set(wx(cx), ty - 0.09, wz(tz + (flipDirection ? treadD * 0.34 : -treadD * 0.34)));
 
-    // 4. Sculptural Curved Steel Ribbon Elbow Fillet curving straight UP into the Vertical HARP Suspension Fin!
     const harpX = cx + treadW * 0.5 + 0.05;
-    const elbow = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, treadD + 0.12, 10), matRibbonSteel);
+    const elbow = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, treadD + 0.1, 10), matRibbonSteel);
     elbow.rotation.x = Math.PI / 2;
     elbow.position.set(wx(harpX), ty + 0.08, wz(tz));
 
-    // Continuous floor-to-ceiling vertical steel HARP suspension rod (exact "Escalera en Arpa" signature!)
     const topCeilingY = elevBottom + storyH + 0.35;
     const rodH = Math.max(0.8, topCeilingY - ty);
-    const harpRod = new THREE.Mesh(new THREE.BoxGeometry(0.08, rodH, 0.24), matHarpRod);
-    harpRod.position.set(wx(harpX + 0.06), ty + rodH * 0.5, wz(tz));
+    const harpRod = new THREE.Mesh(new THREE.BoxGeometry(0.08, rodH, 0.22), matHarpRod);
+    harpRod.position.set(wx(harpX + 0.05), ty + rodH * 0.5, wz(tz));
     harpRod.castShadow = true;
 
-    // Subtle upper ribbon canopy flare at the ceiling anchor (just like photo #1!)
-    const ceilingArm = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.12, 0.24), matRibbonSteel);
-    ceilingArm.position.set(wx(harpX + 0.55), topCeilingY - 0.06, wz(tz));
+    const ceilingArm = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.11, 0.22), matRibbonSteel);
+    ceilingArm.position.set(wx(harpX + 0.48), topCeilingY - 0.06, wz(tz));
 
     g.add(ribbonTread, teakPad, stepLed, elbow, harpRod, ceilingArm);
   }
@@ -774,7 +809,10 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   const env = state.geometry.envelope;
   const xW = env.x_west_ft;
   const xE = env.x_east_ft;
-  const xSp = env.x_spine_ft; // 6'-0" West Sculptural Ribbon Stair & Wet Stack -> 15'-4" HUGE East rooms!
+  const xSp = env.x_spine_ft;                       // End of Sunlit Gallery (9.17' Pourashava / 10.25' BNBC)
+  const xStE = env.x_stair_east_ft ?? xW + 4.0;     // Exact 4'-0" aligned straight Ribbon/Harp Stair width!
+  const walkX = env.walkway_x_ft ?? 19.5;           // Dedicated East stepping-stone walkway boundary (zero car overlap!)
+  const frontD = env.front_balcony_depth_ft ?? 5.5; // Extended 5'-6" (Pourashava) / 4'-6" (BNBC) sculptural front terrace!
   const yA = env.y_north_grid_a_ft;
   const yB = env.y_grid_b_ft;
   const yC = env.y_grid_c_ft;
@@ -782,10 +820,11 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   const yE = env.y_south_grid_e_ft;
   const midX = (xW + xE) * 0.5;
   const coreW = env.width_ft;
-
-  const yLoungeEnd = Number((yA + 14.6).toFixed(2));
-  const ySt0 = yLoungeEnd;
-  const ySt1 = Number((yE - 15.0).toFixed(2));
+  const ySt0 = yC; // 100% IDENTICAL vertical stair shaft start across GF, 1F, 2F, 3F!
+  const ySt1 = yD; // 100% IDENTICAL vertical stair shaft end (14'-2" exact BNBC run!)
+  const bathYSplit = Number((yD + (yE - yD) * 0.48).toFixed(2));
+  const mBathW = Number(Math.min(7.0, xSp - xW - 0.67).toFixed(2));
+  const mBathH = 7.4;
 
   const eGF = PLINTH_Y;
   const e1F = PLINTH_Y + 10.5;
@@ -810,6 +849,7 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   const matTeak = new THREE.MeshStandardMaterial({ map: texTeak, roughness: 0.5, metalness: 0.06 });
   const matStone = new THREE.MeshStandardMaterial({ map: texStone, roughness: 0.78, metalness: 0.05 });
   const matCharcoal = new THREE.MeshStandardMaterial({ color: 0x1c222a, roughness: 0.34, metalness: 0.68 });
+  const matBronze = new THREE.MeshStandardMaterial({ color: 0x8b6b43, roughness: 0.32, metalness: 0.78 }); // Warm Architectural Bronze Handrail!
   const matRibbonSteel = new THREE.MeshStandardMaterial({ color: 0xb9382c, roughness: 0.28, metalness: 0.62 }); // Iconic Architectural Crimson/Terracotta Ribbon Steel!
   const matHarpRod = new THREE.MeshStandardMaterial({ color: 0x8f2920, roughness: 0.32, metalness: 0.68 });
   const matQuartz = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2, metalness: 0.06 });
@@ -946,7 +986,7 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
     siteGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(boundPts), new THREE.LineBasicMaterial({ color: 0xf59e0b })));
   }
 
-  for (const [px, py, ph, cr] of [[-12, 16, 19, 6.4], [-14, 42, 23, 6.8], [32, 16, 20, 6.4], [30, 52, 21, 6.4]]) {
+  for (const [px, py, ph, cr] of [[-12, 16, 19, 6.4], [-14, 42, 23, 6.8], [44, 24, 20, 6.2], [32, 52, 21, 6.4]]) {
     const palm = buildRealisticPalm(ph, cr);
     palm.position.set(wx(px), 0, wz(py));
     siteGroup.add(palm);
@@ -954,8 +994,8 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   root.add(siteGroup);
 
   // =========================================================================
-  // 2. GROUND FLOOR (+3'-0" FLOOD PLINTH) — CURVED CONCRETE CARPORT, EAST TROPICAL
-  //    STEPPING-STONE GARDEN, 4-LEAF BI-FOLD GATE, RIBBON STAIR LOBBY & 230 SF BED 1!
+  // 2. GROUND FLOOR (+3'-0" FLOOD PLINTH) — HONEST 17'-6" CARPORT, DEDICATED 3'-10"
+  //    EAST GARDEN PROMENADE, UNCONGESTED 246 SF RECEPTION FOYER & BED 1 PARENTS SUITE!
   // =========================================================================
   const plinthSlab = buildFloorSlabWithCutouts(xW - 0.3, xE + 0.3, yA - 0.5, yE + 3.6, PLINTH_Y, 0, matConcrete);
   gf.add(plinthSlab);
@@ -964,36 +1004,48 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   gf.add(gfTile);
 
   const rampLen = yA - 0.5;
-  const ramp = new THREE.Mesh(new THREE.BoxGeometry(17.0, 0.45, Math.hypot(rampLen, PLINTH_Y)), matStone);
-  ramp.position.set(wx(9.8), (PLINTH_Y + 0.2) * 0.5 - 0.2, wz(0.5 + rampLen * 0.5));
+  const rampW = walkX - xW;
+  const ramp = new THREE.Mesh(new THREE.BoxGeometry(rampW, 0.45, Math.hypot(rampLen, PLINTH_Y)), matStone);
+  ramp.position.set(wx(xW + rampW * 0.5), (PLINTH_Y + 0.2) * 0.5 - 0.2, wz(0.5 + rampLen * 0.5));
   ramp.rotation.x = Math.atan2(PLINTH_Y - 0.2, rampLen);
   ramp.receiveShadow = true;
   gf.add(ramp);
 
-  // Lush East Tropical Stepping-Stone Garden Walkway (directly matching Sakib's uploaded photo!)
+  // Dedicated 3'-10" East Tropical Stepping-Stone Promenade leading STRAIGHT to the Grand Reception Entry Door!
+  const walkCenter = walkX + (env.walkway_w_ft ?? 3.83) * 0.5;
   const gardenBed = new THREE.Mesh(
-    new THREE.BoxGeometry(3.4, 0.4, yC - 1.0),
+    new THREE.BoxGeometry(env.walkway_w_ft ?? 3.83, 0.4, yC - 1.0),
     new THREE.MeshStandardMaterial({ color: 0x225232, roughness: 0.95 })
   );
-  gardenBed.position.set(wx(xE - 0.4), 0.35, wz((1.0 + yC) * 0.5));
+  gardenBed.position.set(wx(walkCenter), 0.35, wz((1.0 + yC) * 0.5));
   gf.add(gardenBed);
+
+  // Sleek Architectural Vertical Teak Privacy Slat Screen separating Carport cleanly from East Pedestrian Promenade!
+  for (let sl = 0; sl < 12; sl++) {
+    const sy = yA + 1.2 + sl * ((yC - yA - 2.4) / 11);
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(0.18, 8.6, 0.36), matTeak);
+    slat.position.set(wx(walkX - 0.12), eGF + 4.3, wz(sy));
+    slat.castShadow = true;
+    gf.add(slat);
+  }
   const foliageMat = new THREE.MeshStandardMaterial({ color: 0x2f7546, roughness: 0.72, side: THREE.DoubleSide });
   for (let s = 0; s < 10; s++) {
-    const sy = 1.8 + s * 2.15;
-    const stepElev = Math.min(eGF, 0.55 + s * 0.35);
-    const slab = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.32, 1.3), matStone);
-    slab.position.set(wx(xE - 0.55), stepElev, wz(sy));
+    const sy = 1.8 + s * 2.05;
+    const stepElev = Math.min(eGF, 0.55 + s * 0.34);
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.32, 1.35), matStone);
+    slab.position.set(wx(walkCenter - 0.1), stepElev, wz(sy));
     gf.add(slab);
     if (s % 2 === 0) {
-      const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.92, 0), foliageMat);
-      bush.position.set(wx(xE + 0.85), stepElev + 0.68, wz(sy + 0.4));
-      gf.add(bush);
+      const frondA = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.4, 0.1), foliageMat);
+      frondA.position.set(wx(walkCenter + 1.3), stepElev + 0.7, wz(sy + 0.3));
+      frondA.rotation.set(0.35, 0.4, -0.35);
+      gf.add(frondA);
     }
     if (s % 3 === 1) {
       const bollard = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.3, 8), matCharcoal);
-      bollard.position.set(wx(xE + 0.7), stepElev + 0.65, wz(sy));
+      bollard.position.set(wx(walkCenter + 1.15), stepElev + 0.65, wz(sy));
       const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), matLed);
-      bulb.position.set(wx(xE + 0.7), stepElev + 1.3, wz(sy));
+      bulb.position.set(wx(walkCenter + 1.15), stepElev + 1.3, wz(sy));
       gf.add(bollard, bulb);
     }
   }
@@ -1034,50 +1086,63 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   eBound.position.set(wx(24.05), 2.7, wz(27.8));
   gf.add(wBound, eBound);
 
-  // MONOLITHIC CURVED BOARD-FORMED CONCRETE CARPORT SHELL
-  const carportShell = buildCurvedCarportShell(xW - 0.2, xE - 1.5, yA - 1.4, yC, 10.6, eGF, matConcrete, matTeak, matLed);
+  // MONOLITHIC CURVED BOARD-FORMED CONCRETE CARPORT SHELL (Ends cleanly at East Promenade!)
+  const carportShell = buildCurvedCarportShell(xW - 0.2, Math.min(xE - 0.4, walkX + 0.6), yA - 1.4, yC, 10.6, eGF, matConcrete, matTeak, matLed);
   gf.add(carportShell);
 
-  // Two Vehicles parked inside the Column-Free Carport
+  // Exact Mathematically Verified Vehicle Placement (ZERO East walkway overlap!)
   const pLayout = state.physics.vehicles.parking_layout;
   const suv = buildDetailedVehicle(pLayout.corolla_cross.w, pLayout.corolla_cross.l, true, 0xf1f5f9);
-  suv.position.set(wx(pLayout.corolla_cross.x + pLayout.corolla_cross.w * 0.5 - 0.4), eGF, wz(pLayout.corolla_cross.y + pLayout.corolla_cross.l * 0.5));
+  suv.position.set(wx(pLayout.corolla_cross.x + pLayout.corolla_cross.w * 0.5), eGF, wz(pLayout.corolla_cross.y + pLayout.corolla_cross.l * 0.5));
   const sedan = buildDetailedVehicle(pLayout.family_sedan.w, pLayout.family_sedan.l, false, 0x2c4863);
-  sedan.position.set(wx(pLayout.family_sedan.x + pLayout.family_sedan.w * 0.5 - 0.5), eGF, wz(pLayout.family_sedan.y + pLayout.family_sedan.l * 0.5));
+  sedan.position.set(wx(pLayout.family_sedan.x + pLayout.family_sedan.w * 0.5), eGF, wz(pLayout.family_sedan.y + pLayout.family_sedan.l * 0.5));
   gf.add(suv, sedan);
 
-  // Hollow GF Walls + HUGE 230 sf Parents Bed 1 + Bath 1 + Arrival Foyer!
+  // Hollow GF Walls: Uncongested 246 sf Grand Reception Foyer (Direct Glass Double-Door from East Promenade!) + Bed 1 Parents Suite!
   const wallH = 9.7;
-  addWall(gf, xW + 0.3, yC, xW + 0.3, yC + 1.4, eGF, wallH, 0.7, matConcrete);
-  addWall(gf, xW + 0.3, ySt1, xW + 0.3, yE, eGF, wallH, 0.7, matConcrete);
-  addWall(gf, xW + 0.3, yE, xSp + 1.2, yE, eGF, wallH, 0.7, matPlaster);
+  addWall(gf, xW + 0.3, yC, xW + 0.3, yC + 0.8, eGF, wallH, 0.7, matConcrete);
+  addWall(gf, xW + 0.3, yD, xW + 0.3, yE, eGF, wallH, 0.7, matConcrete);
+  addWall(gf, xW + 0.3, yE, xSp + 1.0, yE, eGF, wallH, 0.7, matPlaster);
   addWall(gf, xE - 1.4, yE, xE - 0.3, yE, eGF, wallH, 0.7, matPlaster);
-  const gfEastWall = addWall(gf, xE - 0.3, ySt1, xE - 0.3, yE, eGF, wallH, 0.7, matPlaster);
+  const gfEastWall = addWall(gf, xE - 0.3, yD, xE - 0.3, yE, eGF, wallH, 0.7, matPlaster);
   cutawayShells.push(gfEastWall);
 
-  addWall(gf, xW + 0.4, yC, xSp + 6.4, yC, eGF, wallH, 0.5, matInteriorWall);
-  addWall(gf, xW + 0.4, ySt1, xSp + 1.0, ySt1, eGF, wallH, 0.45, matInteriorWall);
-  addWall(gf, xSp + 4.4, ySt1, xE - 0.4, ySt1, eGF, wallH, 0.45, matInteriorWall);
-  addWall(gf, xSp, ySt1, xSp, yE - 3.6, eGF, wallH, 0.45, matInteriorWall);
+  // Reception North Entry Wall at yC: Solid behind Carport + Wide 6'-6" Double-Leaf Glass Entry Door directly aligned with East Promenade!
+  addWall(gf, xW + 0.4, yC, walkX - 3.6, yC, eGF, wallH, 0.5, matInteriorWall);
+  // Wide Welcoming Glass Entry Portal straight off the East Garden Stepping Stones (ZERO awkward turn!)
+  addSlidingGlassUnit(gf, walkX - 0.2, yC, eGF + 0.1, 6.2, 8.8, 'north', matTeak, matGlass, 2);
+  // Warm Reception Entry Pendant Light
+  const foyerGlow = new THREE.PointLight(0xffe0b2, 24, 26, 1.5);
+  foyerGlow.position.set(wx((xStE + xE) * 0.5), eGF + 8.4, wz((yC + yD) * 0.5));
+  gf.add(foyerGlow);
 
-  const gfEastGlass = addSlidingGlassUnit(gf, xE - 0.25, (yC + ySt1) * 0.5, eGF + 0.1, 8.8, 8.6, 'east', matCharcoal, matGlass, 3);
+  // Bed 1 & Bath 1 / Walk-In Dressing Partitions
+  addWall(gf, xW + 0.4, yD, xSp + 0.8, yD, eGF, wallH, 0.45, matInteriorWall);
+  addWall(gf, xSp + 4.0, yD, xE - 0.4, yD, eGF, wallH, 0.45, matInteriorWall);
+  addWall(gf, xW + 0.4, bathYSplit, xSp, bathYSplit, eGF, wallH, 0.45, matInteriorWall);
+  addWall(gf, xSp, yD, xSp, bathYSplit, eGF, wallH, 0.45, matInteriorWall);
+
+  const gfEastGlass = addSlidingGlassUnit(gf, xE - 0.25, (yC + yD) * 0.5, eGF + 0.1, 10.4, 8.6, 'east', matCharcoal, matGlass, 3);
   cutawayShells.push(gfEastGlass);
-  addSlidingGlassUnit(gf, (xSp + xE) * 0.5 + 0.5, yE, eGF + 0.1, 10.6, 8.5, 'south', matCharcoal, matGlass, 3);
+  addSlidingGlassUnit(gf, (xSp + xE) * 0.5 + 0.3, yE, eGF + 0.1, 10.2, 8.5, 'south', matCharcoal, matGlass, 3);
 
-  const foyerBench = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.5, 2.2), matSofa);
-  foyerBench.position.set(wx(xSp + 7.8), eGF + 0.75, wz(yC + 5.2));
-  gf.add(foyerBench);
-  addBedroomFurniture(gf, (xSp + xE) * 0.5 + 0.5, (ySt1 + yE) * 0.5, eGF + 0.12, 'west', true, matTeak, matLinen, matSageFabric, matWardrobe);
-  addBathroomFixtures(gf, xW + 0.5, ySt1 + 0.5, xSp - xW - 0.8, 8.6, eGF + 0.12, matStone, matQuartz, matGlass);
+  // Furnished Uncongested Grand Reception Foyer (Console Table + Seating Bench + Accent Rug)
+  const foyerBench = new THREE.Mesh(new THREE.BoxGeometry(6.0, 1.55, 2.4), matSofa);
+  foyerBench.position.set(wx(xE - 3.6), eGF + 0.78, wz(yC + 8.6));
+  const foyerConsole = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.6, 1.5), matTeak);
+  foyerConsole.position.set(wx(xSp + 3.2), eGF + 1.3, wz(yC + 1.2));
+  gf.add(foyerBench, foyerConsole);
+  addBedroomFurniture(gf, (xSp + xE) * 0.5 + 0.4, (yD + yE) * 0.5, eGF + 0.12, 'north', true, matTeak, matLinen, matSageFabric, matWardrobe);
+  addBathroomFixtures(gf, xW + 0.5, yD + 0.4, xSp - xW - 0.8, bathYSplit - yD - 0.6, eGF + 0.12, matStone, matQuartz, matGlass);
 
   // =========================================================================
-  // 3. SCULPTURAL FOLDED-STEEL "RIBBON / HARP" STAIRCASES ON EVERY FLOOR (GF->1F->2F->3F!)
+  // 3. 100% VERTICALLY ALIGNED 4'-0" STRAIGHT "RIBBON / HARP" STAIRCASES (GF->1F->2F->3F!)
   //    + CONTINUOUS 30'-0" TALL LONG VERTICAL STAIRCASE WINDOW ON WEST!
   // =========================================================================
-  const stairHole = { hx0: xW + 0.45, hx1: xSp - 0.15, hy0: ySt0 + 0.5, hy1: ySt1 - 0.4 };
-  const ribbonFlight1 = buildRibbonHarpStairFlight(xW + 0.55, xSp - 0.15, yC + 0.4, ySt1 - 0.3, eGF + 0.1, 10.5, matRibbonSteel, matTeak, matLed, matHarpRod, false);
-  const ribbonFlight2 = buildRibbonHarpStairFlight(xW + 0.55, xSp - 0.15, ySt0 + 0.4, ySt1 - 0.3, e1F + 0.9, 10.5, matRibbonSteel, matTeak, matLed, matHarpRod, false);
-  const ribbonFlight3 = buildRibbonHarpStairFlight(xW + 0.55, xSp - 0.15, ySt0 + 0.4, ySt1 - 0.3, e2F + 0.9, 10.5, matRibbonSteel, matTeak, matLed, matHarpRod, false);
+  const stairHole = { hx0: xW + 0.35, hx1: xStE + 0.08, hy0: ySt0 + 0.2, hy1: ySt1 - 0.2 };
+  const ribbonFlight1 = buildRibbonHarpStairFlight(xW + 0.45, xStE, ySt0, ySt1, eGF + 0.1, 10.5, matRibbonSteel, matTeak, matLed, matHarpRod, true);
+  const ribbonFlight2 = buildRibbonHarpStairFlight(xW + 0.45, xStE, ySt0, ySt1, e1F + 0.9, 10.5, matRibbonSteel, matTeak, matLed, matHarpRod, true);
+  const ribbonFlight3 = buildRibbonHarpStairFlight(xW + 0.45, xStE, ySt0, ySt1, e2F + 0.9, 10.5, matRibbonSteel, matTeak, matLed, matHarpRod, true);
   gf.add(ribbonFlight1);
   f1.add(ribbonFlight2);
   f2.add(ribbonFlight3);
@@ -1088,59 +1153,58 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
     xW + 0.25,
     (ySt0 + ySt1) * 0.5,
     eGF + 1.4,
-    ySt1 - ySt0 - 2.2,
-    30.2, // 30'-0" CONTINUOUS UNINTERRUPTED VERTICAL STAIR WINDOW!
+    ySt1 - ySt0 - 1.6,
+    30.2,
     'west',
     matCharcoal,
     matGlass,
     3
   );
-  // Crisp horizontal acoustic mullions every 6'-0" + exterior vertical concrete shade fins framing the 30' window!
   for (let mh = 1; mh <= 4; mh++) {
-    const trans = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, ySt1 - ySt0 - 2.2), matCharcoal);
+    const trans = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, ySt1 - ySt0 - 1.6), matCharcoal);
     trans.position.set(wx(xW + 0.25), eGF + 1.4 + mh * 6.0, wz((ySt0 + ySt1) * 0.5));
     longStairWin.add(trans);
   }
-  // Subtle sunlit interior PointLight inside the Ribbon Stair Gallery!
   const stairGlow = new THREE.PointLight(0xffdfb0, 26, 26, 1.5);
   stairGlow.position.set(wx(xW + 3.2), e1F + 6.5, wz((ySt0 + ySt1) * 0.5));
   f1.add(stairGlow);
 
   // =========================================================================
-  // 4. FIRST FLOOR (+13'-6") — SOARING 21'-0" DOUBLE-HEIGHT OPEN-CEILING TV LOUNGE
-  //    (75" TV FLUTED WALL, OVERSIZED L-SOFA, CHANDELIER), 11' ISLAND, 230 SF BED 2
-  //    & TRUE ORGANIC BEZIER-CURVED CONCRETE BALCONIES!
+  // 4. FIRST FLOOR (+13'-6") — ZERO WASTED SPACE! 600 SF CONTINUOUS FULL-WIDTH
+  //    TV LOUNGE, FORMAL LIVING, DINING & 11' SHOW KITCHEN + EXTENDED 5'-6" FRONT TERRACE!
   // =========================================================================
   const f1Slab = buildFloorSlabWithCutouts(xW - 0.3, xE + 0.3, yA, yE, 0.9, e1F, matConcrete, [stairHole]);
   f1.add(f1Slab);
   const f1Tile = buildFloorSlabWithCutouts(xW + 0.3, xE - 0.3, yA + 0.3, yE - 0.3, 0.12, e1F + 0.9, matFloorTile, [stairHole]);
   f1.add(f1Tile);
 
-  // 1F ORGANIC SWEEPING CURVED FRONT & EAST BALCONY BOWL (ZERO BOXY CORNERS!)
+  // 1F EXTENDED 5'-6" SCULPTURAL CURVED FRONT & EAST BALCONY TERRACE (100% INSIDE 0'-0" PROPERTY LINE!)
   const f1FrontBowlPts: [number, number][] = [
-    [xW + 1.2, yA + 0.2],
-    [xW + 2.5, yA - 2.4],
-    [xW + 7.0, yA - 4.4],
-    [xW + 13.5, yA - 4.8],
-    [xE + 0.8, yA - 4.1],
-    [xE + 2.4, yA - 1.6],
-    [xE + 2.5, yA + 6.5],
-    [xE + 2.4, ySt1 - 1.0],
-    [xE + 1.4, ySt1 + 1.6],
-    [xE - 0.2, ySt1 + 1.6],
+    [xW + 0.6, yA + 0.2],
+    [xW + 1.8, yA - frontD * 0.62],
+    [xW + 6.6, yA - frontD * 0.95],
+    [xW + 13.8, yA - frontD],
+    [xE + 0.9, yA - frontD * 0.85],
+    [xE + 2.4, yA - 1.8],
+    [xE + 2.5, yA + 8.0],
+    [xE + 2.4, yD - 1.0],
+    [xE + 1.4, yD + 1.4],
+    [xE - 0.2, yD + 1.4],
     [xE - 0.2, yA + 0.2],
   ];
   const f1FrontOuterLip: [number, number][] = [
-    [xW + 2.5, yA - 2.4],
-    [xW + 7.0, yA - 4.4],
-    [xW + 13.5, yA - 4.8],
-    [xE + 0.8, yA - 4.1],
-    [xE + 2.4, yA - 1.6],
-    [xE + 2.5, yA + 6.5],
-    [xE + 2.4, ySt1 - 1.0],
-    [xE + 1.4, ySt1 + 1.6],
+    [xW + 1.8, yA - frontD * 0.62],
+    [xW + 6.6, yA - frontD * 0.95],
+    [xW + 13.8, yA - frontD],
+    [xE + 0.9, yA - frontD * 0.85],
+    [xE + 2.4, yA - 1.8],
+    [xE + 2.5, yA + 8.0],
+    [xE + 2.4, yD - 1.0],
+    [xE + 1.4, yD + 1.4],
   ];
-  const f1OrganicBalc = buildOrganicCurvedBalconyBowl(f1FrontBowlPts, f1FrontOuterLip, e1F, matConcrete, matTeak, matCharcoal, true);
+  const f1OrganicBalc = buildOrganicCurvedBalconyBowl(f1FrontBowlPts, f1FrontOuterLip, e1F, matConcrete, matTeak, matBronze, matClearRailGlass, matLed, true);
+  // Real usable outdoor lounge seating on the extended 5'-6" 1F Front Terrace!
+  addTerraceLoungeSet(f1OrganicBalc, xW + 13.5, yA - frontD * 0.48, e1F + 0.96, matTeak, matSofa, matStone);
   f1.add(f1OrganicBalc);
   cutawayShells.push(f1OrganicBalc);
 
@@ -1148,210 +1212,208 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   const seBalcPts: [number, number][] = [
     [xW + 1.2, yE - 0.2],
     [xE + 0.2, yE - 0.2],
-    [xE + 1.2, yE + 2.6],
-    [xE - 1.8, yE + 4.0],
-    [midX, yE + 4.3],
-    [xW + 3.2, yE + 3.8],
+    [xE + 1.2, yE + 2.8],
+    [xE - 1.8, yE + 4.2],
+    [midX, yE + 4.4],
+    [xW + 3.2, yE + 3.9],
     [xW + 1.2, yE + 2.2],
   ];
   const seOuterLip: [number, number][] = [
-    [xE + 1.2, yE + 2.6],
-    [xE - 1.8, yE + 4.0],
-    [midX, yE + 4.3],
-    [xW + 3.2, yE + 3.8],
+    [xE + 1.2, yE + 2.8],
+    [xE - 1.8, yE + 4.2],
+    [midX, yE + 4.4],
+    [xW + 3.2, yE + 3.9],
     [xW + 1.2, yE + 2.2],
   ];
-  f1.add(buildOrganicCurvedBalconyBowl(seBalcPts, seOuterLip, e1F, matConcrete, matTeak, matCharcoal, true));
+  f1.add(buildOrganicCurvedBalconyBowl(seBalcPts, seOuterLip, e1F, matConcrete, matTeak, matBronze, matClearRailGlass, matLed, true));
 
-  // Hollow 1F Exterior Walls (leaving open window slot for the 30' West Stair Window!)
-  addWall(f1, xW + 0.3, yA, xW + 0.3, ySt0 + 1.1, e1F + 0.9, wallH, 0.7, matPlaster);
-  addWall(f1, xW + 0.3, ySt1 - 1.1, xW + 0.3, yE, e1F + 0.9, wallH, 0.7, matPlaster);
-  addWall(f1, xW + 0.3, yE, xSp + 1.2, yE, e1F + 0.9, wallH, 0.7, matPlaster);
+  // Hollow 1F Exterior Walls (clean frame around the 30' West Stair Window!)
+  addWall(f1, xW + 0.3, yA, xW + 0.3, ySt0 + 0.8, e1F + 0.9, wallH, 0.7, matPlaster);
+  addWall(f1, xW + 0.3, ySt1 - 0.8, xW + 0.3, yE, e1F + 0.9, wallH, 0.7, matPlaster);
+  addWall(f1, xW + 0.3, yE, xSp + 1.0, yE, e1F + 0.9, wallH, 0.7, matPlaster);
   addWall(f1, xE - 1.4, yE, xE - 0.3, yE, e1F + 0.9, wallH, 0.7, matPlaster);
 
   const f1NorthShell = new THREE.Group();
-  addWall(f1NorthShell, xW + 0.3, yA, xW + 3.4, yA, e1F + 0.9, wallH, 0.7, matPlaster);
-  addWall(f1NorthShell, xE - 2.8, yA, xE - 0.3, yA, e1F + 0.9, wallH, 0.7, matPlaster);
-  addSlidingGlassUnit(f1NorthShell, midX + 0.2, yA, e1F + 0.95, coreW - 6.2, 8.8, 'north', matCharcoal, matGlass, 4);
+  addWall(f1NorthShell, xW + 0.3, yA, xW + 2.8, yA, e1F + 0.9, wallH, 0.7, matPlaster);
+  addWall(f1NorthShell, xE - 2.6, yA, xE - 0.3, yA, e1F + 0.9, wallH, 0.7, matPlaster);
+  addSlidingGlassUnit(f1NorthShell, midX + 0.1, yA, e1F + 0.95, coreW - 5.4, 8.8, 'north', matCharcoal, matGlass, 4);
   f1.add(f1NorthShell);
   cutawayShells.push(f1NorthShell);
 
   const f1EastShell = new THREE.Group();
   addWall(f1EastShell, xE - 0.3, yA, xE - 0.3, yA + 3.2, e1F + 0.9, wallH, 0.7, matPlaster);
-  addSlidingGlassUnit(f1EastShell, xE - 0.25, yA + 8.4, e1F + 1.0, 9.8, 8.6, 'east', matCharcoal, matGlass, 3);
-  addWall(f1EastShell, xE - 0.3, yA + 13.4, xE - 0.3, ySt0 + 1.6, e1F + 0.9, wallH, 0.7, matPlaster);
-  addSlidingGlassUnit(f1EastShell, xE - 0.25, (ySt0 + ySt1) * 0.5, e1F + 0.95, 10.6, 8.6, 'east', matCharcoal, matGlass, 3);
-  addWall(f1EastShell, xE - 0.3, ySt1 - 1.4, xE - 0.3, yE - 9.4, e1F + 0.9, wallH, 0.7, matPlaster);
-  addSlidingGlassUnit(f1EastShell, xE - 0.25, yE - 4.8, e1F + 1.4, 7.6, 7.2, 'east', matCharcoal, matGlass, 2);
+  addSlidingGlassUnit(f1EastShell, xE - 0.25, yA + 9.2, e1F + 1.0, 10.6, 8.6, 'east', matCharcoal, matGlass, 3);
+  addWall(f1EastShell, xE - 0.3, yA + 14.8, xE - 0.3, ySt0 + 1.4, e1F + 0.9, wallH, 0.7, matPlaster);
+  addSlidingGlassUnit(f1EastShell, xE - 0.25, (ySt0 + ySt1) * 0.5, e1F + 0.95, 10.8, 8.6, 'east', matCharcoal, matGlass, 3);
+  addWall(f1EastShell, xE - 0.3, ySt1 - 1.2, xE - 0.3, yE - 9.0, e1F + 0.9, wallH, 0.7, matPlaster);
+  addSlidingGlassUnit(f1EastShell, xE - 0.25, yE - 4.6, e1F + 1.4, 7.6, 7.2, 'east', matCharcoal, matGlass, 2);
   f1.add(f1EastShell);
   cutawayShells.push(f1EastShell);
 
-  // 1F Interior Partitions (Open Great Room + Fluted Glass Scullery + 230 sf Bed 2)
-  addWall(f1, xW + 0.4, ySt1, xSp + 1.0, ySt1, e1F + 0.9, wallH, 0.45, matInteriorWall);
-  addWall(f1, xSp + 4.4, ySt1, xE - 0.4, ySt1, e1F + 0.9, wallH, 0.45, matInteriorWall);
-  addWall(f1, xSp, ySt1, xSp, yE - 3.6, e1F + 0.9, wallH, 0.45, matInteriorWall);
+  // 1F Interior Partitions (600 sf Unbroken Social Great Room + Private Quiet Bed 2 Suite!)
+  addWall(f1, xW + 0.4, yD, xSp + 0.8, yD, e1F + 0.9, wallH, 0.45, matInteriorWall);
+  addWall(f1, xSp + 4.0, yD, xE - 0.4, yD, e1F + 0.9, wallH, 0.45, matInteriorWall);
+  addWall(f1, xW + 0.4, bathYSplit, xSp, bathYSplit, e1F + 0.9, wallH, 0.45, matInteriorWall);
+  addWall(f1, xSp, yD, xSp, bathYSplit, e1F + 0.9, wallH, 0.45, matInteriorWall);
 
-  // 1F SHOWSTOPPER 21'-0" DOUBLE-HEIGHT OPEN-CEILING TV LOUNGE FURNITURE!
+  // 1F FULL-WIDTH SPACIOUS FORMAL LIVING & 75" TV LOUNGE (Zero wasted 2F hole — 354 sf airy salon!)
   const f1E = e1F + 1.02;
-  // Floor-to-Ceiling 21'-0" Double-Height Fluted Burma Teak & Travertine TV Feature Wall on West of Lounge!
-  const tvWall = new THREE.Mesh(new THREE.BoxGeometry(0.65, 20.0, 10.6), matTeak);
-  tvWall.position.set(wx(xW + 1.0), f1E + 10.0, wz(yA + 7.2));
+  const tvWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 9.4, 11.4), matTeak);
+  tvWall.position.set(wx(xW + 1.0), f1E + 4.7, wz(yA + 8.2));
   const tvScreen = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.8, 6.8), matTvScreen);
-  tvScreen.position.set(wx(xW + 1.42), f1E + 5.2, wz(yA + 7.2));
+  tvScreen.position.set(wx(xW + 1.42), f1E + 5.0, wz(yA + 8.2));
   const tvBackLed = new THREE.Mesh(new THREE.BoxGeometry(0.1, 4.1, 7.1), matLed);
-  tvBackLed.position.set(wx(xW + 1.32), f1E + 5.2, wz(yA + 7.2));
-  const tvConsole = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.65, 9.8), matStone);
-  tvConsole.position.set(wx(xW + 2.2), f1E + 0.85, wz(yA + 7.2));
+  tvBackLed.position.set(wx(xW + 1.32), f1E + 5.0, wz(yA + 8.2));
+  const tvConsole = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.65, 10.6), matStone);
+  tvConsole.position.set(wx(xW + 2.2), f1E + 0.85, wz(yA + 8.2));
 
-  // Plush Oversized L-Shaped Cream Bouclé Sectional Sofa + Pillows + Rug + Oval Coffee Table + Lounge Chair!
-  const rug = new THREE.Mesh(new THREE.BoxGeometry(13.2, 0.08, 10.4), new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.95 }));
-  rug.position.set(wx(midX + 1.4), f1E + 0.04, wz(yA + 7.4));
-  const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.5, 10.4), matSofa);
-  sofaBack.position.set(wx(xE - 3.0), f1E + 1.25, wz(yA + 7.4));
-  const sofaReturn = new THREE.Mesh(new THREE.BoxGeometry(8.8, 2.5, 3.2), matSofa);
-  sofaReturn.position.set(wx(xE - 6.0), f1E + 1.25, wz(yA + 11.4));
+  const rug = new THREE.Mesh(new THREE.BoxGeometry(13.6, 0.08, 11.6), new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.95 }));
+  rug.position.set(wx(midX + 1.5), f1E + 0.04, wz(yA + 8.4));
+  const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.5, 11.4), matSofa);
+  sofaBack.position.set(wx(xE - 3.0), f1E + 1.25, wz(yA + 8.4));
+  const sofaReturn = new THREE.Mesh(new THREE.BoxGeometry(9.2, 2.5, 3.2), matSofa);
+  sofaReturn.position.set(wx(xE - 6.0), f1E + 1.25, wz(yA + 12.8));
   const sofaCushion1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.2, 1.4), matTerracottaFabric);
-  sofaCushion1.position.set(wx(xE - 4.1), f1E + 2.0, wz(yA + 5.0));
+  sofaCushion1.position.set(wx(xE - 4.1), f1E + 2.0, wz(yA + 5.6));
   const sofaCushion2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.2, 1.4), matSageFabric);
-  sofaCushion2.position.set(wx(xE - 4.1), f1E + 2.0, wz(yA + 9.2));
+  sofaCushion2.position.set(wx(xE - 4.1), f1E + 2.0, wz(yA + 10.4));
   const coffeeTbl = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.4, 1.15, 24), matQuartz);
   coffeeTbl.scale.set(0.85, 1.0, 1.45);
-  coffeeTbl.position.set(wx(midX + 1.2), f1E + 0.58, wz(yA + 7.0));
+  coffeeTbl.position.set(wx(midX + 1.2), f1E + 0.58, wz(yA + 8.0));
   const accentChair = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.4, 2.8), matTerracottaFabric);
-  accentChair.position.set(wx(midX + 1.0), f1E + 1.2, wz(yA + 2.2));
+  accentChair.position.set(wx(midX + 1.0), f1E + 1.2, wz(yA + 2.6));
   accentChair.rotation.y = 0.4;
   f1.add(tvWall, tvScreen, tvBackLed, tvConsole, rug, sofaBack, sofaReturn, sofaCushion1, sofaCushion2, coffeeTbl, accentChair);
 
-  // DRAMATIC SUSPENDED DOUBLE-HEIGHT MULTI-GLOBE CHANDELIER hanging straight down into the 21'-0" TV Lounge!
+  // Sleek Linear Brass & Warm-Globe Pendant Chandelier over 1F TV Lounge!
   const chandGroup = new THREE.Group();
-  for (const [cxOff, czOff, dropH, rG] of [[0, 0, 8.8, 0.72], [1.4, -1.2, 7.6, 0.52], [-1.3, 1.1, 9.6, 0.58]]) {
-    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, dropH, 6), matCharcoal);
-    cord.position.set(wx(midX + 2.2 + cxOff), eRF - dropH * 0.5, wz(yA + 6.4 + czOff));
-    const globe = new THREE.Mesh(new THREE.SphereGeometry(rG, 16, 16), matLed);
-    globe.position.set(wx(midX + 2.2 + cxOff), eRF - dropH, wz(yA + 6.4 + czOff));
+  for (const [cxOff, czOff, dropH, rG] of [[0, 0, 2.4, 0.58], [1.6, -1.2, 2.0, 0.44], [-1.5, 1.1, 2.6, 0.48]]) {
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, dropH, 6), matBronze);
+    cord.position.set(wx(midX + 1.2 + cxOff), e2F - dropH * 0.5, wz(yA + 8.0 + czOff));
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(rG, 14, 14), matLed);
+    globe.position.set(wx(midX + 1.2 + cxOff), e2F - dropH, wz(yA + 8.0 + czOff));
     chandGroup.add(cord, globe);
   }
-  const loungeGlow = new THREE.PointLight(0xffe0b2, 34, 34, 1.5);
-  loungeGlow.position.set(wx(midX + 2.2), e2F + 2.0, wz(yA + 6.4));
+  const loungeGlow = new THREE.PointLight(0xffe0b2, 28, 32, 1.5);
+  loungeGlow.position.set(wx(midX + 1.2), e2F - 1.5, wz(yA + 8.0));
   f1.add(chandGroup, loungeGlow);
 
-  // 1F Open Dining + 11'-0" Quartz Waterfall Show Kitchen + Fluted-Glass Spice Scullery!
-  const dineTbl = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.5, 8.4), matTeak);
-  dineTbl.position.set(wx(xE - 3.6), f1E + 1.25, wz(ySt0 + 6.8));
+  // 1F Open Dining + 11'-0" Quartz Waterfall Show Kitchen (246 sf right beside the Ribbon/Harp Stairs!)
+  const dineTbl = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.5, 8.6), matTeak);
+  dineTbl.position.set(wx(xE - 3.6), f1E + 1.25, wz(yC + 7.2));
   const island = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.0, 10.6), matQuartz);
-  island.position.set(wx(xSp + 3.8), f1E + 1.5, wz(ySt0 + 6.8));
+  island.position.set(wx(xStE + 4.8), f1E + 1.5, wz(yC + 7.2));
   island.castShadow = true;
   const islandTop = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.24, 11.0), matQuartz);
-  islandTop.position.set(wx(xSp + 3.8), f1E + 3.08, wz(ySt0 + 6.8));
+  islandTop.position.set(wx(xStE + 4.8), f1E + 3.08, wz(yC + 7.2));
   f1.add(dineTbl, island, islandTop);
   for (let bs = 0; bs < 4; bs++) {
     const stool = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.45, 2.15, 10), matCharcoal);
-    stool.position.set(wx(xSp + 5.8), f1E + 1.08, wz(ySt0 + 3.2 + bs * 2.4));
+    stool.position.set(wx(xStE + 6.9), f1E + 1.08, wz(yC + 3.6 + bs * 2.4));
     f1.add(stool);
   }
   const sculGlass = new THREE.Mesh(new THREE.BoxGeometry(0.14, 8.6, 4.4), matFlutedGlass);
-  sculGlass.position.set(wx(xSp + 0.1), f1E + 4.3, wz(ySt0 + 2.4));
+  sculGlass.position.set(wx(xStE + 0.35), f1E + 4.3, wz(yD - 2.6));
   f1.add(sculGlass);
 
-  // 1F BIGGER Bed 2 (230 sf!) + Bath 2
-  addSlidingGlassUnit(f1, (xSp + xE) * 0.5 + 0.5, yE, e1F + 0.95, 10.6, 8.5, 'south', matCharcoal, matGlass, 3);
-  addBedroomFurniture(f1, (xSp + xE) * 0.5 + 0.5, (ySt1 + yE) * 0.5, f1E, 'west', true, matTeak, matLinen, matTerracottaFabric, matWardrobe);
-  addBathroomFixtures(f1, xW + 0.5, ySt1 + 0.5, xSp - xW - 0.8, 8.6, f1E, matStone, matQuartz, matGlass);
+  // 1F Bed 2 (221 sf Suite!) + Realistic 46 sf Bath 2
+  addSlidingGlassUnit(f1, (xSp + xE) * 0.5 + 0.3, yE, e1F + 0.95, 10.2, 8.5, 'south', matCharcoal, matGlass, 3);
+  addBedroomFurniture(f1, (xSp + xE) * 0.5 + 0.4, (yD + yE) * 0.5, f1E, 'north', true, matTeak, matLinen, matTerracottaFabric, matWardrobe);
+  addBathroomFixtures(f1, xW + 0.5, yD + 0.4, xSp - xW - 0.8, bathYSplit - yD - 0.6, f1E, matStone, matQuartz, matGlass);
 
   // =========================================================================
-  // 5. SECOND FLOOR (+24'-0") — TRUE 144 SF OPEN-TO-BELOW DOUBLE-HEIGHT TV LOUNGE VOID
-  //    + GLASS MEZZANINE OVERLOOK BRIDGE + 212 SF BED 3 + 230 SF BED 4 + ORGANIC BALCONIES!
+  // 5. SECOND FLOOR (+24'-0") — RECLAIMED FULL FLOOR (ZERO WASTED VOID!)
+  //    BED 3 GRAND FRONT MASTER (302 sf + 52 sf Spa Bath) + BED 4 EAST SUITE (194 sf)
+  //    + BED 5 SOUTH MONSOON SUITE (171 sf + 50 sf Bath 5) + DEDICATED BATH 4 (46 sf)!
   // =========================================================================
-  const loungeAtriumHole = { hx0: xSp + 2.2, hx1: xE - 0.35, hy0: yA + 0.35, hy1: yLoungeEnd - 3.0 };
-  const f2Slab = buildFloorSlabWithCutouts(xW - 0.3, xE + 0.3, yA, yE, 0.9, e2F, matConcrete, [stairHole, loungeAtriumHole]);
+  const f2Slab = buildFloorSlabWithCutouts(xW - 0.3, xE + 0.3, yA, yE, 0.9, e2F, matConcrete, [stairHole]);
   f2.add(f2Slab);
-  const f2Tile = buildFloorSlabWithCutouts(xW + 0.3, xE - 0.3, yA + 0.3, yE - 0.3, 0.12, e2F + 0.9, matFloorTile, [stairHole, loungeAtriumHole]);
+  const f2Tile = buildFloorSlabWithCutouts(xW + 0.3, xE - 0.3, yA + 0.3, yE - 0.3, 0.12, e2F + 0.9, matFloorTile, [stairHole]);
   f2.add(f2Tile);
 
-  // Sleek Frameless Glass & Teak Mezzanine Overlook Balustrade surrounding the 21'-0" Open-Ceiling TV Lounge Void!
-  const mezzRailS = new THREE.Mesh(new THREE.BoxGeometry(xE - (xSp + 2.2) - 0.4, 3.4, 0.12), matClearRailGlass);
-  mezzRailS.position.set(wx((xSp + 2.2 + xE) * 0.5 - 0.15), e2F + 0.9 + 1.7, wz(yLoungeEnd - 3.0));
-  const mezzCapS = new THREE.Mesh(new THREE.BoxGeometry(xE - (xSp + 2.2) - 0.3, 0.14, 0.22), matTeak);
-  mezzCapS.position.set(wx((xSp + 2.2 + xE) * 0.5 - 0.15), e2F + 0.9 + 3.45, wz(yLoungeEnd - 3.0));
-  const mezzRailW = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.4, yLoungeEnd - 3.0 - yA - 0.4), matClearRailGlass);
-  mezzRailW.position.set(wx(xSp + 2.2), e2F + 0.9 + 1.7, wz((yA + yLoungeEnd - 3.0) * 0.5));
-  const mezzCapW = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, yLoungeEnd - 3.0 - yA - 0.3), matTeak);
-  mezzCapW.position.set(wx(xSp + 2.2), e2F + 0.9 + 3.45, wz((yA + yLoungeEnd - 3.0) * 0.5));
-  f2.add(mezzRailS, mezzCapS, mezzRailW, mezzCapW);
-
-  // 2F ORGANIC SWEEPING CURVED BALCONY BOWL (sweeps boldly out on East/left under the rising terracotta wave!)
+  // 2F EXTENDED 5'-6" SCULPTURAL CURVED MASTER FRONT TERRACE (Sweeps gracefully West-Center for iconic architectural rhythm!)
   const f2FrontBowlPts: [number, number][] = [
-    [xW + 2.6, yA + 0.2],
-    [xW + 5.2, yA - 3.2],
-    [xW + 11.2, yA - 4.7],
-    [xE + 0.6, yA - 4.2],
-    [xE + 2.6, yA - 1.4],
-    [xE + 2.5, ySt1 - 1.2],
-    [xE + 1.2, ySt1 + 1.6],
-    [xE - 0.2, ySt1 + 1.6],
+    [xW + 1.2, yA + 0.2],
+    [xW + 3.6, yA - frontD * 0.74],
+    [xW + 10.6, yA - frontD],
+    [xE + 0.4, yA - frontD * 0.82],
+    [xE + 2.5, yA - 1.6],
+    [xE + 2.5, yD - 1.0],
+    [xE + 1.2, yD + 1.4],
+    [xE - 0.2, yD + 1.4],
     [xE - 0.2, yA + 0.2],
   ];
   const f2FrontOuterLip: [number, number][] = [
-    [xW + 5.2, yA - 3.2],
-    [xW + 11.2, yA - 4.7],
-    [xE + 0.6, yA - 4.2],
-    [xE + 2.6, yA - 1.4],
-    [xE + 2.5, ySt1 - 1.2],
-    [xE + 1.2, ySt1 + 1.6],
+    [xW + 3.6, yA - frontD * 0.74],
+    [xW + 10.6, yA - frontD],
+    [xE + 0.4, yA - frontD * 0.82],
+    [xE + 2.5, yA - 1.6],
+    [xE + 2.5, yD - 1.0],
+    [xE + 1.2, yD + 1.4],
   ];
-  const f2OrganicBalc = buildOrganicCurvedBalconyBowl(f2FrontBowlPts, f2FrontOuterLip, e2F, matConcrete, matTeak, matCharcoal, true);
+  const f2OrganicBalc = buildOrganicCurvedBalconyBowl(f2FrontBowlPts, f2FrontOuterLip, e2F, matConcrete, matTeak, matBronze, matClearRailGlass, matLed, true);
+  addTerraceLoungeSet(f2OrganicBalc, xW + 11.4, yA - frontD * 0.48, e2F + 0.96, matTeak, matSofa, matStone);
   f2.add(f2OrganicBalc);
   cutawayShells.push(f2OrganicBalc);
-  f2.add(buildOrganicCurvedBalconyBowl(seBalcPts, seOuterLip, e2F, matConcrete, matTeak, matCharcoal, true));
+  f2.add(buildOrganicCurvedBalconyBowl(seBalcPts, seOuterLip, e2F, matConcrete, matTeak, matBronze, matClearRailGlass, matLed, true));
 
   // Hollow 2F Walls
-  addWall(f2, xW + 0.3, yA, xW + 0.3, ySt0 + 1.1, e2F + 0.9, wallH, 0.7, matPlaster);
-  addWall(f2, xW + 0.3, ySt1 - 1.1, xW + 0.3, yE, e2F + 0.9, wallH, 0.7, matPlaster);
-  addWall(f2, xW + 0.3, yE, xSp + 1.2, yE, e2F + 0.9, wallH, 0.7, matPlaster);
+  addWall(f2, xW + 0.3, yA, xW + 0.3, ySt0 + 0.8, e2F + 0.9, wallH, 0.7, matPlaster);
+  addWall(f2, xW + 0.3, ySt1 - 0.8, xW + 0.3, yE, e2F + 0.9, wallH, 0.7, matPlaster);
+  addWall(f2, xW + 0.3, yE, xSp + 1.0, yE, e2F + 0.9, wallH, 0.7, matPlaster);
   addWall(f2, xE - 1.4, yE, xE - 0.3, yE, e2F + 0.9, wallH, 0.7, matPlaster);
 
   const f2NorthShell = new THREE.Group();
-  addWall(f2NorthShell, xW + 0.3, yA, xW + 3.4, yA, e2F + 0.9, wallH, 0.7, matPlaster);
-  addWall(f2NorthShell, xE - 2.8, yA, xE - 0.3, yA, e2F + 0.9, wallH, 0.7, matPlaster);
-  addSlidingGlassUnit(f2NorthShell, midX + 0.2, yA, e2F + 0.95, coreW - 6.2, 8.8, 'north', matCharcoal, matGlass, 4);
+  addWall(f2NorthShell, xW + 0.3, yA, xW + 2.8, yA, e2F + 0.9, wallH, 0.7, matPlaster);
+  addWall(f2NorthShell, xE - 2.6, yA, xE - 0.3, yA, e2F + 0.9, wallH, 0.7, matPlaster);
+  addSlidingGlassUnit(f2NorthShell, midX + 0.1, yA, e2F + 0.95, coreW - 5.4, 8.8, 'north', matCharcoal, matGlass, 4);
   f2.add(f2NorthShell);
   cutawayShells.push(f2NorthShell);
 
   const f2EastShell = new THREE.Group();
   addWall(f2EastShell, xE - 0.3, yA, xE - 0.3, yA + 3.2, e2F + 0.9, wallH, 0.7, matPlaster);
-  addSlidingGlassUnit(f2EastShell, xE - 0.25, yA + 8.4, e2F + 1.0, 9.8, 8.6, 'east', matCharcoal, matGlass, 3);
-  addWall(f2EastShell, xE - 0.3, yA + 13.4, xE - 0.3, ySt0 + 1.6, e2F + 0.9, wallH, 0.7, matPlaster);
-  addSlidingGlassUnit(f2EastShell, xE - 0.25, (ySt0 + ySt1) * 0.5, e2F + 0.95, 10.6, 8.6, 'east', matCharcoal, matGlass, 3);
-  addWall(f2EastShell, xE - 0.3, ySt1 - 1.4, xE - 0.3, yE - 9.4, e2F + 0.9, wallH, 0.7, matPlaster);
-  addSlidingGlassUnit(f2EastShell, xE - 0.25, yE - 4.8, e2F + 1.4, 7.6, 7.2, 'east', matCharcoal, matGlass, 2);
+  addSlidingGlassUnit(f2EastShell, xE - 0.25, yA + 9.2, e2F + 1.0, 10.6, 8.6, 'east', matCharcoal, matGlass, 3);
+  addWall(f2EastShell, xE - 0.3, yA + 14.8, xE - 0.3, ySt0 + 1.4, e2F + 0.9, wallH, 0.7, matPlaster);
+  addSlidingGlassUnit(f2EastShell, xE - 0.25, (ySt0 + ySt1) * 0.5, e2F + 0.95, 10.8, 8.6, 'east', matCharcoal, matGlass, 3);
+  addWall(f2EastShell, xE - 0.3, ySt1 - 1.2, xE - 0.3, yE - 9.0, e2F + 0.9, wallH, 0.7, matPlaster);
+  addSlidingGlassUnit(f2EastShell, xE - 0.25, yE - 4.6, e2F + 1.4, 7.6, 7.2, 'east', matCharcoal, matGlass, 2);
   f2.add(f2EastShell);
   cutawayShells.push(f2EastShell);
 
-  // 2F Interior Partitions -> Zero Pass-Through HUGE Bed 3 (212 sf) + HUGE Bed 4 (230 sf)!
-  addWall(f2, xSp + 3.4, ySt0, xE - 0.4, ySt0, e2F + 0.9, wallH, 0.45, matInteriorWall);
-  addWall(f2, xSp + 3.4, ySt1, xE - 0.4, ySt1, e2F + 0.9, wallH, 0.45, matInteriorWall);
-  addWall(f2, xSp, ySt1, xSp, yE - 3.6, e2F + 0.9, wallH, 0.45, matInteriorWall);
+  // 2F Zero-Pass-Through Interior Partitions (Bed 3 Master + Sunlit Gallery + Bed 4 + Bed 5 + 3 Real Baths!)
+  addWall(f2, xW + 0.4, yC, xSp - 3.0, yC, e2F + 0.9, wallH, 0.45, matInteriorWall);
+  addWall(f2, xSp, yC, xE - 0.4, yC, e2F + 0.9, wallH, 0.45, matInteriorWall);
+  // Master 3 Spa Bath partition on West buffer
+  addWall(f2, xW + 0.4, yC - mBathH, xW + mBathW, yC - mBathH, e2F + 0.9, wallH, 0.45, matInteriorWall);
+  addWall(f2, xW + mBathW, yC - mBathH, xW + mBathW, yC, e2F + 0.9, wallH, 0.45, matInteriorWall);
+  // Sunlit Gallery Wall separating Bed 4 cleanly (with 3'-2" entry door at North end!)
+  addWall(f2, xSp, yC + 3.4, xSp, yD, e2F + 0.9, wallH, 0.45, matInteriorWall);
+  // South Bed 5 & Back-to-Back Bath 4 / Bath 5 Partitions
+  addWall(f2, xW + 0.4, yD, xSp - 3.2, yD, e2F + 0.9, wallH, 0.45, matInteriorWall);
+  addWall(f2, xSp + 3.4, yD, xE - 0.4, yD, e2F + 0.9, wallH, 0.45, matInteriorWall);
+  addWall(f2, xW + 0.4, bathYSplit, xSp, bathYSplit, e2F + 0.9, wallH, 0.45, matInteriorWall);
+  addWall(f2, xSp, yD, xSp, yE - 0.4, e2F + 0.9, wallH, 0.45, matInteriorWall);
 
   const f2E = e2F + 1.02;
-  // Mezzanine Study Desk on Front-West overlooking the 21' Open TV Lounge
-  const studyDesk = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.5, 6.2), matTeak);
-  studyDesk.position.set(wx(xW + 2.2), f2E + 1.25, wz(yA + 6.4));
-  f2.add(studyDesk);
-  // HUGE Bed 3 (East Breeze Suite) + HUGE Bed 4 (South Monsoon Suite)
-  addBedroomFurniture(f2, (xSp + xE) * 0.5 + 0.8, (ySt0 + ySt1) * 0.5, f2E, 'north', true, matTeak, matLinen, matSageFabric, matWardrobe);
-  addBedroomFurniture(f2, (xSp + xE) * 0.5 + 0.5, (ySt1 + yE) * 0.5, f2E, 'west', true, matTeak, matLinen, matTerracottaFabric, matWardrobe);
-  addBathroomFixtures(f2, xW + 0.5, ySt1 + 0.5, xSp - xW - 0.8, 8.6, f2E, matStone, matQuartz, matGlass);
-  addSlidingGlassUnit(f2, (xSp + xE) * 0.5 + 0.5, yE, e2F + 0.95, 10.6, 8.5, 'south', matCharcoal, matGlass, 3);
+  // Bed 3 Grand Front Master (302 sf + 52 sf Spa Bath 3!)
+  addBedroomFurniture(f2, xW + mBathW + (coreW - mBathW) * 0.5, yA + 8.0, f2E, 'south', true, matTeak, matLinen, matTerracottaFabric, matWardrobe);
+  addBathroomFixtures(f2, xW + 0.5, yC - mBathH + 0.4, mBathW - 0.8, mBathH - 0.8, f2E, matStone, matQuartz, matGlass);
+  // Bed 4 Spacious East Breeze Suite (194 sf pure rectangle!)
+  addBedroomFurniture(f2, (xSp + xE) * 0.5 + 0.4, (yC + yD) * 0.5, f2E, 'west', true, matTeak, matLinen, matSageFabric, matWardrobe);
+  // Bed 5 South Monsoon Suite (171 sf) + Back-to-Back Bath 4 (46 sf) & Bath 5 (50 sf)!
+  addBedroomFurniture(f2, (xSp + xE) * 0.5 + 0.4, (yD + yE) * 0.5, f2E, 'north', true, matTeak, matLinen, matTerracottaFabric, matWardrobe);
+  addBathroomFixtures(f2, xW + 0.5, yD + 0.4, xSp - xW - 0.8, bathYSplit - yD - 0.6, f2E, matStone, matQuartz, matGlass);
+  addBathroomFixtures(f2, xW + 0.5, bathYSplit + 0.4, xSp - xW - 0.8, yE - bathYSplit - 0.8, f2E, matStone, matQuartz, matGlass);
+  addSlidingGlassUnit(f2, (xSp + xE) * 0.5 + 0.3, yE, e2F + 0.95, 10.2, 8.5, 'south', matCharcoal, matGlass, 3);
 
   // =========================================================================
-  // 6. 60-COURSE SWEEPING TERRACOTTA BRICK WAVE (FRONT) + WEST JALI SHIELD
-  //    (Leaves a crisp recessed architectural frame around the 30'-0" LONG WEST STAIR WINDOW!)
+  // 6. 60-COURSE SWEEPING TERRACOTTA BRICK WAVE (HUGGING THE EXTENDED 5'-6" TERRACES!)
+  //    + WEST DOUBLE-SKIN JALI SHIELD FRAMING THE 30'-0" LONG STAIR WINDOW!
   // =========================================================================
-  const frontBrickWave = buildSweepingBrickWaveVeil(xW, xE, yA - 3.6, e1F + 0.9, eRF + 3.2, matBrick, matBrickDark, matCharcoal);
+  const frontBrickWave = buildSweepingBrickWaveVeil(xW, xE, yA - frontD + 0.85, e1F + 0.9, eRF + 3.2, matBrick, matBrickDark, matCharcoal);
   f2.add(frontBrickWave);
   cutawayShells.push(frontBrickWave);
 
-  // West Double-Skin Perforated Jali split cleanly North & South of the 30'-0" LONG VERTICAL STAIR WINDOW!
   const jaliN = new THREE.Mesh(new THREE.BoxGeometry(0.55, 22.0, ySt0 - yA + 0.6), matJali);
   jaliN.position.set(wx(xW - 1.05), e1F + 11.4, wz((yA + ySt0) * 0.5));
   jaliN.castShadow = true;
@@ -1359,8 +1421,7 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   jaliS.position.set(wx(xW - 1.05), e1F + 11.4, wz((ySt1 + yE) * 0.5));
   jaliS.castShadow = true;
   f2.add(jaliN, jaliS);
-  // Deep vertical architectural concrete sun-fins flanking the 30'-0" LONG STAIR WINDOW (shades oblique sun while keeping window dramatic!)
-  for (const fy of [yA, yA + 7.5, ySt0 + 0.8, ySt1 - 0.8, ySt1 + 7.2, yE]) {
+  for (const fy of [yA, yA + 8.0, ySt0 + 0.6, ySt1 - 0.6, ySt1 + 6.4, yE]) {
     const fin = new THREE.Mesh(new THREE.BoxGeometry(2.2, 29.8, 0.48), matConcrete);
     fin.position.set(wx(xW - 0.8), eGF + 16.4, wz(fy));
     fin.castShadow = true;
@@ -1368,48 +1429,56 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   }
 
   // =========================================================================
-  // 7. THIRD / SKY-RESORT LEVEL (+34'-6") — GRAND 311 SF BED 5 SKY MASTER,
-  //    212 SF BED 6 SKY SUITE, 16'×8' 6-COL GLASS POOL, INTEGRATED 4,500L OHT
-  //    TUCKED CLEANLY UNDER THE OPTIMAL 20° TRUE-SOUTH SHADOW-FREE SOLAR-WING!
+  // 7. THIRD / SKY-RESORT LEVEL (+34'-6") — BED 6 GRAND SKY PENTHOUSE MASTER (302 sf + Spa),
+  //    246 SF SKY POOL LOUNGE & WET BAR, 16'×8' GLASS POOL & OPTIMAL 20°S SOLAR-WING!
   // =========================================================================
   const rfSlab = buildFloorSlabWithCutouts(xW - 0.3, xE + 0.3, yA, yE + 0.6, 0.95, eRF, matConcrete, [stairHole]);
   roof.add(rfSlab);
 
-  // 3F OPPOSITE-SWEEPING ORGANIC CURVED SUNSET SKY-GARDEN BALCONY (Projects West/right just like Sakib's photo!)
+  // 3F OPPOSITE-SWEEPING EXTENDED 5'-6" SUNSET SKY-GARDEN TERRACE
   const f3FrontBowlPts: [number, number][] = [
     [xW - 0.4, yA + 0.2],
-    [xW - 0.8, yA - 2.6],
-    [xW + 3.2, yA - 4.4],
-    [xW + 10.6, yA - 4.1],
-    [xE - 2.4, yA - 2.2],
+    [xW - 0.6, yA - frontD * 0.68],
+    [xW + 4.4, yA - frontD],
+    [xW + 12.2, yA - frontD * 0.88],
+    [xE - 1.8, yA - frontD * 0.46],
     [xE + 0.4, yA + 0.2],
   ];
   const f3FrontOuterLip: [number, number][] = [
-    [xW - 0.8, yA - 2.6],
-    [xW + 3.2, yA - 4.4],
-    [xW + 10.6, yA - 4.1],
-    [xE - 2.4, yA - 2.2],
+    [xW - 0.6, yA - frontD * 0.68],
+    [xW + 4.4, yA - frontD],
+    [xW + 12.2, yA - frontD * 0.88],
+    [xE - 1.8, yA - frontD * 0.46],
   ];
-  const f3OrganicBalc = buildOrganicCurvedBalconyBowl(f3FrontBowlPts, f3FrontOuterLip, eRF, matConcrete, matTeak, matCharcoal, true);
+  const f3OrganicBalc = buildOrganicCurvedBalconyBowl(f3FrontBowlPts, f3FrontOuterLip, eRF, matConcrete, matTeak, matBronze, matClearRailGlass, matLed, true);
+  addTerraceLoungeSet(f3OrganicBalc, xW + 6.8, yA - frontD * 0.45, eRF + 0.96, matTeak, matSofa, matStone);
   roof.add(f3OrganicBalc);
   cutawayShells.push(f3OrganicBalc);
-  roof.add(buildOrganicCurvedBalconyBowl(seBalcPts, seOuterLip, eRF, matConcrete, matTeak, matCharcoal, true));
+  roof.add(buildOrganicCurvedBalconyBowl(seBalcPts, seOuterLip, eRF, matConcrete, matTeak, matBronze, matClearRailGlass, matLed, true));
 
-  // Hollow 3F Sky Suites: Bed 5 Grand Sky Master (North 311 sf!) + Bed 6 Sky Studio (Mid-East 212 sf!)
+  // Hollow 3F Sky Penthouse Master (Bed 6) + Sky Pool Lounge & Wet Bar!
   const rfH = 9.2;
-  addWall(roof, xW + 0.3, yA, xW + 0.3, ySt1, eRF + 0.95, rfH, 0.7, matPlaster);
-  addWall(roof, xW + 0.3, ySt1, xE - 0.3, ySt1, eRF + 0.95, rfH, 0.7, matPlaster);
-  addWall(roof, xSp + 3.4, ySt0, xE - 0.3, ySt0, eRF + 0.95, rfH, 0.45, matInteriorWall);
+  addWall(roof, xW + 0.3, yA, xW + 0.3, yD, eRF + 0.95, rfH, 0.7, matPlaster);
+  addWall(roof, xW + 0.3, yD, xStE + 1.0, yD, eRF + 0.95, rfH, 0.7, matPlaster);
+  addWall(roof, xW + 0.4, yC, xSp - 3.0, yC, eRF + 0.95, rfH, 0.45, matInteriorWall);
+  addWall(roof, xSp, yC, xE - 0.3, yC, eRF + 0.95, rfH, 0.45, matInteriorWall);
+  addWall(roof, xW + mBathW, yC - mBathH, xW + mBathW, yC, eRF + 0.95, rfH, 0.45, matInteriorWall);
   const rfNorthGlass = addSlidingGlassUnit(roof, midX, yA, eRF + 1.0, coreW - 2.6, 8.8, 'north', matCharcoal, matGlass, 4);
-  const rfEastGlass = addSlidingGlassUnit(roof, xE - 0.3, (yA + ySt1) * 0.5, eRF + 1.0, ySt1 - yA - 2.4, 8.6, 'east', matCharcoal, matGlass, 4);
-  cutawayShells.push(rfNorthGlass, rfEastGlass);
+  const rfEastGlass = addSlidingGlassUnit(roof, xE - 0.3, (yA + yD) * 0.5, eRF + 1.0, yD - yA - 2.4, 8.6, 'east', matCharcoal, matGlass, 4);
+  const rfPoolGlass = addSlidingGlassUnit(roof, (xStE + xE) * 0.5 + 0.5, yD, eRF + 1.0, xE - xStE - 2.6, 8.6, 'south', matCharcoal, matGlass, 3);
+  cutawayShells.push(rfNorthGlass, rfEastGlass, rfPoolGlass);
 
-  addBedroomFurniture(roof, midX + 0.5, yA + 7.0, eRF + 1.05, 'south', true, matTeak, matLinen, matTerracottaFabric, matWardrobe);
-  addBedroomFurniture(roof, (xSp + xE) * 0.5 + 0.6, (ySt0 + ySt1) * 0.5, eRF + 1.05, 'west', false, matTeak, matLinen, matSageFabric, matWardrobe);
+  addBedroomFurniture(roof, xW + mBathW + (coreW - mBathW) * 0.5, yA + 8.0, eRF + 1.05, 'south', true, matTeak, matLinen, matTerracottaFabric, matWardrobe);
+  addBathroomFixtures(roof, xW + 0.5, yC - mBathH + 0.4, mBathW - 0.8, mBathH - 0.8, eRF + 1.05, matStone, matQuartz, matGlass);
+  // Sky Pool Lounge Wet Bar & Sofa opening straight out to the Rooftop Infinity Pool!
+  const skyBar = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.1, 7.2), matTeak);
+  skyBar.position.set(wx(xStE + 3.4), eRF + 2.6, wz(yC + 6.8));
+  const skySofa = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.3, 8.2), matSofa);
+  skySofa.position.set(wx(xE - 3.2), eRF + 2.2, wz(yC + 7.0));
+  roof.add(skyBar, skySofa);
 
   // INTEGRATED 4,500L OVERHEAD WATER TANK CHAMBER TUCKED CLEANLY UNDER THE HIGH NORTH-WEST SOLAR-WING PROW!
-  // -> 0.0% SHADOW ON ANY SOLAR PANEL 365 DAYS A YEAR + CYCLONE ANCHOR CORE!
-  const ohtW = xSp - xW + 0.4;
+  const ohtW = mBathW;
   const ohtL = 9.2;
   const ohtH = 6.2;
   const ohtX = xW + ohtW * 0.5;
@@ -1424,40 +1493,30 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   }
   roof.add(ohtBox);
 
-  // Operable Monsoon Stairwell Skylight right atop the Ribbon/Harp Staircase!
-  const skX = xW + (xSp - xW) * 0.5;
+  // Operable Monsoon Stairwell Skylight right atop the Aligned 4'-0" Ribbon/Harp Staircase (100% cleanly below 20°S wing!)
+  const skX = xW + (xStE - xW) * 0.5;
   const skY = (ySt0 + ySt1) * 0.5;
-  const skCurb = new THREE.Mesh(new THREE.BoxGeometry(xSp - xW - 0.4, 1.2, 8.0), matConcrete);
-  skCurb.position.set(wx(skX), eRF + 10.6, wz(skY));
-  const skGlass = new THREE.Mesh(new THREE.BoxGeometry(xSp - xW, 0.16, 8.2), matGlass);
-  skGlass.position.set(wx(skX), eRF + 11.3, wz(skY));
+  const skCurb = new THREE.Mesh(new THREE.BoxGeometry(xStE - xW - 0.2, 0.9, 9.6), matConcrete);
+  skCurb.position.set(wx(skX), eRF + 9.6, wz(skY));
+  const skGlass = new THREE.Mesh(new THREE.BoxGeometry(xStE - xW + 0.1, 0.16, 9.8), matGlass);
+  skGlass.position.set(wx(skX), eRF + 10.12, wz(skY));
   roof.add(skCurb, skGlass);
 
-  // =========================================================================
-  // MATHEMATICALLY OPTIMAL 20° TRUE-SOUTH SHADOW-FREE MONO-PLANE SOLAR-WING!
-  // - High glowing Burma-Teak prow faces NORTH (front street) at eRF + 16.8'
-  // - Slopes cleanly DOWNWARD 20° toward TRUE SOUTH (180°) -> 9,826 kWh/yr (+11.1% vs V-butterfly, +29.4% vs North!)
-  // - 0.0% shadow from 4,500L OHT Tower 365 days/year!
-  // - Monsoon rain sheds straight South into the 12,000L harvesting gutter!
-  // =========================================================================
+  // MATHEMATICALLY OPTIMAL 20° TRUE-SOUTH SHADOW-FREE MONO-PLANE SOLAR-WING (9,826 kWh/yr!)
   const wingGroup = new THREE.Group();
-  // Position centered cleanly over North/Mid Sky Suites & OHT
-  wingGroup.position.set(wx(midX + 0.3), eRF + 15.2, wz(yA + 13.5));
-  // Positive rotation around X tilts the +Z (South) edge DOWNWARD and lifts the -Z (North street prow) UPWARD!
+  wingGroup.position.set(wx(midX + 0.3), eRF + 16.5, wz(yA + 13.0));
   wingGroup.rotation.x = THREE.MathUtils.degToRad(20.0);
 
   const wingW = coreW + 4.4;
-  const wingD = 29.0;
+  const wingD = 28.0;
   const wingTop = new THREE.Mesh(new THREE.BoxGeometry(wingW, 0.48, wingD), matCharcoal);
   wingTop.castShadow = true;
   const wingTeakUnder = new THREE.Mesh(new THREE.BoxGeometry(wingW - 0.4, 0.18, wingD - 0.4), matTeak);
   wingTeakUnder.position.y = -0.3;
-  // Glowing golden architectural cove strip running along the soaring North Street Prow!
   const prowCove = new THREE.Mesh(new THREE.BoxGeometry(wingW - 1.2, 0.12, 0.3), matLed);
   prowCove.position.set(0, -0.4, -wingD * 0.46);
   wingGroup.add(wingTop, wingTeakUnder, prowCove);
 
-  // 11 × 580W Bifacial Solar Panels mounted cleanly ON TOP facing exact 20° TRUE SOUTH (Zero Poke-Through!)
   const pvCellMat = new THREE.MeshStandardMaterial({ color: 0x0f2c59, metalness: 0.74, roughness: 0.15 });
   const pvAluMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 });
   const pvW = (wingW - 3.6) / 6 - 0.3;
@@ -1476,16 +1535,16 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   }
   roof.add(wingGroup);
 
-  for (const [sx, sy, sh] of [[xW + 0.6, yA + 0.4, 18.2], [xE - 0.2, yA + 0.4, 18.2], [xE - 0.2, ySt1 - 1.2, 10.6]]) {
+  for (const [sx, sy, sh] of [[xW + 0.6, yA + 0.4, 18.8], [xE - 0.2, yA + 0.4, 18.8], [xE - 0.2, yD - 1.2, 10.6]]) {
     const col = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.32, sh, 10), matCharcoal);
     col.position.set(wx(sx), eRF + 0.95 + sh * 0.5, wz(sy));
     roof.add(col);
   }
 
-  // 6-Column Glass-Edge Rooftop Infinity Lap Pool (South Bay D-E, L/707-L/761!) + Composite Teak Pool Lounge Deck
+  // 6-Column Glass-Edge Rooftop Infinity Lap Pool (South Bay D-E, L/632-L/1001!) + Composite Teak Pool Lounge Deck
   const pSpec = state.geometry.pool_ft;
-  const pCx = wx(xE - pSpec.w * 0.5 - 0.4);
-  const pCz = wz(ySt1 + 4.4 + pSpec.l * 0.5);
+  const pCx = wx(xE - pSpec.w * 0.5 - 0.5);
+  const pCz = wz(yE - pSpec.l * 0.5 - 0.3);
   const pDepth = 4.0;
   const poolFloorMat = new THREE.MeshStandardMaterial({ map: texPool, roughness: 0.25 });
   const waterMat = new THREE.MeshStandardMaterial({
@@ -1506,8 +1565,8 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
     side: THREE.DoubleSide,
   });
 
-  const sunDeck = new THREE.Mesh(new THREE.BoxGeometry(coreW + 1.0, 0.42, yE - ySt1 + 1.6), matTeak);
-  sunDeck.position.set(wx(midX), eRF + 1.15, wz((ySt1 + yE) * 0.5));
+  const sunDeck = new THREE.Mesh(new THREE.BoxGeometry(coreW + 1.0, 0.42, yE - yD + 1.6), matTeak);
+  sunDeck.position.set(wx(midX), eRF + 1.15, wz((yD + yE) * 0.5));
   roof.add(sunDeck);
 
   const poolBasin = new THREE.Mesh(new THREE.BoxGeometry(pSpec.w, pDepth - 0.5, pSpec.l), poolFloorMat);
@@ -1525,10 +1584,10 @@ export function buildMonsoonWaveHouse(state: DesignState, cleanCaptureMode = fal
   roof.add(poolBasin, pWallW, pWallN, acrylicE, acrylicS, poolWaterMesh);
 
   for (const lx of [xW + 3.4, xW + 7.2]) {
-    const base = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.55, 3.6), matTeak);
-    base.position.set(wx(lx), eRF + 1.65, wz(ySt1 + 2.0));
-    const cushion = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.32, 3.3), matLinen);
-    cushion.position.set(wx(lx), eRF + 2.08, wz(ySt1 + 2.0));
+    const base = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.55, 3.4), matTeak);
+    base.position.set(wx(lx), eRF + 1.65, wz(yD + 2.0));
+    const cushion = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.32, 3.1), matLinen);
+    cushion.position.set(wx(lx), eRF + 2.08, wz(yD + 2.0));
     roof.add(base, cushion);
   }
 

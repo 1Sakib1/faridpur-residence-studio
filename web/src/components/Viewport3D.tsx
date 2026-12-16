@@ -41,13 +41,13 @@ export const CAMERA_PRESETS: Record<
   CameraPreset,
   { label: string; pos: [number, number, number]; target: [number, number, number] }
 > = {
-  hero: { label: '3/4 Hero Wave', pos: [54, 28, -104], target: [0, 24, 0] },
-  street: { label: 'Front Wave & Gate', pos: [4, 21, -110], target: [0, 27, -2] },
-  lounge: { label: "21' Open TV Lounge", pos: [28, 22, -26], target: [-3, 19, -12] },
-  stairs: { label: 'Ribbon Stairs & Window', pos: [46, 30, -20], target: [-4, 19, 2] },
-  dollhouse: { label: '3D Floor Dollhouse', pos: [38, 62, -40], target: [0, 14, 2] },
+  hero: { label: '3/4 Hero Wave', pos: [54, 28, -108], target: [0, 24, 0] },
+  street: { label: 'Front 5.5\' Terrace', pos: [4, 21, -114], target: [0, 27, -2] },
+  lounge: { label: 'GF Foyer & 1F Living', pos: [34, 18, -28], target: [-2, 13, -4] },
+  stairs: { label: 'Aligned Ribbon Stairs', pos: [46, 30, -18], target: [-5, 19, 4] },
+  dollhouse: { label: 'Full 2F Dollhouse', pos: [38, 62, -38], target: [0, 14, 2] },
   mainroad: { label: 'Main Road → 8\' Lane', pos: [-96, 48, -94], target: [-16, 17, 6] },
-  east: { label: 'East Organic Balconies', pos: [76, 28, 6], target: [0, 22, 2] },
+  east: { label: 'East Balconies & Path', pos: [76, 28, 6], target: [0, 22, 2] },
   west: { label: 'West 30\' Stair Window', pos: [-80, 30, -4], target: [0, 22, 2] },
   roof: { label: '20° South Solar & Pool', pos: [48, 68, 56], target: [0, 38, 6] },
   top: { label: 'Site + Main Road Plan', pos: [-22, 145, 0.1], target: [-22, 0, 2] },
@@ -396,24 +396,63 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative h-[600px] lg:h-[670px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#0d131d] shadow-2xl">
-        <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
+      {/* Mobile-First Swipeable Camera Preset Strip (ABOVE canvas so zero overlays block 3D on smartphones!) */}
+      <div className="flex flex-col gap-2 lg:hidden">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#0d131d] px-3 py-2">
+          <div className="min-w-0">
+            <span className="rounded bg-orange-500 px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold text-slate-950">
+              v9.0 · 5&apos;-6&quot; FRONT TERRACES
+            </span>
+            <h2 className="mt-1 truncate text-xs font-bold text-white">{morphology.name}</h2>
+          </div>
+          <span className="shrink-0 font-mono text-[10px] font-bold text-amber-300">
+            {state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr
+          </span>
+        </div>
+        <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          {(Object.keys(CAMERA_PRESETS) as CameraPreset[]).map((key) => (
+            <button
+              key={key}
+              onClick={() => jumpCamera(key)}
+              className={`flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap transition ${
+                activeCam === key
+                  ? 'border-amber-400 bg-amber-500/25 text-amber-100'
+                  : key === 'lounge' || key === 'stairs' || key === 'dollhouse'
+                  ? 'border-emerald-500/50 bg-emerald-950/75 text-emerald-200'
+                  : 'border-slate-700/80 bg-slate-900 text-slate-300'
+              }`}
+            >
+              <Camera className="h-3 w-3" />
+              {CAMERA_PRESETS[key].label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-        {/* Top-Left Badge */}
-        <div className="pointer-events-none absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/80 bg-slate-950/85 px-4 py-3 backdrop-blur-md shadow-lg">
+      {/* Main WebGL 3D Canvas — Clean Unobstructed Touch Viewport on Mobile, Full HUD on Desktop */}
+      <div className="relative h-[56vh] min-h-[360px] sm:h-[520px] lg:h-[670px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#0d131d] shadow-2xl">
+        <div ref={mountRef} className="h-full w-full touch-none cursor-grab active:cursor-grabbing" />
+
+        {/* Subtle Mobile Touch Hint (Zero Screen Clutter!) */}
+        <div className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-lg bg-slate-950/75 px-2.5 py-1 text-[10px] font-medium text-slate-300 backdrop-blur-md lg:hidden">
+          1-finger orbit · Pinch zoom
+        </div>
+
+        {/* Desktop Top-Left Badge */}
+        <div className="pointer-events-none hidden lg:block absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/80 bg-slate-950/85 px-4 py-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-orange-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
-              v8.0 OPEN LOUNGE + RIBBON STAIRS
+              v9.0 · FLAW-AUDITED PLAN
             </span>
             <h2 className="text-sm font-bold text-white">{morphology.name}</h2>
           </div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-            Organic Bezier curved balconies · 21&apos; open-ceiling TV lounge (75&quot; TV, L-sofa, chandelier) · sculptural Ribbon/Harp stairs w/ 30&apos; long window · shadow-free <strong className="text-amber-300">20° True-South Solar ({state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr)</strong> · 6 bigger suites (212–311 sf)!
+            Extended <strong className="text-emerald-300">5&apos;-6&quot; curved front terraces</strong> (bronze-glass rails &amp; teak soffits) · uncongested 246 sf GF reception foyer · 100% aligned 4&apos; Ribbon/Harp stairs w/ 30&apos; window · full-floor 600 sf 1F living &amp; reclaimed 2F (zero void waste!) · <strong className="text-amber-300">20°S Solar ({state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr)</strong>.
           </p>
         </div>
 
-        {/* Top-Right Camera Presets */}
-        <div className="absolute right-4 top-4 flex flex-wrap justify-end gap-1.5 max-w-xs sm:max-w-xl">
+        {/* Desktop Top-Right Camera Presets */}
+        <div className="hidden lg:flex absolute right-4 top-4 flex-wrap justify-end gap-1.5 max-w-xl">
           {(Object.keys(CAMERA_PRESETS) as CameraPreset[]).map((key) => (
             <button
               key={key}
@@ -434,8 +473,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           ))}
         </div>
 
-        {/* Bottom-Left Controls */}
-        <div className="absolute left-4 bottom-20 flex flex-col gap-2 rounded-xl border border-slate-700/80 bg-slate-950/85 p-3 backdrop-blur-md shadow-lg">
+        {/* Desktop Bottom-Left Controls */}
+        <div className="hidden lg:flex absolute left-4 bottom-20 flex-col gap-2 rounded-xl border border-slate-700/80 bg-slate-950/85 p-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
               <Layers className="h-3.5 w-3.5 text-amber-400" /> Floor Slicer
@@ -503,8 +542,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           )}
         </div>
 
-        {/* Bottom-Right Faridpur Sun Scrubber */}
-        <div className="absolute right-4 bottom-20 w-72 sm:w-80 rounded-xl border border-slate-700/80 bg-slate-950/85 p-3 backdrop-blur-md shadow-lg">
+        {/* Desktop Bottom-Right Faridpur Sun Scrubber */}
+        <div className="hidden lg:block absolute right-4 bottom-20 w-80 rounded-xl border border-slate-700/80 bg-slate-950/85 p-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
               <Sun className="h-3.5 w-3.5" /> Faridpur Sun · 23.62°N
@@ -547,11 +586,13 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           </div>
         </div>
 
-        {/* Bottom Telemetry Bar */}
-        <div className="absolute inset-x-0 bottom-0 grid grid-cols-3 sm:grid-cols-6 divide-x divide-slate-800 border-t border-slate-800 bg-slate-950/90 backdrop-blur-md">
+        {/* Desktop Bottom Telemetry Bar */}
+        <div className="hidden lg:grid absolute inset-x-0 bottom-0 grid-cols-6 divide-x divide-slate-800 border-t border-slate-800 bg-slate-950/90 backdrop-blur-md">
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase text-slate-400">Masonry / Sliding Glass</div>
-            <div className="font-mono text-xs font-bold text-emerald-400">66% Solid / 34% Sliders</div>
+            <div className="text-[10px] uppercase text-slate-400">Enclosed / Terraces</div>
+            <div className="font-mono text-xs font-bold text-emerald-400">
+              {state.geometry.areas.total_enclosed_sqft} sf + {state.geometry.areas.total_balcony_sqft} sf
+            </div>
           </div>
           <div className="px-3 py-2">
             <div className="text-[10px] uppercase text-slate-400">Peak AC / Airflow</div>
@@ -564,11 +605,11 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
             <div className="font-mono text-xs font-bold text-amber-300">{state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr · 0% Shade</div>
           </div>
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase text-slate-400">Overhead Water Tank</div>
-            <div className="font-mono text-xs font-bold text-sky-300">4,500L @ +44&apos;-6&quot;</div>
+            <div className="text-[10px] uppercase text-slate-400">5&apos;-6&quot; Front Cantilever</div>
+            <div className="font-mono text-xs font-bold text-sky-300">{state.physics.structural.cantilever_ratio} (PASS)</div>
           </div>
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase text-slate-400">Pool / 2-Car Gap</div>
+            <div className="text-[10px] uppercase text-slate-400">Pool / Honest Car Gap</div>
             <div className={`flex items-center gap-1 font-mono text-xs font-bold ${parkStatus === 'PASS' ? 'text-emerald-400' : 'text-amber-300'}`}>
               {parkStatus === 'PASS' ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
               {state.physics.structural.pool_deflection_ratio} · {state.physics.vehicles.center_door_gap_in}&quot;
@@ -577,6 +618,126 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           <div className="px-3 py-2">
             <div className="text-[10px] uppercase text-slate-400">Phase 1 Est.</div>
             <div className="font-mono text-xs font-bold text-white">৳{p1Cost.toFixed(1)}L</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Smartphone Controls Deck BELOW Canvas (Clean, Thumb-Friendly, Zero Overlap!) */}
+      <div className="flex flex-col gap-3 lg:hidden">
+        <div className="rounded-xl border border-slate-800 bg-[#0d131d] p-3 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <Layers className="h-3.5 w-3.5 text-amber-400" /> Floor Slicer
+            </span>
+            <div className="flex gap-1">
+              {([['all', 'All'], ['roof', '3F'], ['f2', '2F'], ['f1', '1F'], ['gf', 'GF']] as [FloorSlice, string][]).map(([val, lbl]) => (
+                <button
+                  key={val}
+                  onClick={() => setFloorSlice(val)}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                    floorSlice === val ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300'
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={() => setCutaway((v) => !v)}
+              className={`flex items-center justify-center gap-1.5 rounded-lg border py-2 text-xs font-semibold ${
+                cutaway ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200' : 'border-slate-700 bg-slate-900 text-slate-300'
+              }`}
+            >
+              <Eye className="h-3.5 w-3.5" /> Cutaway: {cutaway ? 'ON' : 'OFF'}
+            </button>
+            <button
+              onClick={() => setXray((v) => !v)}
+              className={`flex items-center justify-center gap-1.5 rounded-lg border py-2 text-xs font-semibold ${
+                xray ? 'border-amber-400 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300'
+              }`}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" /> X-Ray Cols
+            </button>
+            <button
+              onClick={() => setShowWind((v) => !v)}
+              className={`flex items-center justify-center gap-1.5 rounded-lg border py-2 text-xs font-semibold ${
+                showWind ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200' : 'border-slate-700 bg-slate-900 text-slate-300'
+              }`}
+            >
+              <Wind className="h-3.5 w-3.5" /> Wind ({state.physics.ventilation.ach_total})
+            </button>
+            <button
+              onClick={() => setGateOpen((v) => !v)}
+              className={`flex items-center justify-center gap-1.5 rounded-lg border py-2 text-xs font-semibold ${
+                gateOpen ? 'border-amber-400/70 bg-amber-500/15 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300'
+              }`}
+            >
+              <DoorOpen className="h-3.5 w-3.5" /> Gate: {gateOpen ? 'Open' : 'Closed'}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Faridpur Sun & Shadow Scrubber */}
+        <div className="rounded-xl border border-slate-800 bg-[#0d131d] p-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              <Sun className="h-3.5 w-3.5" /> Faridpur Sun · 23.62°N
+            </span>
+            <button
+              onClick={() => setIsPlayingSun((p) => !p)}
+              className="flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-200"
+            >
+              {isPlayingSun ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+              {isPlayingSun ? 'Pause' : 'Animate'}
+            </button>
+          </div>
+          <select
+            value={seasonId}
+            onChange={(e) => setSeasonId(e.target.value as SeasonId)}
+            className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-medium text-slate-100"
+          >
+            {(Object.keys(sunPaths) as SeasonId[]).map((sid) => (
+              <option key={sid} value={sid}>{sunPaths[sid].label}</option>
+            ))}
+          </select>
+          <div className="mt-2.5 flex items-center gap-2.5">
+            <input
+              type="range"
+              min={6.25}
+              max={17.75}
+              step={0.25}
+              value={hour}
+              onChange={(e) => setHour(parseFloat(e.target.value))}
+              className="h-2 w-full cursor-pointer"
+            />
+            <span className="w-16 text-right font-mono text-xs font-semibold text-amber-300">{formatHour(hour)}</span>
+          </div>
+          <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-400">
+            <span>Alt: <strong className="text-slate-200">{currentSun.altitude_deg.toFixed(1)}°</strong></span>
+            <span>Az: <strong className="text-slate-200">{currentSun.azimuth_deg.toFixed(1)}°</strong></span>
+            <span>DNI: <strong className="text-amber-300">{Math.round(currentSun.dni_w_m2)} W/m²</strong></span>
+          </div>
+        </div>
+
+        {/* Mobile Compact 2x3 Telemetry Grid */}
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-xl border border-slate-800 bg-[#0d131d] px-3 py-2">
+            <div className="text-[10px] uppercase text-slate-400">Enclosed + Terraces</div>
+            <div className="font-mono text-xs font-bold text-emerald-400">{state.geometry.areas.total_enclosed_sqft} + {state.geometry.areas.total_balcony_sqft} sf</div>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-[#0d131d] px-3 py-2">
+            <div className="text-[10px] uppercase text-slate-400">Honest Car Gap</div>
+            <div className="font-mono text-xs font-bold text-emerald-400">{state.physics.vehicles.center_door_gap_in}&quot; ({parkStatus})</div>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-[#0d131d] px-3 py-2">
+            <div className="text-[10px] uppercase text-slate-400">Optimal 20°S PV</div>
+            <div className="font-mono text-xs font-bold text-amber-300">{state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr</div>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-[#0d131d] px-3 py-2">
+            <div className="text-[10px] uppercase text-slate-400">Pool / Phase 1</div>
+            <div className="font-mono text-xs font-bold text-white">{state.physics.structural.pool_deflection_ratio} · ৳{p1Cost.toFixed(1)}L</div>
           </div>
         </div>
       </div>

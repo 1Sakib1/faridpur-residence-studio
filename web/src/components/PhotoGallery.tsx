@@ -30,21 +30,21 @@ interface VisualItem {
   highlights: string[];
 }
 
-const V8_VISUAL_ARCHIVE: VisualItem[] = [
+const V9_VISUAL_ARCHIVE: VisualItem[] = [
   {
     id: 'hero',
     num: '01',
     category: 'exterior',
-    kindBadge: 'GOLDEN HOUR · ORGANIC BALCONIES',
-    title: 'Hero 3/4 Street View · Organic Curved Balconies, Brick Wave & 20°S Prow',
-    subtitle: 'Sweeping Bezier-curved concrete planter bowls with fanned tropical ferns hugging the 60-course terracotta wave, soaring teak Solar-Wing prow, curved carport & Connecting Main Road',
-    img: './photos/v8_01_hero_wave.png',
+    kindBadge: 'EXTENDED 5\'-6" FRONT TERRACES',
+    title: 'Hero 3/4 Street View · Deeper Aesthetic Balconies, Brick Wave & 20°S Prow',
+    subtitle: 'Extended 5\'-6" sculpted curved front balconies with warm Burma-teak soffits, recessed LED coves, frameless bronze-glass rails, outdoor teak seating & 60-course brick wave',
+    img: './photos/v9_01_hero_wave.png',
     camPreset: 'hero',
-    lensMeta: 'Golden-Hour Sky Dome · 100% Plan-Locked v8.0',
+    lensMeta: 'Golden-Hour Sky Dome · 100% Plan-Locked v9.0',
     highlights: [
-      'Zero boxy rectangles: alternating sweeping organic concrete planter bowls cascade naturally across 1F, 2F & 3F',
-      'Soaring high Burma-teak prow faces the North street while tilting 20° True South behind for peak 9,826 kWh/yr solar output',
-      'Curved board-formed concrete carport + East tropical stepping-stone walkway + 4-leaf inward bi-fold gate (0.0" neighbor trespass)',
+      'Extended 5\'-6" deep curved front terraces (117 sf outdoor lounge envelope per floor, strictly inside the 0\'-0" property line!)',
+      'Frameless low-iron tinted glass rails with architectural bronze handrails + glowing teak curved soffits',
+      'Honest 17\'-6" curved carport + separate 3\'-10" East tropical promenade behind teak privacy slats & 4-leaf bi-fold gate',
     ],
   },
   {
@@ -52,63 +52,63 @@ const V8_VISUAL_ARCHIVE: VisualItem[] = [
     num: '02',
     category: 'exterior',
     kindBadge: 'FRONT ARRIVAL · 24\'-4" EXACT WIDTH',
-    title: 'Front Elevation · Sweeping Terracotta Wave, Curved Bowls & Bi-Fold Gate',
-    subtitle: 'Direct street perspective proving exact narrow 24\'-4" plot geometry: sweeping S-wave perforated brick veil, opposite-curving upper balcony, 4-leaf bi-fold gate & both cars',
-    img: './photos/v8_02_front_wave_gate.png',
+    title: 'Front Elevation · Sculptural 5\'-6" Curved Balconies, Wave & Bi-Fold Gate',
+    subtitle: 'Straight-on Faridpur lane view proving exact 24\'-4" frontage: deeper rhythmic S-curved front terraces, illuminated soffits, outdoor chairs & honest 36.1" two-car bay',
+    img: './photos/v9_02_front_wave_gate.png',
     camPreset: 'street',
     lensMeta: 'Straight-On Street Arrival · Exact 24\'-4" Frontage',
     highlights: [
-      '60-course BNBC-anchored perforated terracotta wave sweeps cleanly across continuous curved RCC balcony beams',
-      'Sculptural crimson Ribbon/Harp staircase glimpses dramatically right through the wide sliding glass living & mezzanine windows',
-      'Dedicated 3\'-6" East keypad pedestrian wicket opens straight onto the tropical stepping-stone walkway',
+      'Haunched 12"×18" cantilever ribs support the extended 5\'-6" curved terraces safely (L/348 verified vs L/240 BNBC limit)',
+      'Alternating sweeping terrace crests on 1F, 2F & 3F frame lush tropical ferns without boxy corners',
+      'Dedicated 3\'-10" East keypad pedestrian wicket opens straight onto the stepping-stone promenade (0 car squeezing!)',
     ],
   },
   {
     id: 'lounge',
     num: '03',
     category: 'interior',
-    kindBadge: '21\'-0" DOUBLE-HEIGHT OPEN TV LOUNGE',
-    title: 'Inside the 21\'-0" Open-Ceiling TV Lounge · 75" TV Wall, L-Sofa & Chandelier',
-    subtitle: 'Soaring double-height 311 sf lounge opening 21 feet upward through a true 152 sf atrium void with fluted Burma-teak TV media wall, L-sectional sofa & 2F glass mezzanine',
-    img: './photos/v8_03_open_tv_lounge.png',
+    kindBadge: 'UNCONGESTED GF FOYER + 600 SF 1F',
+    title: 'Uncongested 246 sf GF Entry Foyer & Full-Width 600 sf 1F Great Room',
+    subtitle: 'Cutaway proving effortless Ground Floor arrival directly from the East garden path into the 246 sf Reception Foyer + full 354 sf 1F TV Salon & 246 sf Show Kitchen above',
+    img: './photos/v9_03_gf_foyer_living.png',
     camPreset: 'lounge',
-    lensMeta: 'Inside 1F->2F Double-Height Volume · Warm Interior Glow',
+    lensMeta: 'GF + 1F Interior Cutaway · Zero Wasted Void',
     highlights: [
-      'Floor-to-ceiling 21\'-0" fluted Burma-teak TV feature wall mounting a backlit 75" OLED TV above a floating stone media console',
-      'Oversized cream bouclé L-sectional sofa, accent terracotta chair, quartz coffee table & suspended multi-globe chandelier',
-      'Sculptural crimson Ribbon/Harp staircase & 30\'-0" long vertical stair window frame the backdrop right beside the 11\' waterfall island',
+      'Ground Floor: Walk straight from the East stepping-stone walkway through a double glass portal into a bright 246 sf Reception Foyer facing the Ribbon/Harp stairs',
+      'First Floor: Full-width 354 sf Formal Living & 75" Fluted-Teak TV Lounge flowing unbroken into the 246 sf Dining & 11\' Waterfall Kitchen',
+      'Zero wasted hollow void — every single square foot works for real Bangladeshi family living!',
     ],
   },
   {
     id: 'stairs',
     num: '04',
     category: 'interior',
-    kindBadge: 'SCULPTURAL RIBBON / HARP STAIRS SECTION',
-    title: 'Full Section Cutaway · Ribbon/Harp Stairs, 21\' TV Lounge & 230 sf Suites',
-    subtitle: 'Complete longitudinal interior cutaway proving aesthetic folded-steel Ribbon/Harp stairs on every floor, 11\' waterfall island, double-height TV lounge & bigger bedrooms',
-    img: './photos/v8_04_ribbon_stairs.png',
+    kindBadge: '100% ALIGNED 4\' RIBBON STAIRS',
+    title: 'Full 4-Story Section · Aligned 4\'-0" Ribbon/Harp Stairs & Reclaimed Full 2F',
+    subtitle: 'Longitudinal section proving 100% vertical alignment of the 4\'-0" × 14\'-2" straight Ribbon/Harp staircase (18 risers @ 7.0") across all 4 levels + full spacious 2F suites',
+    img: './photos/v9_04_ribbon_stairs.png',
     camPreset: 'stairs',
-    lensMeta: 'Full 4-Story Section Cutaway · Every Room Furnished',
+    lensMeta: 'Full 4-Story Section · Zero Stair Drift',
     highlights: [
-      'Inspired directly by Escalera en Cinta / en Arpa: folded crimson steel ribbon treads with Burma teak inlays & floor-to-ceiling vertical harp rods',
-      'Every floor celebrates the staircase as a living architectural sculpture bathed in light from the 30\'-0" vertical West window',
-      'Shows all expanded bedrooms (Bed 1: 230 sf, Bed 2: 230 sf, Bed 3: 187 sf, Bed 4: 230 sf) with unobstructed sliding glass doors',
+      'Identical (x, y, w, h) straight 4\'-0" Ribbon/Harp staircase on GF, 1F, 2F & 3F (exact 35° BNBC ergonomic pitch)',
+      'Floor-to-ceiling crimson steel harp suspension rods & Burma-teak tread inlays bathed in light from the 30\'-0" vertical West window',
+      'Reclaimed full 2F floor plate delivers Bed 3 Master (302 sf), Bed 4 (194 sf) & Bed 5 (171 sf) — each with its own realistic bathroom!',
     ],
   },
   {
     id: 'dollhouse_2f',
     num: '05',
     category: 'interior',
-    kindBadge: '2F DOLLHOUSE · OPEN VOID & RIBBON STAIRS',
-    title: '2F Dollhouse · 152 sf Open-To-Below Atrium Void, Mezzanine & Ribbon Stairs',
-    subtitle: 'Elevated 2F slice showing the true open-to-below TV lounge cutout, glass mezzanine bridge, full crimson Ribbon/Harp stair flight against the 30\' long window & bigger suites',
-    img: './photos/v8_05_dollhouse_2f.png',
+    kindBadge: 'RECLAIMED FULL 2F DOLLHOUSE',
+    title: '2F Dollhouse · 3 Spacious Zero-Pass-Through Suites & 3 Real Bathrooms',
+    subtitle: 'Top-down 2F architectural slice proving zero wasted void: Bed 3 Grand Front Master (302 sf + 52 sf Spa Bath), sunlit Gallery Hall, Bed 4 (194 sf) & Bed 5 (171 sf)',
+    img: './photos/v9_05_dollhouse_2f.png',
     camPreset: 'dollhouse',
-    lensMeta: '2F Floor Slicer · Zero Pass-Through Bedrooms',
+    lensMeta: '2F Floor Slicer · 924 sf Full Reclaimed Plate',
     highlights: [
-      'Look directly down through the 152 sf atrium void past the suspended chandelier cords into the 1F TV lounge below',
-      'Glass & teak Mezzanine Overlook Bridge connects the Ribbon Stair landing to the Reading Nook without cutting through any bedroom',
-      'Crimson steel vertical harp balustrade rises cleanly alongside the 30\'-0" tall West staircase window',
+      'Every bedroom has its own dedicated 46–52 sf bathroom stacked cleanly on the West plumbing core (zero missing baths & zero 15\' tunnel baths!)',
+      '3\'-8" sunlit Gallery Hall along the crimson harp rods links all 3 bedrooms privately without walking through any room',
+      'Extended 5\'-6" Master Front Terrace directly off Bed 3 features real outdoor lounge seating',
     ],
   },
   {
@@ -117,14 +117,14 @@ const V8_VISUAL_ARCHIVE: VisualItem[] = [
     category: 'exterior',
     kindBadge: '30\'-0" CONTINUOUS LONG STAIR WINDOW',
     title: 'West Facade · 30\'-0" Long Vertical Staircase Window & Terracotta Jali',
-    subtitle: 'Dramatic uninterrupted 30-foot-tall staircase window framed by deep architectural concrete sun-fins & double-skin red-brick terracotta jali panels',
-    img: './photos/v8_06_west_stair_window.png',
+    subtitle: 'Uninterrupted 30-foot-tall staircase window showcasing all 3 aligned crimson Ribbon/Harp flights framed by deep 2\'-2" concrete sun-fins & split brick jali wings',
+    img: './photos/v9_06_west_stair_window.png',
     camPreset: 'west',
-    lensMeta: 'West Sunset Elevation · Deep Concrete Sun-Fins',
+    lensMeta: 'West Sunset Elevation · -60.2% Heat Gain',
     highlights: [
-      'Continuous 30\'-0" vertical window illuminates all 4 floors of the sculptural crimson Ribbon/Harp staircase visible from outside and inside',
-      'Deep 2\'-2" projecting concrete sun-fins flank the tall window to intercept oblique West afternoon sun while keeping the staircase luminous',
-      'Split North & South perforated red-brick jali wings cut West wall heat transmission by -60.2% across all wet baths & bedrooms',
+      'Continuous 30\'-0" vertical glazing illuminates the aligned 4\'-0" Ribbon/Harp stairs and 2F sunlit Gallery Hall naturally',
+      'Deep projecting concrete sun-fins intercept low oblique afternoon sun while split red-brick jali wings cut West heat by -60.2%',
+      'All 6 bathrooms stack cleanly behind the West thermal shield for effortless maintenance',
     ],
   },
   {
@@ -133,14 +133,14 @@ const V8_VISUAL_ARCHIVE: VisualItem[] = [
     category: 'solar',
     kindBadge: 'OPTIMAL 20° TRUE-SOUTH SOLAR · 0% SHADE',
     title: 'Optimal 20° True-South Mono-Plane Solar-Wing (9,826 kWh/yr) & Glass Pool',
-    subtitle: 'Mathematically optimal Faridpur rooftop orientation: 11 × 580W bifacial panels face 180° True South with 0.0% OHT shading above the 16\'×8\' glass-edge infinity pool',
-    img: './photos/v8_07_optimal_solar_pool.png',
+    subtitle: '11 × 580W bifacial panels tilted 20° True South (0.0% OHT shading) crowning Bed 6 Sky Penthouse, 246 sf Pool Lounge & 16\'×8\' laminated glass-edge infinity pool',
+    img: './photos/v9_07_optimal_solar_pool.png',
     camPreset: 'roof',
     lensMeta: 'Solar Optimization Proof · +982 kWh/yr vs V-Butterfly',
     highlights: [
-      'Proven mathematically in Faridpur (23.62°N): yields 9,826 kWh/yr (+11.1% more power than V-butterfly & +29.4% more than North-facing!)',
-      '4,500L Overhead Water Tank sits cleanly tucked UNDERNEATH the high North-West roof edge -> 0.0% shadow on any panel 365 days/year!',
-      'Clean single-slope South edge sheds monsoon rain into the 12,000L harvesting cistern above the L/707 6-col rooftop pool',
+      'Mathematically optimal Faridpur angle: yields 9,826 kWh/yr (৳1.10 Lakh/yr SREDA net-metering savings)',
+      '4,500L Overhead Water Tank sits cleanly tucked UNDERNEATH the high North-West prow -> 0.0% shading 365 days/year!',
+      '16\'×8\'×4\' glass-edge infinity pool over 6-col Bay D–E (L/632 crack-proof stiffness) steps directly into the 246 sf Sky Pool Lounge',
     ],
   },
   {
@@ -148,55 +148,55 @@ const V8_VISUAL_ARCHIVE: VisualItem[] = [
     num: '08',
     category: 'solar',
     kindBadge: 'FARIDPUR SITE CONTEXT · MAIN ROAD',
-    title: 'West Main Road Aerial · Treed Corner, 8\' Lane, 30\' Stair Window & 20°S Wing',
-    subtitle: 'Complete Faridpur site perspective showing the 16\' Connecting Main Road, Treed Corner turn onto the 8\'-0" access lane, West 30\' stair window & shadow-free OHT integration',
-    img: './photos/v8_08_mainroad_aerial.png',
+    title: 'West Main Road Aerial · Treed Corner, 8\' Lane, 30\' Window & 20°S Wing',
+    subtitle: 'Full Faridpur site perspective showing the 16\' Connecting Main Road, Treed Corner turn into the 8\'-0" access lane, extended 5\'-6" front balconies & shadow-free OHT',
+    img: './photos/v9_08_mainroad_aerial.png',
     camPreset: 'mainroad',
     lensMeta: 'Elevated Site Drone View · Exact Main Road Geometry',
     highlights: [
-      'Shows exactly how the 4,500L louvered OHT integrates directly beneath the soaring North prow of the 20° True-South Solar-Wing',
-      'Highlights the dramatic 30\'-0" tall stair window glowing between the two perforated terracotta brick jali wings',
-      'Confirms smooth vehicle turn-in from the Connecting Main Road past the Treed Corner into the 4-leaf bi-fold gate',
+      'Confirms smooth vehicle turn-in off the Connecting Main Road past the Treed Corner into the 17\'-4" 4-leaf bi-fold gate',
+      'Showcases how the 30\'-0" vertical stair window glows cleanly between the split West terracotta jali panels',
+      'Displays the 4,500L OHT tucked cleanly beneath the high North prow of the 20° True-South Solar-Wing',
     ],
   },
 ];
 
 const MATERIAL_SPEC_PALETTE = [
   {
-    name: 'Board-Formed Warm Architectural Concrete',
+    name: 'Board-Formed Concrete + Haunched 12"×18" Terrace Ribs',
     swatch: 'linear-gradient(135deg, #dfd7ca 0%, #aba294 100%)',
-    where: 'Monolithic curved carport, sweeping Bezier planter bowls, West stair sun-fins & OHT',
-    science: 'Continuous steel-reinforced curved RCC slab beams anchor the brick wave safely against 202 km/h wind & Zone 2 quakes.',
+    where: 'Curved carport, extended 5\'-6" front terraces (L/348 PASS), West sun-fins & OHT',
+    science: 'Continuous steel-reinforced haunched ribs anchor both the 5\'-6" curved balconies and brick wave against 202 km/h wind.',
+  },
+  {
+    name: 'Frameless Tinted Glass + Warm Architectural Bronze Rails',
+    swatch: 'linear-gradient(135deg, #8b6b43 0%, #3b4f5e 100%)',
+    where: 'All sweeping extended 5\'-6" front, East & SE curved balconies',
+    science: 'Elevates front terrace aesthetics while allowing unobstructed monsoon cross-breeze & sunset sightlines.',
   },
   {
     name: 'Reinforced Faridpur Red-Earth Terracotta Brick Jali',
     swatch: 'linear-gradient(135deg, #c96441 0%, #8a3a22 100%)',
     where: '60-course sweeping front wave veil + split West afternoon heat shields',
-    science: 'Anchored every 4\'-0" with 12mm steel vertical tie-rods; cuts West solar wall heat gain by -60.2%.',
+    science: 'Anchored every 4\'-0" with 12mm steel tie-rods; slashes West solar wall heat gain by -60.2%.',
   },
   {
-    name: 'Folded Architectural Crimson/Bronze Steel + Burma Teak',
+    name: 'Folded Architectural Crimson Steel + Burma Teak Treads',
     swatch: 'linear-gradient(135deg, #b9382c 0%, #6e221a 100%)',
-    where: 'Sculptural 4-floor Ribbon/Harp staircases, vertical harp rods & 21\' fluted TV wall',
-    science: 'Fabricable locally from laser-cut folded MS plate + seasoned Burma teak treads with concealed LED cove lighting.',
+    where: '100% aligned 4\'-0" straight Ribbon/Harp staircases (18 risers @ 7.0") & harp rods',
+    science: 'Laser-cut folded MS plate + seasoned Burma teak treads with concealed under-step LEDs — locally fabricable.',
   },
   {
-    name: 'Seasoned Burma Teak Soffits & Composite Pool Deck',
+    name: 'Seasoned Burma Teak Curved Soffits & Privacy Slats',
     swatch: 'linear-gradient(135deg, #a66a38 0%, #683c1a 100%)',
-    where: 'Soaring 20°S Solar-Wing prow underside, carport ceiling, bi-fold gate & pool lounge',
-    science: 'Humidity & termite resistant in Faridpur monsoon delta weather; creates warm golden glow from the street.',
-  },
-  {
-    name: 'Low-E Acoustic Matte-Charcoal Sliders & 30\' Stair Glazing',
-    swatch: 'linear-gradient(135deg, #3a6073 0%, #1d2733 100%)',
-    where: '30\'-0" continuous West stair window, 21\' TV lounge sliders & glass mezzanine bridge',
-    science: 'SHGC 0.34 + STC 34 laminated acoustic double glazing keeps the soaring lounge cool (5.46 TR) and quiet.',
+    where: 'Extended 5\'-6" balcony undersides, Solar-Wing prow, East promenade privacy screen & pool deck',
+    science: 'Humidity & termite resistant in Faridpur monsoon delta weather; creates warm golden-hour street glow.',
   },
   {
     name: '11 × 580W N-Type Bifacial Solar Array @ 20° True South',
     swatch: 'linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%)',
     where: 'Shadow-free mono-plane roof canopy (high North prow, zero OHT overlap)',
-    science: 'Mathematically optimal Faridpur angle generating 9,826 kWh/yr (~৳1.10 Lakh/yr SREDA net-metering savings).',
+    science: 'Mathematically optimal Faridpur tilt generating 9,826 kWh/yr (~৳1.10 Lakh/yr SREDA net-metering savings).',
   },
 ];
 
@@ -204,42 +204,42 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
   const [filter, setFilter] = useState<Category>('all');
   const [lightbox, setLightbox] = useState<VisualItem | null>(null);
 
-  const visible = filter === 'all' ? V8_VISUAL_ARCHIVE : V8_VISUAL_ARCHIVE.filter((p) => p.category === filter);
+  const visible = filter === 'all' ? V9_VISUAL_ARCHIVE : V9_VISUAL_ARCHIVE.filter((p) => p.category === filter);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Gallery Header */}
-      <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-[#111927] to-[#0c121c] p-5 shadow-xl">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-3xl">
+      <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-[#111927] to-[#0c121c] p-4 sm:p-5 shadow-xl">
+        <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+          <div className="min-w-0 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-orange-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
-                v8.0 · 8 PLAN-LOCKED ARCHITECTURAL &amp; INTERIOR PLATES
+                v9.0 · 8 PLAN-LOCKED ARCHITECTURAL PLATES
               </span>
-              <span className="flex items-center gap-1 font-mono text-xs text-emerald-400">
-                <ShieldCheck className="h-3.5 w-3.5" /> 100% Matched to Live 3D &amp; Bigger-Room Plans
+              <span className="flex items-center gap-1 font-mono text-[11px] sm:text-xs text-emerald-400">
+                <ShieldCheck className="h-3.5 w-3.5" /> 100% Matched to Flaw-Audited v9.0 3D &amp; Plans
               </span>
             </div>
-            <h2 className="mt-2 text-xl font-extrabold text-white">
-              Visual Architectural Archive · The Monsoon Wave Residence (v8.0)
+            <h2 className="mt-2 text-lg sm:text-xl font-extrabold text-white">
+              Visual Architectural Archive · The Monsoon Wave Residence (v9.0)
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-              Every plate below is captured directly from the live <strong className="text-white">v8.0 3D model</strong> with warm golden-hour lighting — showcasing the <strong className="text-amber-300">21&apos;-0&quot; double-height open-ceiling TV lounge</strong>, <strong className="text-rose-300">sculptural folded-steel Ribbon/Harp staircases</strong>, <strong className="text-cyan-300">30&apos;-0&quot; long vertical stair window</strong>, <strong className="text-emerald-300">organic sweeping curved concrete balconies</strong>, and the <strong className="text-amber-200">shadow-free 20° True-South Solar-Wing</strong>. Click any frame for fullscreen zoom or jump straight into Live 3D.
+              Every plate below is captured directly from the live <strong className="text-white">v9.0 3D model</strong> — highlighting the <strong className="text-amber-300">extended 5&apos;-6&quot; curved front terraces</strong>, <strong className="text-sky-300">uncongested 246 sf GF reception foyer</strong>, <strong className="text-rose-300">100% aligned 4&apos; Ribbon/Harp staircases</strong>, <strong className="text-emerald-300">reclaimed full 2F spacious suites</strong>, and <strong className="text-amber-200">shadow-free 20°S Solar-Wing</strong>.
             </p>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {(
               [
                 ['all', 'All 8 Plates'],
-                ['exterior', 'Curved Wave & 30\' Win (3)'],
-                ['interior', '21\' Lounge & Ribbon Stairs (3)'],
+                ['exterior', '5.5\' Terraces & 30\' Win (3)'],
+                ['interior', 'GF Foyer, 2F & Stairs (3)'],
                 ['solar', '20°S Solar & Main Road (2)'],
               ] as [Category, string][]
             ).map(([k, lbl]) => (
               <button
                 key={k}
                 onClick={() => setFilter(k)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                   filter === k
                     ? 'bg-amber-500 text-slate-950'
                     : 'border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-white'
@@ -253,7 +253,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
       </div>
 
       {/* 8-Plate Grid */}
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
         {visible.map((shot) => (
           <article
             key={shot.id}
@@ -268,22 +268,22 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
                 alt={shot.title}
                 className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
               />
-              <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
-                <span className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-extrabold shadow ${shot.category === 'interior' ? 'bg-emerald-500 text-slate-950' : shot.category === 'solar' ? 'bg-amber-500 text-slate-950' : 'border border-amber-400/50 bg-slate-950/85 text-amber-300'}`}>
+              <div className="absolute left-2.5 top-2.5 sm:left-3 sm:top-3 flex flex-wrap items-center gap-2">
+                <span className={`rounded-md px-2 py-0.5 font-mono text-[9.5px] sm:text-[10px] font-extrabold shadow ${shot.category === 'interior' ? 'bg-emerald-500 text-slate-950' : shot.category === 'solar' ? 'bg-amber-500 text-slate-950' : 'border border-amber-400/50 bg-slate-950/85 text-amber-300'}`}>
                   {shot.num} · {shot.kindBadge}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setLightbox(shot)}
-                className="absolute right-3 top-3 rounded-lg bg-slate-950/80 p-2 text-slate-200 backdrop-blur-md hover:bg-amber-500 hover:text-slate-950 transition"
+                className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3 rounded-lg bg-slate-950/80 p-1.5 sm:p-2 text-slate-200 backdrop-blur-md hover:bg-amber-500 hover:text-slate-950 transition"
                 title="Expand Fullscreen"
               >
                 <Expand className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex flex-1 flex-col justify-between p-4">
+            <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
               <div>
                 <h3 className="text-sm font-bold text-white">{shot.title}</h3>
                 <p className="mt-1 text-xs text-slate-400">{shot.subtitle}</p>
@@ -297,7 +297,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
                 </ul>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-slate-800/80 pt-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
                 <span className="flex items-center gap-1.5 font-mono text-[10px] text-slate-500">
                   <Camera className="h-3 w-3" /> {shot.lensMeta}
                 </span>
@@ -305,7 +305,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
                   onClick={() => onOpenIn3D(shot.camPreset)}
                   className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-amber-300 hover:border-amber-400 hover:bg-amber-500/15 transition"
                 >
-                  <Box className="h-3.5 w-3.5" /> Open Angle in Live 3D
+                  <Box className="h-3.5 w-3.5" /> Open in Live 3D
                 </button>
               </div>
             </div>
@@ -314,10 +314,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
       </div>
 
       {/* Material & Finish Specification Palette */}
-      <section className="rounded-2xl border border-slate-800 bg-[#0d131d] p-5 shadow-xl">
-        <div className="flex items-center gap-2 text-base font-bold text-white">
-          <Layers className="h-4 w-4 text-amber-400" />
-          Achievable Bangladeshi Material &amp; Finish Specification Board (Faridpur-Rated · v8.0)
+      <section className="rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5 shadow-xl">
+        <div className="flex items-center gap-2 text-sm sm:text-base font-bold text-white">
+          <Layers className="h-4 w-4 text-amber-400 shrink-0" />
+          Achievable Bangladeshi Material &amp; Finish Specification Board (Faridpur-Rated · v9.0)
         </div>
         <p className="mt-1 text-xs text-slate-400">
           Every finish engineered for 85% monsoon RH, BNBC Zone 2 seismic safety, and optimal solar/thermal performance.
@@ -327,7 +327,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
           {MATERIAL_SPEC_PALETTE.map((m) => (
             <div key={m.name} className="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 flex gap-3">
               <div
-                className="h-14 w-14 shrink-0 rounded-xl border border-white/15 shadow-inner"
+                className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 rounded-xl border border-white/15 shadow-inner"
                 style={{ background: m.swatch }}
               />
               <div>
@@ -344,28 +344,28 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
       {lightbox && (
         <div
           onClick={() => setLightbox(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-3 sm:p-4 backdrop-blur-md"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative max-h-[94vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-slate-700 bg-[#0d131d] shadow-2xl flex flex-col"
           >
-            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-amber-400" />
-                <span className="font-mono text-xs font-bold text-amber-400">PLATE {lightbox.num}</span>
-                <span className="text-sm font-bold text-white">{lightbox.title}</span>
+            <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-3 sm:px-4 py-2.5 sm:py-3">
+              <div className="flex min-w-0 items-center gap-2">
+                <Sparkles className="h-4 w-4 shrink-0 text-amber-400" />
+                <span className="shrink-0 font-mono text-xs font-bold text-amber-400">PLATE {lightbox.num}</span>
+                <span className="truncate text-xs sm:text-sm font-bold text-white">{lightbox.title}</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-2">
                 <button
                   onClick={() => {
                     const cam = lightbox.camPreset;
                     setLightbox(null);
                     onOpenIn3D(cam);
                   }}
-                  className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
+                  className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
                 >
-                  <Box className="h-3.5 w-3.5" /> Orbit in Live 3D
+                  <Box className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Orbit in</span> 3D
                 </button>
                 <button
                   onClick={() => setLightbox(null)}
@@ -376,9 +376,9 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ onOpenIn3D }) => {
               </div>
             </div>
             <div className="flex-1 overflow-auto bg-black p-2">
-              <img src={lightbox.img} alt={lightbox.title} className="mx-auto max-h-[76vh] w-auto rounded-lg object-contain" />
+              <img src={lightbox.img} alt={lightbox.title} className="mx-auto max-h-[74vh] w-auto rounded-lg object-contain" />
             </div>
-            <div className="border-t border-slate-800 px-4 py-3 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+            <div className="border-t border-slate-800 px-3 sm:px-4 py-2.5 sm:py-3 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
               <span>{lightbox.subtitle}</span>
               <span className="font-mono text-[11px] text-amber-300">{lightbox.lensMeta}</span>
             </div>

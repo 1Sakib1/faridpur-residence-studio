@@ -164,7 +164,7 @@ export const ResearchAtlas: React.FC<ResearchAtlasProps> = ({
          ===================================================================== */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* MODULE 01: INTERACTIVE POLAR SOLAR AZIMUTH & DUAL-SEASON WIND / KALBAISHAKHI ROSE */}
-        <section id="sec-rose" className="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#0d131d] p-5 shadow-xl flex flex-col justify-between">
+        <section id="sec-rose" className="min-w-0 lg:col-span-5 rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5 shadow-xl flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -334,7 +334,7 @@ export const ResearchAtlas: React.FC<ResearchAtlasProps> = ({
         </section>
 
         {/* MODULE 02: INTERACTIVE 12-MONTH FARIDPUR CLIMATE, WET-BULB HEAT STRESS & RAINFALL */}
-        <section id="sec-climate" className="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#0d131d] p-5 shadow-xl flex flex-col justify-between">
+        <section id="sec-climate" className="min-w-0 lg:col-span-7 rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5 shadow-xl flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -513,7 +513,7 @@ export const ResearchAtlas: React.FC<ResearchAtlasProps> = ({
          ===================================================================== */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* MODULE 03: BNBC 2020 EXTREME WIND & MONSOON DRIVING-RAIN ANGLE */}
-        <section id="sec-storm" className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-5 shadow-xl">
+        <section id="sec-storm" className="min-w-0 lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5 shadow-xl">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Wind className="h-4 w-4 text-cyan-400" />
@@ -599,7 +599,7 @@ export const ResearchAtlas: React.FC<ResearchAtlasProps> = ({
         </section>
 
         {/* MODULE 04: PADMA-KUMAR FLOODPLAIN 25m SOIL SPT PROFILE & FLOOD-PLINTH CAR RAMP */}
-        <section id="sec-geotech" className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-5 shadow-xl">
+        <section id="sec-geotech" className="min-w-0 lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5 shadow-xl">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-amber-400" />
@@ -665,7 +665,7 @@ export const ResearchAtlas: React.FC<ResearchAtlasProps> = ({
          ===================================================================== */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* MODULE 05: RAINWATER HARVESTING VS. DEMAND + FARIDPUR IRON/ARSENIC AQUIFER */}
-        <section id="sec-water" className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-5 shadow-xl flex flex-col justify-between">
+        <section id="sec-water" className="min-w-0 lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5 shadow-xl flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -726,7 +726,7 @@ export const ResearchAtlas: React.FC<ResearchAtlasProps> = ({
         </section>
 
         {/* MODULE 06: WALL ASSEMBLY THERMAL MASS, TIME LAG & ACOUSTICS/DAYLIGHT */}
-        <section id="sec-walls" className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-5 shadow-xl flex flex-col justify-between">
+        <section id="sec-walls" className="min-w-0 lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5 shadow-xl flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">

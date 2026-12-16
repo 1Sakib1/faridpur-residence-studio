@@ -69,16 +69,16 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* 1. Full 6-State Objective Engineering Comparison Matrix */}
-      <div className="rounded-2xl border border-slate-800 bg-[#0d131d] p-5 shadow-xl">
+      {/* 1. Full Setback Baseline Comparison Matrix */}
+      <div className="rounded-2xl border border-slate-800 bg-[#0d131d] p-3.5 sm:p-5 shadow-xl">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-white">
-              Setback Baseline Comparison · The Monsoon Wave Residence (v8.0: Pourashava vs. Strict BNBC 2020)
+            <h2 className="text-sm sm:text-base font-bold text-white">
+              Setback Baseline Comparison · The Monsoon Wave Residence (v9.0: Pourashava vs. Strict BNBC 2020)
             </h2>
             <p className="text-xs text-slate-400">
               Click any row to load that exact calculated model into the 3D &amp; 2D Studio. All values computed live by{' '}
-              <code className="text-amber-300">engine/physics_engine.py</code>.
+              <code className="text-amber-300">engine/physics_engine.py</code> with automated mathematical assertions.
             </p>
           </div>
           <span className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 font-mono text-xs text-slate-300">
@@ -145,7 +145,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
 
       {/* 2. 7-Axis Weighted Score Breakdown + 12-Month Solar PV Yield */}
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-5">
+        <div className="min-w-0 lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white">
               7-Axis Engineering Profile · Option {morphology.code} ({morphology.name})
@@ -179,7 +179,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
         </div>
 
         {/* Monthly Solar PV Generation Chart (Faridpur 23.62N) */}
-        <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-5 flex flex-col justify-between">
+        <div className="min-w-0 lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-sm font-bold text-white">
@@ -267,15 +267,15 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
       {/* 3. Six Deep Formula & Calculation Audit Cards */}
       <div className="grid gap-4 md:grid-cols-2">
         {/* Card 1: Solar Physics */}
-        <div className="rounded-2xl border border-slate-800 bg-[#0d131d] p-5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-bold text-amber-300">
-              <Sun className="h-4 w-4" />
+        <div className="rounded-2xl border border-slate-800 bg-[#0d131d] p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-300">
+              <Sun className="h-4 w-4 shrink-0" />
               1. Solar Geometry &amp; West Shading Physics
             </div>
             <StatusPill status={solar.status} />
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-2 font-mono text-xs">
+          <div className="mt-3 grid grid-cols-3 gap-2 font-mono text-[11px] sm:text-xs">
             <div className="rounded-lg bg-slate-900 p-2.5">
               <div className="text-[10px] text-slate-400">Unshaded West</div>
               <div className="mt-0.5 font-bold text-rose-400">{solar.west_irradiance_unshaded_wm2} W/m²</div>
@@ -289,7 +289,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
               <div className="mt-0.5 font-bold text-amber-300">-{solar.west_heat_reduction_pct}%</div>
             </div>
           </div>
-          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[11px] text-slate-300">
+          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[10.5px] sm:text-[11px] text-slate-300 break-words">
             <div className="text-[10px] uppercase text-slate-500">Governing Equation</div>
             <div className="mt-0.5 text-amber-200">{solar.formula}</div>
             <div className="mt-1.5 text-[10px] text-slate-400">Inputs: {solar.inputs}</div>
@@ -321,7 +321,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
               </div>
             </div>
           </div>
-          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[11px] text-slate-300">
+          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[10.5px] sm:text-[11px] text-slate-300 break-words">
             <div className="text-[10px] uppercase text-slate-500">Governing Equation</div>
             <div className="mt-0.5 text-rose-200">{thermal.formula}</div>
             <div className="mt-1.5 text-[10px] text-slate-400">Inputs: {thermal.inputs}</div>
@@ -351,7 +351,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
               <div className="mt-0.5 font-bold text-emerald-400">{ventilation.total_flow_m3s} m³/s</div>
             </div>
           </div>
-          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[11px] text-slate-300">
+          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[10.5px] sm:text-[11px] text-slate-300 break-words">
             <div className="text-[10px] uppercase text-slate-500">Governing Equation (Includes 48% Mosquito Mesh)</div>
             <div className="mt-0.5 text-cyan-200">{ventilation.formula}</div>
             <div className="mt-1.5 text-[10px] text-slate-400">Inputs: {ventilation.inputs}</div>
@@ -390,7 +390,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
               <div className="text-[9px] text-slate-400">Girder {structural.pool_beam_size_in}</div>
             </div>
           </div>
-          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[11px] text-slate-300">
+          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[10.5px] sm:text-[11px] text-slate-300 break-words">
             <div className="text-[10px] uppercase text-slate-500">Governing Code Check (ACI 318 / BNBC 2020)</div>
             <div className="mt-0.5 text-emerald-200">{structural.formula}</div>
             <div className="mt-1.5 text-[10px] text-slate-400">Inputs: {structural.inputs}</div>
@@ -422,7 +422,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
               <div className="mt-0.5 font-bold text-cyan-300">+{vehicles.turn_margin_ft}&apos;</div>
             </div>
           </div>
-          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[11px] text-slate-300">
+          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[10.5px] sm:text-[11px] text-slate-300 break-words">
             <div className="text-[10px] uppercase text-slate-500">Kinematic Equation</div>
             <div className="mt-0.5 text-sky-200">{vehicles.formula}</div>
             <div className="mt-1.5 text-[10px] text-slate-400">{vehicles.verdict}</div>
@@ -457,7 +457,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
               <div className="text-[9px] text-slate-400">Formwork +{boq.formwork_premium_pct}%</div>
             </div>
           </div>
-          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[11px] text-slate-300">
+          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 font-mono text-[10.5px] sm:text-[11px] text-slate-300 break-words">
             <div className="text-[10px] uppercase text-slate-500">Quantity-Driven Cost Model</div>
             <div className="mt-0.5 text-amber-200">{boq.formula}</div>
             <div className="mt-1.5 text-[10px] text-slate-400">
@@ -474,7 +474,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
           Bangladesh Humidity (76–84% Monsoon RH) &amp; Indoor Botanical Science
         </div>
         <p className="mt-2 text-xs leading-relaxed text-slate-300">
-          High humidity in Faridpur does not kill tropical plants — <strong className="text-white">low indoor floor-level sunlight, fungal root rot in permanent soil pits, and Aedes (Dengue) mosquitoes in standing indoor water</strong> are the real engineering failures. Our v7.0 Monsoon Wave design eliminates dead indoor water ponds completely, tucking a bone-dry <strong className="text-emerald-300">under-stair river-pebble Zen niche</strong> below the aligned 7&apos;-0&quot; West switchback staircase while concentrating lush tropical palms, cascading ferns, and bougainvillea outdoors along the East stepping-stone garden walkway and {morphology.balcony_count} curved concrete planter balconies!
+          High humidity in Faridpur does not kill tropical plants — <strong className="text-white">low indoor floor-level sunlight, fungal root rot in permanent soil pits, and Aedes (Dengue) mosquitoes in standing indoor water</strong> are the real engineering failures. Our <strong className="text-white">v9.0 Monsoon Wave</strong> design eliminates standing indoor water ponds completely, concentrating lush tropical ferns, palms, and cascading bougainvillea outdoors along the dedicated <strong className="text-emerald-300">3&apos;-10&quot; East stepping-stone garden promenade</strong> and {morphology.balcony_count} curved concrete planter balconies (including the extended <strong className="text-amber-300">5&apos;-6&quot; front terraces</strong>)!
         </p>
       </div>
     </div>

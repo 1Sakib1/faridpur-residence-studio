@@ -96,7 +96,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
     const sbName = data.setbacks[preferredSetback].label;
 
     const lines = [
-      `=== FARIDPUR RESIDENCE STUDIO · CLIENT REFINEMENT BRIEF (v8.0 -> v8.1) ===`,
+      `=== FARIDPUR RESIDENCE STUDIO · CLIENT REFINEMENT BRIEF (v9.0 -> v9.1) ===`,
       `Selected Base Morphology: ${mName} (${preferredMorph})`,
       `Hybrid Feature Borrowed From: ${hName}`,
       `Preferred Setback Baseline: ${sbName}`,
@@ -135,7 +135,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
         JSON.stringify(
           {
             from_version: data.meta.version,
-            target_version: 'v8.1',
+            target_version: 'v9.1',
             preferred_morphology: preferredMorph,
             hybrid_from: hybridFrom,
             preferred_setback: preferredSetback,
@@ -152,7 +152,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'faridpur_v8_review_brief.json';
+    a.download = 'faridpur_v9_review_brief.json';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -222,7 +222,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
       {/* Main Two-Column Review & Brief Generator */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Left: Client Decisions & Pin Notes */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="min-w-0 lg:col-span-7 space-y-4">
           <div className="rounded-2xl border border-slate-800 bg-[#0d131d] p-5 space-y-4">
             <div className="flex items-center gap-2 text-sm font-bold text-white">
               <Sparkles className="h-4 w-4 text-amber-400" />
@@ -405,7 +405,7 @@ export const FeedbackWorkflow: React.FC<FeedbackWorkflowProps> = ({
         </div>
 
         {/* Right: Structured Brief Preview + One-Click Copy */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
+        <div className="min-w-0 lg:col-span-5 flex flex-col gap-4">
           <div className="rounded-2xl border border-amber-500/40 bg-[#0d131d] p-5 flex-1 flex flex-col">
             <div className="flex items-center justify-between gap-2">
               <div className="text-sm font-bold text-amber-300">Step 3 · Copy Brief Back to Agent</div>
