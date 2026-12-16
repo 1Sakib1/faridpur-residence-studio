@@ -50,7 +50,7 @@ export function App() {
     getInitialParam('tab', ['home', 'gallery', 'research', '3d', 'plans', 'science', 'review'] as const, 'home')
   );
   const [activeCam, setActiveCam] = useState<CameraPreset>(() =>
-    getInitialParam('cam', ['hero', 'mainroad', 'street', 'east', 'west', 'roof', 'stairs', 'dollhouse', 'top'] as const, 'hero')
+    getInitialParam('cam', ['hero', 'street', 'lounge', 'stairs', 'dollhouse', 'mainroad', 'east', 'west', 'roof', 'top'] as const, 'hero')
   );
   const [pinnedRules, setPinnedRules] = useState<ResearchAtlasData['design_rules']>([]);
 
@@ -66,7 +66,7 @@ export function App() {
       const hr = parseFloat(sp.get('hour') || '15.5');
       const sl = (sp.get('slice') || 'all') as FloorSlice;
       const cw = sp.get('cutaway') === '1';
-      if (s && (['hero', 'mainroad', 'street', 'east', 'west', 'roof', 'stairs', 'dollhouse', 'top'] as const).includes(s)) {
+      if (s && (['hero', 'street', 'lounge', 'stairs', 'dollhouse', 'mainroad', 'east', 'west', 'roof', 'top'] as const).includes(s)) {
         return {
           cam: s,
           hour: Number.isFinite(hr) ? hr : 15.5,

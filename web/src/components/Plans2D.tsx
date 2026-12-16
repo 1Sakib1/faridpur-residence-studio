@@ -56,10 +56,10 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                ['gf', 'Ground · Carport, Garden & Bed 1'],
-                ['f1', '1F · 560 sf Great Room & Bed 2'],
-                ['f2', '2F · Master, Gallery & Beds 4–5'],
-                ['roof', 'Roof · Pool, 4,500L OHT & Bed 6'],
+                ['gf', 'Ground · Carport, Garden & Bed 1 (230 sf)'],
+                ['f1', '1F · 21\' Open TV Lounge, Island & Bed 2'],
+                ['f2', '2F · Open Void, Mezzanine & Beds 3–4'],
+                ['roof', '3F / Roof · Bed 5 (311 sf), Bed 6 & Pool'],
                 ['section', 'Longitudinal Section'],
               ] as [PlanView, string][]
             ).map(([k, lbl]) => (
@@ -155,6 +155,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                 const isParking = r.kind === 'parking';
                 const isNarrowStrip = r.w <= 3.7;
                 const isStair = r.id.includes('stair');
+                const isVoid = r.id === 'f2_void';
                 const isSpineBox = !isNarrowStrip && r.w < 7.5;
                 const labelY = isParking ? py(r.y + 1.0) : py(r.y + r.h / 2) - 4;
                 const dimY = isParking ? py(r.y + 1.9) : py(r.y + r.h / 2) + 8;
@@ -168,49 +169,54 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                       y={py(r.y)}
                       width={Math.max(4, r.w * S)}
                       height={Math.max(4, r.h * S)}
-                      rx={r.kind === 'balcony' ? 12 : 3}
+                      rx={r.kind === 'balcony' ? 22 : 3}
                       fill={st.fill}
                       stroke={st.stroke}
                       strokeWidth="1.5"
+                      strokeDasharray={isVoid ? '6 3' : undefined}
                     />
-                    {/* Real Architectural Switchback Staircase Treads + Mid-Landing + UP Arrow! */}
-                    {isStair && (
-                      <g opacity="0.88">
-                        <line
-                          x1={px(r.x + r.w * 0.5)}
-                          y1={py(r.y + 0.3)}
-                          x2={px(r.x + r.w * 0.5)}
-                          y2={py(r.y + r.h - 3.0)}
+                    {/* 2F Open-To-Below Double-Height Atrium X-Cross Architectural Symbol! */}
+                    {isVoid && (
+                      <g opacity="0.65">
+                        <line x1={px(r.x)} y1={py(r.y)} x2={px(r.x + r.w)} y2={py(r.y + r.h)} stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="5 4" />
+                        <line x1={px(r.x + r.w)} y1={py(r.y)} x2={px(r.x)} y2={py(r.y + r.h)} stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="5 4" />
+                      </g>
+                    )}
+                    {/* 1F Open-Ceiling TV Lounge Architectural Furniture Graphic (75" TV + L-Sofa!) */}
+                    {r.id === 'f1_living' && (
+                      <g opacity="0.82">
+                        <rect x={px(r.x + 0.5)} y={py(r.y + 3.0)} width={1.4 * S} height={8.5 * S} rx="2" fill="#d97706" fillOpacity="0.45" stroke="#fbbf24" />
+                        <text x={px(r.x + 1.2)} y={py(r.y + 7.2)} textAnchor="middle" fill="#fde68a" fontSize="6.4" fontWeight="700" transform={`rotate(-90 ${px(r.x + 1.2)} ${py(r.y + 7.2)})`}>75&quot; TV WALL</text>
+                        <path
+                          d={`M ${px(r.x + r.w - 3.6)},${py(r.y + 2.4)} H ${px(r.x + r.w - 0.8)} V ${py(r.y + 12.6)} H ${px(r.x + r.w - 10.2)} V ${py(r.y + 10.0)} H ${px(r.x + r.w - 3.6)} Z`}
+                          fill="#f8fafc"
+                          fillOpacity="0.14"
                           stroke="#fbbf24"
-                          strokeWidth="1.5"
+                          strokeWidth="1.1"
                         />
-                        {Array.from({ length: 9 }).map((_, idx) => {
-                          const ty = py(r.y + 0.4 + idx * ((r.h - 3.4) / 9));
+                      </g>
+                    )}
+                    {/* Sculptural Folded-Steel Ribbon/Harp Staircase + Glowing 30'-0" LONG WEST WINDOW! */}
+                    {isStair && (
+                      <g opacity="0.92">
+                        {/* Glowing 30'-0" Long Vertical Window along West Edge! */}
+                        <line x1={px(r.x + 0.15)} y1={py(r.y + 0.8)} x2={px(r.x + 0.15)} y2={py(r.y + r.h - 0.8)} stroke="#38bdf8" strokeWidth="4.2" />
+                        {Array.from({ length: 13 }).map((_, idx) => {
+                          const ty = py(r.y + 0.8 + idx * ((r.h - 2.4) / 13));
                           return (
-                            <g key={idx}>
-                              <line x1={px(r.x + 0.25)} y1={ty} x2={px(r.x + r.w * 0.5 - 0.15)} y2={ty} stroke="#f59e0b" strokeWidth="1" />
-                              <line x1={px(r.x + r.w * 0.5 + 0.15)} y1={ty} x2={px(r.x + r.w - 0.25)} y2={ty} stroke="#f59e0b" strokeWidth="1" />
-                            </g>
+                            <line key={idx} x1={px(r.x + 1.1)} y1={ty} x2={px(r.x + r.w - 0.35)} y2={ty} stroke="#f87171" strokeWidth="1.4" />
                           );
                         })}
-                        <line
-                          x1={px(r.x + 0.2)}
-                          y1={py(r.y + r.h - 3.0)}
-                          x2={px(r.x + r.w - 0.2)}
-                          y2={py(r.y + r.h - 3.0)}
-                          stroke="#fbbf24"
-                          strokeWidth="1.4"
-                        />
                         <text
-                          x={px(r.x + r.w * 0.5)}
-                          y={py(r.y + r.h - 1.2)}
+                          x={px(r.x + r.w * 0.56)}
+                          y={py(r.y + r.h - 0.7)}
                           textAnchor="middle"
-                          fill="#fde68a"
-                          fontSize="7.4"
+                          fill="#fca5a5"
+                          fontSize="6.7"
                           fontWeight="800"
                           fontFamily="JetBrains Mono"
                         >
-                          STAIR (UP ↑)
+                          RIBBON STAIR + 30&apos; WIN
                         </text>
                       </g>
                     )}
@@ -484,10 +490,10 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
 
               {/* 4 Floor Slabs (GF, 1F, 2F, Roof) */}
               {[
-                { y: 360, lbl: "GF (+3'-0\" Plinth) · Curved Carport + East Garden Walk + Stairs + Bed 1" },
-                { y: 282, lbl: "1F (+13'-6\") · 560 sf Open Great Room (Living + 10.5' Island) + Bed 2" },
-                { y: 204, lbl: "2F (+24'-0\") · 267 sf Master + Private 3.2' Gallery + Beds 4 & 5" },
-                { y: 126, lbl: "ROOF (+34'-6\") · 6-Col Pool (L/802) + 4,500L OHT (+44'-6\") + Bed 6" },
+                { y: 360, lbl: "GF (+3'-0\") · Curved Carport + East Garden Walk + Ribbon Stair + 230 sf Bed 1" },
+                { y: 282, lbl: "1F (+13'-6\") · 21'-0\" OPEN-CEILING TV LOUNGE + 11' Island + 230 sf Bed 2" },
+                { y: 204, lbl: "2F (+24'-0\") · Open Lounge Atrium Void + Glass Bridge + 212 sf Bed 3 + 230 sf Bed 4" },
+                { y: 126, lbl: "3F/ROOF (+34'-6\") · 311 sf Sky Master (Bed 5) + 212 sf Bed 6 + 20°S Solar & Pool" },
               ].map((sl, idx) => (
                 <g key={idx}>
                   <rect x="108" y={sl.y} width="528" height="8" rx="3" fill="#e2e8f0" />
@@ -536,10 +542,10 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
                 {state.physics.structural.pool_beam_size_in} TRANSFER GIRDER ({state.physics.structural.pool_deflection_ratio})
               </text>
 
-              {/* 23.5 deg South-Tilted Bifacial Solar Wing above Bed 6 */}
-              <line x1="120" y1="36" x2="340" y2="78" stroke="#60a5fa" strokeWidth="6" />
-              <text x="225" y="30" textAnchor="middle" fill="#93c5fd" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono">
-                6.38 kW BIFACIAL SOLAR WING @ 23.5° SOUTH ({state.physics.solar.annual_pv_kwh} kWh/yr)
+              {/* Optimal 20° True-South Shadow-Free Solar-Wing (High North Prow, 0% OHT Shade!) */}
+              <line x1="110" y1="34" x2="380" y2="92" stroke="#60a5fa" strokeWidth="6" />
+              <text x="245" y="26" textAnchor="middle" fill="#93c5fd" fontSize="9.8" fontWeight="700" fontFamily="JetBrains Mono">
+                OPTIMAL 20° TRUE-SOUTH MONO-PLANE SOLAR WING ({state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr · 0% OHT SHADE)
               </text>
 
               {/* Front Sliding Gate */}
@@ -632,10 +638,10 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
               ['Plot Area (3.01 Decimals)', `${state.geometry.areas.plot_sqft} sq ft`],
               ['GF Covered Parking (2 Cars)', `${state.geometry.areas.gf_parking_sqft} sq ft`],
               ['GF Enclosed (Bed 1 + Lobby)', `${state.geometry.areas.gf_enclosed_sqft} sq ft`],
-              ['1F Enclosed (Open Kitchen + Bed 2)', `${state.geometry.areas.f1_enclosed_sqft} sq ft`],
-              ['2F Enclosed (Beds 3, 4, 5)', `${state.geometry.areas.f2_enclosed_sqft} sq ft`],
-              ['Roof Enclosed (Bed 6 Sky Pavilion)', `${state.geometry.areas.roof_enclosed_sqft} sq ft`],
-              ['Total Balconies & Sky-Gardens', `+${state.geometry.areas.total_balcony_sqft} sq ft (${morphology.balcony_count} zones)`],
+              ['1F Enclosed (21\' Lounge + Kitchen + Bed 2)', `${state.geometry.areas.f1_enclosed_sqft} sq ft`],
+              ['2F Enclosed (Void + Mezzanine + Beds 3–4)', `${state.geometry.areas.f2_enclosed_sqft} sq ft`],
+              ['3F / Roof Enclosed (Bed 5 Master + Bed 6)', `${state.geometry.areas.roof_enclosed_sqft} sq ft`],
+              ['Organic Curved Balconies & Sky-Gardens', `+${state.geometry.areas.total_balcony_sqft} sq ft (${morphology.balcony_count} zones)`],
             ].map(([k, v]) => (
               <div key={k} className="flex items-center justify-between border-b border-slate-800/70 py-1">
                 <span className="font-sans text-slate-400">{k}</span>
@@ -652,7 +658,7 @@ export const Plans2D: React.FC<Plans2DProps> = ({ state, morphology }) => {
         <div className="rounded-xl border border-slate-800/90 bg-slate-900/50 p-3 text-[11px] text-slate-400 flex items-start gap-2">
           <Compass className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
           <span>
-            <strong className="text-slate-200">Single Source of Truth:</strong> Both this 2D plan and the 3D WebGL model read the exact same coordinate coordinates generated by <code className="text-amber-300">engine/physics_engine.py</code>.
+            <strong className="text-slate-200">Single Source of Truth:</strong> Both this 2D plan and the 3D WebGL model read the exact same room coordinates generated by <code className="text-amber-300">engine/physics_engine.py</code>.
           </span>
         </div>
       </div>

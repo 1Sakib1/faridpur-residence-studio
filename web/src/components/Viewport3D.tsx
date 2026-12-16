@@ -41,14 +41,15 @@ export const CAMERA_PRESETS: Record<
   CameraPreset,
   { label: string; pos: [number, number, number]; target: [number, number, number] }
 > = {
-  hero: { label: '3/4 Hero Wave', pos: [54, 27, -102], target: [0, 24, 0] },
-  street: { label: 'Front Wave & Gate', pos: [5, 18, -94], target: [0, 24, -2] },
-  stairs: { label: 'Inside & 3D Stairs', pos: [48, 30, -24], target: [-2, 18, 4] },
+  hero: { label: '3/4 Hero Wave', pos: [54, 28, -104], target: [0, 24, 0] },
+  street: { label: 'Front Wave & Gate', pos: [4, 21, -110], target: [0, 27, -2] },
+  lounge: { label: "21' Open TV Lounge", pos: [28, 22, -26], target: [-3, 19, -12] },
+  stairs: { label: 'Ribbon Stairs & Window', pos: [46, 30, -20], target: [-4, 19, 2] },
   dollhouse: { label: '3D Floor Dollhouse', pos: [38, 62, -40], target: [0, 14, 2] },
-  mainroad: { label: 'Main Road → 8\' Lane', pos: [-96, 48, -92], target: [-16, 16, 6] },
-  east: { label: 'East Balconies', pos: [76, 28, 6], target: [0, 22, 2] },
-  west: { label: 'West Brick Jali', pos: [-80, 30, -8], target: [0, 22, 2] },
-  roof: { label: 'Roof Pool, OHT & Solar', pos: [46, 66, 54], target: [0, 36, 6] },
+  mainroad: { label: 'Main Road → 8\' Lane', pos: [-96, 48, -94], target: [-16, 17, 6] },
+  east: { label: 'East Organic Balconies', pos: [76, 28, 6], target: [0, 22, 2] },
+  west: { label: 'West 30\' Stair Window', pos: [-80, 30, -4], target: [0, 22, 2] },
+  roof: { label: '20° South Solar & Pool', pos: [48, 68, 56], target: [0, 38, 6] },
   top: { label: 'Site + Main Road Plan', pos: [-22, 145, 0.1], target: [-22, 0, 2] },
 };
 
@@ -104,7 +105,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   const [hour, setHour] = useState<number>(initialHour);
   const [isPlayingSun, setIsPlayingSun] = useState<boolean>(false);
   const [floorSlice, setFloorSlice] = useState<FloorSlice>(initialSlice);
-  const [cutaway, setCutaway] = useState<boolean>(initialCutaway || initialCam === 'stairs');
+  const [cutaway, setCutaway] = useState<boolean>(initialCutaway || initialCam === 'stairs' || initialCam === 'lounge');
   const [xray, setXray] = useState<boolean>(false);
   const [showWind, setShowWind] = useState<boolean>(false);
   const [gateOpen, setGateOpen] = useState<boolean>(true);
@@ -140,9 +141,44 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x88b4d8);
-    scene.fog = new THREE.Fog(0x9bc0de, 180, 420);
+    scene.background = new THREE.Color(0x9fb8cf);
+    scene.fog = new THREE.Fog(0xc9b4a0, 200, 460);
     sceneRef.current = scene;
+
+    // Cinematic Warm Tropical Golden-Hour Sky Dome Shader (matching Sakib's uploaded sunset photo aesthetic!)
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(320, 32, 20),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: {
+          topColor: { value: new THREE.Color(0x526b8c) },
+          midColor: { value: new THREE.Color(0xb6a4a4) },
+          horizonColor: { value: new THREE.Color(0xf0c28d) },
+        },
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 topColor;
+          uniform vec3 midColor;
+          uniform vec3 horizonColor;
+          varying vec3 vWorldPos;
+          void main() {
+            float h = normalize(vWorldPos).y;
+            vec3 col = mix(horizonColor, midColor, smoothstep(-0.04, 0.24, h));
+            col = mix(col, topColor, smoothstep(0.22, 0.78, h));
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      })
+    );
+    scene.add(skyDome);
 
     const camera = new THREE.PerspectiveCamera(
       38,
@@ -181,10 +217,10 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     fill.position.set(55, 40, -65);
     scene.add(fill);
 
-    const sunLight = new THREE.DirectionalLight(0xfff1d2, 2.55);
+    const sunLight = new THREE.DirectionalLight(0xffe9c2, 2.75);
     sunLight.castShadow = true;
-    sunLight.shadow.mapSize.width = 2048;
-    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.mapSize.width = 4096;
+    sunLight.shadow.mapSize.height = 4096;
     sunLight.shadow.camera.near = 5;
     sunLight.shadow.camera.far = 280;
     const d = 92;
@@ -329,12 +365,12 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
 
   const jumpCamera = (preset: CameraPreset) => {
     setActiveCam(preset);
-    if (preset === 'stairs') {
+    if (preset === 'stairs' || preset === 'lounge') {
       setCutaway(true);
       setFloorSlice('all');
     } else if (preset === 'dollhouse') {
       setCutaway(false);
-      setFloorSlice('f1');
+      setFloorSlice('f2');
     } else if (preset === 'hero' || preset === 'street' || preset === 'mainroad' || preset === 'east' || preset === 'west' || preset === 'roof') {
       setCutaway(false);
       setFloorSlice('all');
@@ -367,12 +403,12 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         <div className="pointer-events-none absolute left-4 top-4 max-w-md rounded-xl border border-slate-700/80 bg-slate-950/85 px-4 py-3 backdrop-blur-md shadow-lg">
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-orange-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-950">
-              v7.0 WAVE + FULL 3D STAIRS
+              v8.0 OPEN LOUNGE + RIBBON STAIRS
             </span>
             <h2 className="text-sm font-bold text-white">{morphology.name}</h2>
           </div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-            Reinforced sweeping red-brick jali wave · curved concrete carport + East garden path · folded butterfly Solar-Wing · click <strong className="text-amber-300">Inside &amp; 3D Stairs</strong> or <strong className="text-cyan-300">Floor Slicer</strong> to inspect all 4 stair flights &amp; furnished interiors!
+            Organic Bezier curved balconies · 21&apos; open-ceiling TV lounge (75&quot; TV, L-sofa, chandelier) · sculptural Ribbon/Harp stairs w/ 30&apos; long window · shadow-free <strong className="text-amber-300">20° True-South Solar ({state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr)</strong> · 6 bigger suites (212–311 sf)!
           </p>
         </div>
 
@@ -385,9 +421,9 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur-md transition ${
                 activeCam === key
                   ? 'border-amber-400 bg-amber-500/25 text-amber-100'
-                  : key === 'stairs' || key === 'dollhouse'
+                  : key === 'lounge' || key === 'stairs' || key === 'dollhouse'
                   ? 'border-emerald-500/60 bg-emerald-950/80 text-emerald-200 hover:border-emerald-300'
-                  : key === 'mainroad'
+                  : key === 'mainroad' || key === 'roof'
                   ? 'border-cyan-500/60 bg-cyan-950/75 text-cyan-200 hover:border-cyan-300'
                   : 'border-slate-700/80 bg-slate-950/75 text-slate-300 hover:border-slate-500 hover:text-white'
               }`}
@@ -524,8 +560,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
             </div>
           </div>
           <div className="px-3 py-2">
-            <div className="text-[10px] uppercase text-slate-400">4-Leaf Bi-Fold Gate</div>
-            <div className="font-mono text-xs font-bold text-amber-300">17&apos;-4&quot; Clear · 0&quot; Trespass</div>
+            <div className="text-[10px] uppercase text-slate-400">Optimal 20°S Solar</div>
+            <div className="font-mono text-xs font-bold text-amber-300">{state.physics.solar.annual_pv_kwh.toLocaleString()} kWh/yr · 0% Shade</div>
           </div>
           <div className="px-3 py-2">
             <div className="text-[10px] uppercase text-slate-400">Overhead Water Tank</div>

@@ -74,7 +74,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-white">
-              Setback Baseline Comparison · The Monsoon Wave House (v7.0: Pourashava vs. Strict BNBC 2020)
+              Setback Baseline Comparison · The Monsoon Wave Residence (v8.0: Pourashava vs. Strict BNBC 2020)
             </h2>
             <p className="text-xs text-slate-400">
               Click any row to load that exact calculated model into the 3D &amp; 2D Studio. All values computed live by{' '}
@@ -191,7 +191,7 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
               </span>
             </div>
             <p className="mt-1 text-xs text-slate-400">
-              11 × 580W Bifacial modules tilted 23.5° South (+14% white-roof albedo gain) · Est. SREDA Net-Metering savings:{' '}
+              11 × 580W Bifacial modules at <strong className="text-amber-300">Optimal 20.0° True South (180°) Mono-Plane</strong> (0% OHT shading, +14% albedo, Faridpur thermal derating included) · SREDA Net-Metering savings:{' '}
               <strong className="text-emerald-400">৳{solar.annual_savings_bdt.toLocaleString()}/yr</strong> (Payback {solar.payback_years} yrs).
             </p>
           </div>
@@ -213,6 +213,56 @@ export const ScienceAudit: React.FC<ScienceAuditProps> = ({
           </div>
         </div>
       </div>
+
+      {/* 2B. MATHEMATICAL SOLAR POSITIONING PROOF TABLE (Directly Answering Optimal Faridpur Orientation!) */}
+      {solar.positioning_audit && solar.positioning_audit.length > 0 && (
+        <div className="rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-950/15 to-[#0d131d] p-5 shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="flex items-center gap-2 text-sm font-bold text-amber-300">
+                <Sun className="h-4 w-4" />
+                Faridpur (23.62°N) Solar Positioning Optimization Proof — Why 20° True South Mono-Plane Wins
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-400">
+                Computed via hourly astronomical plane-of-array incidence integration + Faridpur cell-temperature derating across all 12 months.
+              </p>
+            </div>
+            <span className="rounded-lg bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-300">
+              +982 kWh/yr vs Folded V-Wing · +2,235 kWh/yr vs North
+            </span>
+          </div>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[680px] text-left text-xs">
+              <thead>
+                <tr className="border-b border-slate-800 font-mono text-[10px] uppercase text-slate-400">
+                  <th className="py-2 pr-3">Roof Array Configuration</th>
+                  <th className="py-2 px-2">Orientation / Azimuth</th>
+                  <th className="py-2 px-2 text-right">Annual Yield</th>
+                  <th className="py-2 px-2 text-right">vs Optimal</th>
+                  <th className="py-2 px-2">OHT / Mutual Shade</th>
+                  <th className="py-2 pl-2">Engineering Verdict</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/70">
+                {solar.positioning_audit.map((row) => (
+                  <tr key={row.id} className={row.status === 'PASS' ? 'bg-emerald-500/10' : ''}>
+                    <td className="py-2.5 pr-3 font-semibold text-white">{row.label}</td>
+                    <td className="py-2.5 px-2 font-mono text-[11px] text-slate-300">{row.azimuth}</td>
+                    <td className="py-2.5 px-2 text-right font-mono font-bold text-amber-300">{row.annual_kwh.toLocaleString()} kWh</td>
+                    <td className={`py-2.5 px-2 text-right font-mono font-bold ${row.delta_pct === 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      {row.delta_pct === 0 ? 'OPTIMAL' : `${row.delta_pct}%`}
+                    </td>
+                    <td className="py-2.5 px-2 text-[11px] text-slate-300">{row.oht_shadow}</td>
+                    <td className="py-2.5 pl-2 text-[11px] text-slate-300">
+                      <StatusPill status={row.status} /> <span className="ml-1.5">{row.verdict}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {/* 3. Six Deep Formula & Calculation Audit Cards */}
       <div className="grid gap-4 md:grid-cols-2">

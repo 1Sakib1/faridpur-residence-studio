@@ -3,7 +3,7 @@ export type SetbackId = 'pourashava' | 'bnbc';
 export type SeasonId = 'apr_peak' | 'jun_solstice' | 'sep_monsoon' | 'dec_winter';
 export type FloorSlice = 'all' | 'roof' | 'f2' | 'f1' | 'gf';
 export type StudioTab = 'home' | 'gallery' | 'research' | '3d' | 'plans' | 'science' | 'review';
-export type CameraPreset = 'hero' | 'mainroad' | 'street' | 'east' | 'west' | 'roof' | 'stairs' | 'dollhouse' | 'top';
+export type CameraPreset = 'hero' | 'street' | 'lounge' | 'stairs' | 'dollhouse' | 'mainroad' | 'east' | 'west' | 'roof' | 'top';
 
 export interface SunSample {
   hour: number;
@@ -106,6 +106,16 @@ export interface DesignState {
       monthly_pv_kwh: number[];
       annual_savings_bdt: number;
       payback_years: number;
+      positioning_audit?: {
+        id: string;
+        label: string;
+        azimuth: string;
+        annual_kwh: number;
+        delta_pct: number;
+        oht_shadow: string;
+        verdict: string;
+        status: 'PASS' | 'WARN' | 'FAIL';
+      }[];
       formula: string;
       inputs: string;
       target: string;
